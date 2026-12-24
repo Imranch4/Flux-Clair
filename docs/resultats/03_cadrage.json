@@ -1,0 +1,76 @@
+{
+  "incidents_periode": 24644,
+  "taux_depassement": 0.366,
+  "incidents_sans_resolved_at": 1546,
+  "alerte_selon_instant_T": {
+    "0h": {
+      "encore_non_resolus": 24605,
+      "part_non_resolus": 0.998,
+      "taux_depassement_parmi_eux": 0.367,
+      "part_des_depassements_encore_ouverts": 1.0
+    },
+    "1h": {
+      "encore_non_resolus": 17176,
+      "part_non_resolus": 0.697,
+      "taux_depassement_parmi_eux": 0.501,
+      "part_des_depassements_encore_ouverts": 0.954
+    },
+    "4h": {
+      "encore_non_resolus": 15225,
+      "part_non_resolus": 0.618,
+      "taux_depassement_parmi_eux": 0.549,
+      "part_des_depassements_encore_ouverts": 0.927
+    },
+    "8h": {
+      "encore_non_resolus": 14257,
+      "part_non_resolus": 0.579,
+      "taux_depassement_parmi_eux": 0.576,
+      "part_des_depassements_encore_ouverts": 0.911
+    },
+    "24h": {
+      "encore_non_resolus": 12690,
+      "part_non_resolus": 0.515,
+      "taux_depassement_parmi_eux": 0.626,
+      "part_des_depassements_encore_ouverts": 0.881
+    },
+    "72h": {
+      "encore_non_resolus": 9712,
+      "part_non_resolus": 0.394,
+      "taux_depassement_parmi_eux": 0.752,
+      "part_des_depassements_encore_ouverts": 0.81
+    }
+  },
+  "attente_utilisateur": {
+    "incidents": 5413,
+    "part": 0.22,
+    "taux_depassement_avec": 0.709,
+    "taux_depassement_sans": 0.27
+  },
+  "equipes": {
+    "part_une_seule_equipe_parmi_incidents_avec_equipe": 0.611,
+    "incidents_retour_equipe_deja_visitee": 2596,
+    "part_retour_equipe_deja_visitee": 0.105,
+    "taux_depassement_selon_nb_equipes": {
+      "0": {
+        "incidents": 373,
+        "taux": 0.271
+      },
+      "1": {
+        "incidents": 14826,
+        "taux": 0.258
+      },
+      "2": {
+        "incidents": 5237,
+        "taux": 0.424
+      },
+      "3": {
+        "incidents": 1991,
+        "taux": 0.609
+      },
+      "4": {
+        "incidents": 2217,
+        "taux": 0.751
+      }
+    }
+  }
+}
