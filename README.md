@@ -10,6 +10,10 @@ Trois briques prévues :
 2. **Jumeau numérique** : une simulation du service, réglée sur les données réelles, pour tester une action Lean et voir son effet sur les délais et le SLA (sous forme de fourchette).
 3. **Alerte précoce** : pour chaque ticket ouvert, le risque de dépasser le SLA, avec la raison.
 
+## Documents du projet
+
+1. [Le besoin](docs/01_besoin.md) : l'utilisatrice, son problème, ses décisions et les objectifs chiffrés
+
 ## Données
 
 Journal d'incidents réel, issu de ServiceNow, publié en accès libre par l'UCI Machine Learning Repository. La citation complète des auteurs et la licence seront ajoutées après leur vérification (étape 2).
