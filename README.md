@@ -13,10 +13,37 @@ Trois briques prévues :
 ## Documents du projet
 
 1. [Le besoin](docs/01_besoin.md) : l'utilisatrice, son problème, ses décisions et les objectifs chiffrés
+2. [La faisabilité](docs/02_faisabilite.md) : licence, dates, valeurs manquantes, doublons, et ce que les données ne permettent pas de savoir
 
 ## Données
 
-Journal d'incidents réel, issu de ServiceNow, publié en accès libre par l'UCI Machine Learning Repository. La citation complète des auteurs et la licence seront ajoutées après leur vérification (étape 2).
+Journal d'incidents réel, issu de ServiceNow et rendu anonyme : 24 918 incidents, 141 712 lignes, 36 colonnes, ouverts surtout entre mars et mai 2016.
+
+> Amaral, C., Fantinato, M., & Peres, S. (2018). *Incident management process enriched event log* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C57S4H
+
+Licence : [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Les données ne sont pas copiées dans ce dépôt. Le script les télécharge depuis l'UCI et vérifie leur empreinte SHA-256 :
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python src/telecharger_donnees.py
+python src/faisabilite.py
+```
+
+### Le sens de `made_sla` : la preuve
+
+La page officielle décrit `made_sla` comme indiquant si l'incident a **dépassé** le SLA. Les données montrent l'inverse : **`true` = SLA respecté, `false` = SLA dépassé**.
+
+- Pour chaque priorité, les incidents `false` sont beaucoup plus lents. Par exemple, en priorité 3, le délai médian entre ouverture et résolution est de 212,9 h pour les incidents `false` (8 136 incidents), contre 1,1 h pour les incidents `true` (13 874 incidents).
+- La valeur vaut `true` par défaut et ne passe à `false` qu'une seule fois, sans jamais revenir à `true`.
+- Ce passage à `false` est écrit sur la ligne de **fermeture** du ticket (9 113 incidents sur 9 115). Le journal donne donc le verdict final, pas le moment du dépassement.
+
+Résultat : 9 115 incidents sur 24 918 (36,6 %) ont dépassé leur SLA. Le détail est dans [la page de faisabilité](docs/02_faisabilite.md#7-le-sens-de-made_sla--la-preuve).
+
+## Vocabulaire
+
+Le journal enregistre l'heure de chaque mise à jour, pas le temps passé sur un ticket. Ce projet parle donc toujours de **temps écoulé**, jamais de temps travaillé.
 
 ## Avertissement
 

@@ -1,0 +1,179 @@
+{
+  "lignes": 141712,
+  "colonnes": 36,
+  "incidents": 24918,
+  "lignes_par_incident": {
+    "count": 24918.0,
+    "mean": 5.7,
+    "std": 3.7,
+    "min": 2.0,
+    "25%": 3.0,
+    "50%": 5.0,
+    "75%": 7.0,
+    "max": 58.0
+  },
+  "periode_ouverture": [
+    "2016-02-29 01:16:00",
+    "2017-02-16 14:17:00"
+  ],
+  "periode_mises_a_jour": [
+    "2016-02-29 01:23:00",
+    "2017-02-18 15:00:00"
+  ],
+  "part_ouverts_29fev_31mai_2016": 0.989,
+  "ouvertures_par_mois": {
+    "2016-02": 207,
+    "2016-03": 8995,
+    "2016-04": 7934,
+    "2016-05": 7508,
+    "2016-06": 5,
+    "2016-07": 14,
+    "2016-08": 15,
+    "2016-09": 12,
+    "2016-10": 16,
+    "2016-11": 26,
+    "2016-12": 37,
+    "2017-01": 94,
+    "2017-02": 55
+  },
+  "ouvertures_par_jour_semaine_lundi0": {
+    "0": 5947,
+    "1": 4951,
+    "2": 4884,
+    "3": 4105,
+    "4": 3829,
+    "5": 639,
+    "6": 563
+  },
+  "incoherences_dates": {
+    "resolu_avant_ouverture": 0,
+    "ferme_avant_resolution": 0
+  },
+  "jours_resolution_a_fermeture": {
+    "count": 23362.0,
+    "mean": 6.13,
+    "std": 6.0,
+    "min": 0.0,
+    "10%": 5.0,
+    "50%": 5.02,
+    "90%": 7.4,
+    "max": 243.82
+  },
+  "part_manquante_par_colonne": {
+    "caller_id": 0.0002,
+    "opened_by": 0.0341,
+    "sys_created_by": 0.3745,
+    "sys_created_at": 0.3745,
+    "location": 0.0005,
+    "category": 0.0006,
+    "subcategory": 0.0008,
+    "u_symptom": 0.2326,
+    "cmdb_ci": 0.9969,
+    "assignment_group": 0.1003,
+    "assigned_to": 0.194,
+    "problem_id": 0.9838,
+    "rfc": 0.993,
+    "vendor": 0.9983,
+    "caused_by": 0.9998,
+    "closed_code": 0.005,
+    "resolved_by": 0.0016,
+    "resolved_at": 0.0222
+  },
+  "incidents_sans_resolved_at": 1556,
+  "doublons_lignes_identiques": 0,
+  "doublons_incident_et_compteur": 5,
+  "evenements_meme_minute_meme_incident": 14118,
+  "premier_etat_observe": {
+    "New": 16396,
+    "Active": 6504,
+    "Resolved": 1819,
+    "Awaiting User Info": 193,
+    "Awaiting Problem": 6
+  },
+  "dernier_etat_observe": {
+    "Closed": 24918
+  },
+  "incidents_avec_mises_a_jour_absentes": 9254,
+  "lignes_etat_moins_100": 5,
+  "incidents_rouverts": 275,
+  "groupes_distincts": 78,
+  "made_sla_parcours": {
+    "toujours true": 15803,
+    "true puis false, sans retour": 9114,
+    "toujours false": 1
+  },
+  "made_sla_final": {
+    "true": 15803,
+    "false": 9115
+  },
+  "delai_ouverture_resolution_h": {
+    "1 - Critical | made_sla=false": {
+      "incidents": 265.0,
+      "mediane_h": 89.5
+    },
+    "1 - Critical | made_sla=true": {
+      "incidents": 5.0,
+      "mediane_h": 2.7
+    },
+    "2 - High | made_sla=false": {
+      "incidents": 406.0,
+      "mediane_h": 40.8
+    },
+    "2 - High | made_sla=true": {
+      "incidents": 2.0,
+      "mediane_h": 0.7
+    },
+    "3 - Moderate | made_sla=false": {
+      "incidents": 8136.0,
+      "mediane_h": 212.9
+    },
+    "3 - Moderate | made_sla=true": {
+      "incidents": 13874.0,
+      "mediane_h": 1.1
+    },
+    "4 - Low | made_sla=false": {
+      "incidents": 123.0,
+      "mediane_h": 529.2
+    },
+    "4 - Low | made_sla=true": {
+      "incidents": 551.0,
+      "mediane_h": 1.0
+    }
+  },
+  "heures_ecoulees_a_la_bascule_false": {
+    "1 - Critical": {
+      "count": 265.0,
+      "min": 20.5,
+      "5%": 120.5,
+      "50%": 210.0,
+      "max": 6063.3
+    },
+    "2 - High": {
+      "count": 406.0,
+      "min": 34.2,
+      "5%": 121.1,
+      "50%": 173.4,
+      "max": 3841.4
+    },
+    "3 - Moderate": {
+      "count": 8321.0,
+      "min": 0.0,
+      "5%": 231.5,
+      "50%": 406.6,
+      "max": 8190.6
+    },
+    "4 - Low": {
+      "count": 123.0,
+      "min": 456.4,
+      "5%": 509.4,
+      "50%": 766.5,
+      "max": 8140.8
+    }
+  },
+  "etat_de_la_ligne_de_bascule_false": {
+    "Closed": 9113,
+    "Active": 1,
+    "Resolved": 1
+  },
+  "bascule_false_a_ou_apres_resolution": 8921
+}
