@@ -15,6 +15,7 @@ Trois briques prévues :
 1. [Le besoin](docs/01_besoin.md) : l'utilisatrice, son problème, ses décisions et les objectifs chiffrés
 2. [La faisabilité](docs/02_faisabilite.md) : licence, dates, valeurs manquantes, doublons, et ce que les données ne permettent pas de savoir
 3. [Le cahier des charges](docs/03_cahier_des_charges.md) : ce que fait la version 1 et ce qu'elle ne fait pas, les 3 actions Lean testées, la règle de jugement de l'alerte et les 10 fiches d'indicateurs
+4. [L'architecture](docs/04_architecture.md) : le schéma, les couches de la base, le rôle de chaque outil et les choix à défendre
 
 ## Données
 
