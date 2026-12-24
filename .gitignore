@@ -1,0 +1,38 @@
+# ---------- Secrets : ne vont JAMAIS sur GitHub ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Données : trop lourdes, on les retélécharge avec un script ----------
+data/raw/
+data/interim/
+data/processed/
+*.csv
+*.xes
+*.xes.gz
+*.zip
+*.parquet
+
+# ---------- Python ----------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ---------- Power BI ----------
+# On enregistre le rapport au format "projet" (.pbip), lisible par Git.
+# Le cache des données et les réglages locaux restent sur le PC.
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+*.pbix
+
+# ---------- Docker / PostgreSQL ----------
+pgdata/
+
+# ---------- Système et éditeur ----------
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
