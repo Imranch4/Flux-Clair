@@ -133,7 +133,7 @@ officiel sera fait en SQL à l'étape 7.
 | Formule | médiane et 90ᵉ centile de (`resolved_at` − `opened_at`) |
 | Unité | heures de calendrier |
 | Source | `opened_at`, `resolved_at` |
-| Piège | ce n'est pas du temps travaillé ; 1 546 incidents de la période n'ont pas de date de résolution et sont exclus (on l'affiche) ; ne pas mesurer jusqu'à `closed_at`, qui ajoute environ 5 jours de fermeture automatique |
+| Piège | ce n'est pas du temps travaillé ; 1 546 incidents de la période n'ont pas de `resolved_at` : pour 1 543, on reprend l'heure de leur dernière ligne « Résolu », car `resolved_at` vaut toujours cette heure quand les deux existent (preuve à l'[étape 7](07_makigami.md)) ; les 3 autres, fermés sans résolution, sont exclus ; ne pas mesurer jusqu'à `closed_at`, qui ajoute environ 5 jours de fermeture automatique |
 
 ### I3. Volume d'incidents
 

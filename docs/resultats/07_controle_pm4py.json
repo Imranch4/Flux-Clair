@@ -1,0 +1,30 @@
+{
+  "pm4py_version": "2.7.23.18",
+  "evenements": 140060,
+  "resultats": [
+    {
+      "controle": "étape -> étape suivante (avec les boucles)",
+      "paires": 43,
+      "paires_identiques": 43,
+      "total_pm4py": 115416,
+      "total_sql": 115416,
+      "identique_a_100_pct": true,
+      "differences": {}
+    },
+    {
+      "controle": "équipe -> autre équipe (indice ping-pong)",
+      "paires": 1045,
+      "paires_identiques": 1045,
+      "total_pm4py": 18856,
+      "total_sql": 18856,
+      "identique_a_100_pct": true,
+      "differences": {},
+      "total_I4_sql_parcours_incident": 18856
+    }
+  ],
+  "sensibilite_ordre_lignes_melangees": {
+    "paires_differentes": 47,
+    "passages_deplaces": 6759,
+    "explication": "écarts dus aux événements à la même minute : l'ordre heure -> compteur compte"
+  }
+}

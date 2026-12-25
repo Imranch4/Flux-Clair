@@ -1,4 +1,4 @@
-"""Construit toute la base depuis zéro : brut -> propre -> etoile.
+"""Construit toute la base depuis zéro : brut -> propre -> etoile -> makigami.
 
 Usage :
     python src/telecharger_donnees.py   (une fois)
@@ -47,8 +47,10 @@ def main() -> None:
         executer_fichier(cur, "01_propre.sql")
         print("Couche etoile")
         executer_fichier(cur, "02_etoile.sql")
+        print("Couche makigami")
+        executer_fichier(cur, "03_makigami.sql")
         for table in ["propre.evenement", "etoile.fait_incident",
-                      "etoile.fait_evenement", "etoile.fait_sejour"]:
+                      "etoile.fait_evenement", "etoile.fait_sejour", "makigami.passage"]:
             cur.execute(f"SELECT count(*) FROM {table}")
             print(f"  {table} : {cur.fetchone()[0]:,} lignes".replace(",", " "))
     # Le "with" valide tout d'un coup (une seule transaction) : si une étape échoue,

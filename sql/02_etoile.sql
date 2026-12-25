@@ -135,6 +135,7 @@ par_incident AS (
         incident,
         min(opened_at)                                              AS ouvert_le,
         min(resolved_at)                                            AS resolu_le,
+        max(sys_updated_at) FILTER (WHERE incident_state = 'Resolved') AS derniere_ligne_resolu,
         min(closed_at)                                              AS ferme_le,
         count(*)                                                    AS nb_evenements,
         sum(greatest(coalesce(saut, 1) - 1, 0))::int                AS nb_maj_absentes,
@@ -155,9 +156,14 @@ SELECT
     p.incident,
     p.ouvert_le,
     p.ouvert_le::date                                               AS date_ouverture_id,
-    p.resolu_le,
+    p.resolu_le,                                                    -- valeur officielle (resolved_at)
+    -- resolved_at est TOUJOURS l'heure de la dernière ligne « Resolved » quand les deux existent
+    -- (vérifié par un test). Quand resolved_at manque, on reprend donc cette ligne.
+    coalesce(p.resolu_le, p.derniere_ligne_resolu)                  AS resolu_le_effectif,
+    p.resolu_le IS NULL AND p.derniere_ligne_resolu IS NOT NULL     AS resolution_deduite,
     p.ferme_le,
-    round((extract(epoch FROM p.resolu_le - p.ouvert_le) / 3600)::numeric, 4) AS delai_resolution_h,
+    round((extract(epoch FROM coalesce(p.resolu_le, p.derniere_ligne_resolu) - p.ouvert_le) / 3600)::numeric, 4)
+                                                                    AS delai_resolution_h,
     p.sla_respecte,
     p.priorite_id::smallint,
     p.priorite_ouverture_id::smallint,
@@ -205,9 +211,9 @@ SELECT
     round((extract(epoch FROM s.fin - s.horodatage) / 3600)::numeric, 4) AS duree_h,
     -- Part du séjour avant la résolution : c'est elle qui compte dans le délai et le Makigami.
     round((greatest(extract(epoch FROM
-             least(s.fin, coalesce(i.resolu_le, s.fin)) - s.horodatage), 0) / 3600)::numeric, 4)
+             least(s.fin, coalesce(i.resolu_le_effectif, s.fin)) - s.horodatage), 0) / 3600)::numeric, 4)
                                                                     AS duree_avant_resolution_h,
-    i.resolu_le IS NOT NULL AND s.horodatage >= i.resolu_le         AS apres_resolution
+    i.resolu_le_effectif IS NOT NULL AND s.horodatage >= i.resolu_le_effectif AS apres_resolution
 FROM suite s
 JOIN etoile.fait_incident i USING (incident)
 WHERE s.fin IS NOT NULL;

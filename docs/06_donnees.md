@@ -92,7 +92,7 @@ famille : ouverture, traitement, attente, résolution, clôture), `dim_equipe`
 Les liens entre tables sont des **clés étrangères** : PostgreSQL refuse une
 ligne de fait qui pointerait vers une équipe ou une date inexistante.
 
-## 5. Les tests automatiques (19)
+## 5. Les tests automatiques (19 à cette étape)
 
 Fichier [`tests/test_qualite_donnees.py`](../tests/test_qualite_donnees.py),
 lancé par `python -m pytest`, en local et sur GitHub Actions à chaque envoi.
@@ -116,8 +116,8 @@ Après reconstruction, les 19 tests repassent.
 |---|---|
 | Incidents | 24 644 |
 | Respect du SLA | **63,4 %** (9 020 incidents hors SLA) |
-| Incidents sans date de résolution | 1 546 |
+| Incidents sans `resolved_at` | 1 546 (dont 1 543 avec une date reprise de la dernière ligne « Résolu », règle ajoutée à l'[étape 7](07_makigami.md)) |
 | Incidents avec des mises à jour absentes | 9 135 |
 | Incidents qui ne commencent pas par `New` | 8 465 |
-| Délai médian, priorité 3 | 1,07 h si SLA respecté, 211,45 h si SLA dépassé |
+| Délai médian, priorité 3 | 0,70 h si SLA respecté, 199,95 h si SLA dépassé (avec la règle de l'étape 7) |
 | Taille de la base | 144 Mo |

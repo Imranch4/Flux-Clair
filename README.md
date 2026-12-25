@@ -17,7 +17,8 @@ Trois briques prévues :
 3. [Le cahier des charges](docs/03_cahier_des_charges.md) : ce que fait la version 1 et ce qu'elle ne fait pas, les 3 actions Lean testées, la règle de jugement de l'alerte et les 10 fiches d'indicateurs
 4. [L'architecture](docs/04_architecture.md) : le schéma, les couches de la base, le rôle de chaque outil et les choix à défendre
 5. [L'organisation](docs/05_organisation.md) : les 43 tâches dans GitHub Projects et les habitudes de travail
-6. [Les données](docs/06_donnees.md) : PostgreSQL dans Docker, nettoyage, schéma en étoile et 19 tests de qualité
+6. [Les données](docs/06_donnees.md) : PostgreSQL dans Docker, nettoyage, schéma en étoile et tests de qualité
+7. [La carte Makigami](docs/07_makigami.md) : équipes × étapes en SQL, temps écoulé, retours en arrière, ping-pong, et contrôle à 100 % avec PM4Py
 
 ## Données
 
@@ -41,7 +42,7 @@ python src/construire_base.py
 python -m pytest
 ```
 
-Analyses des étapes 2 et 3 : `python src/faisabilite.py` et `python src/cadrage.py`.
+Analyses des étapes 2 et 3 : `python src/faisabilite.py` et `python src/cadrage.py`. Carte Makigami : `python src/exporter_makigami.py` et contrôle `python src/controle_pm4py.py`.
 
 ## Le sens de `made_sla` : la preuve
 

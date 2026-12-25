@@ -13,7 +13,8 @@ LIGNES_BRUT = 141_712
 INCIDENTS_PERIODE = 24_644
 EVENEMENTS_PERIODE = 140_060
 INCIDENTS_HORS_SLA = 9_020
-INCIDENTS_SANS_RESOLUTION = 1_546
+INCIDENTS_SANS_RESOLVED_AT = 1_546      # champ officiel vide
+INCIDENTS_SANS_AUCUNE_RESOLUTION = 3    # ni resolved_at, ni ligne « Resolved »
 
 COLONNES_PERSONNES = {"caller_id", "opened_by", "assigned_to", "resolved_by",
                       "sys_created_by", "sys_updated_by"}
@@ -128,16 +129,26 @@ def test_aucune_duree_negative(valeur):
 def test_somme_des_sejours_egale_le_delai(valeur):
     """Le temps rangé dans les cases du Makigami doit égaler le délai réel, à 1 minute près."""
     ecart_max = valeur("""
-        SELECT max(abs(s.total - extract(epoch FROM i.resolu_le - greatest(f.premier, i.ouvert_le)) / 3600))
+        SELECT max(abs(s.total - extract(epoch FROM i.resolu_le_effectif - greatest(f.premier, i.ouvert_le)) / 3600))
         FROM (SELECT incident, sum(duree_avant_resolution_h) AS total FROM etoile.fait_sejour GROUP BY 1) s
         JOIN etoile.fait_incident i USING (incident)
         JOIN (SELECT incident, min(horodatage) AS premier FROM etoile.fait_evenement GROUP BY 1) f USING (incident)
-        WHERE i.resolu_le IS NOT NULL AND i.resolu_le >= f.premier AND f.premier >= i.ouvert_le""")
+        WHERE i.resolu_le_effectif IS NOT NULL AND i.resolu_le_effectif >= f.premier AND f.premier >= i.ouvert_le""")
     assert ecart_max < 1 / 60
 
 
 def test_incidents_sans_resolution(valeur):
-    assert valeur("SELECT count(*) FROM etoile.fait_incident WHERE resolu_le IS NULL") == INCIDENTS_SANS_RESOLUTION
+    assert valeur("SELECT count(*) FROM etoile.fait_incident WHERE resolu_le IS NULL") == INCIDENTS_SANS_RESOLVED_AT
+    assert valeur("SELECT count(*) FROM etoile.fait_incident WHERE resolu_le_effectif IS NULL") == INCIDENTS_SANS_AUCUNE_RESOLUTION
+
+
+def test_resolved_at_est_la_derniere_ligne_resolu(valeur):
+    """Preuve qui autorise à reprendre la date de résolution manquante (étape 7)."""
+    assert valeur("""SELECT count(*) FROM etoile.fait_incident i
+                     JOIN (SELECT incident, max(horodatage) AS t FROM etoile.fait_evenement
+                           WHERE etat_id = 7 GROUP BY incident) r USING (incident)
+                     WHERE i.resolu_le IS NOT NULL AND i.resolu_le <> r.t""") == 0
+    assert valeur("SELECT count(*) FROM etoile.fait_incident WHERE resolution_deduite") == 1_543
 
 
 def test_equipe_gardee_quand_la_ligne_est_vide(valeur):

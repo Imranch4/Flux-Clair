@@ -61,7 +61,7 @@ inconnue ». On les traite donc bien comme des valeurs manquantes.
 | `u_symptom` | 23,3 % | gardée, avec une valeur « inconnu » |
 | `assigned_to` | 19,4 % | sert seulement à repérer les changements de groupe : **aucune analyse par personne** |
 | `assignment_group` | 10,0 % | indispensable pour la carte : une ligne sans groupe garde le groupe précédent (à décider à l'étape 6) |
-| `resolved_at` | 2,2 % des lignes, soit **1 556 incidents** | ces incidents sont exclus des calculs de délai, et on dira combien |
+| `resolved_at` | 2,2 % des lignes, soit **1 556 incidents** | corrigé à l'[étape 7](07_makigami.md) : la date est reprise de la dernière ligne « Résolu » pour 1 543 incidents de la période ; seuls 3 restent sans résolution |
 | autres colonnes | moins de 3,5 % | gardées |
 
 ## 5. Les doublons
