@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c1b2c3d4e5f60718c012",
+  "position": {
+    "x": 1184,
+    "y": 80,
+    "z": 6000,
+    "height": 110,
+    "width": 350,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Résultats simulés"
+                    }
+                  },
+                  "Property": "Gain de SLA (points)"
+                }
+              },
+              "queryRef": "Résultats simulés.Gain de SLA (points)",
+              "nativeQueryRef": "Gain de SLA (points)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

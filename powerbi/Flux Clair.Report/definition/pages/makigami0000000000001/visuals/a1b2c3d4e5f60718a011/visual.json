@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "a1b2c3d4e5f60718a011",
+  "position": {
+    "x": 370,
+    "y": 80,
+    "z": 5000,
+    "height": 110,
+    "width": 330,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Parcours"
+                    }
+                  },
+                  "Property": "Part avec 2 passages ou plus"
+                }
+              },
+              "queryRef": "Parcours.Part avec 2 passages ou plus",
+              "nativeQueryRef": "Part avec 2 passages ou plus"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

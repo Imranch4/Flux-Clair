@@ -1,7 +1,10 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
   "pageOrder": [
-    "780fd9759230b4a8dc3c"
+    "780fd9759230b4a8dc3c",
+    "makigami0000000000001",
+    "risque000000000000001",
+    "simulateur00000000001"
   ],
   "activePageName": "780fd9759230b4a8dc3c"
 }

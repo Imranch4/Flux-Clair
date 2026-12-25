@@ -1,0 +1,190 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "b1b2c3d4e5f60718b020",
+  "position": {
+    "x": 20,
+    "y": 205,
+    "z": 9000,
+    "height": 720,
+    "width": 1880,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "rang_risque"
+                }
+              },
+              "queryRef": "Alertes.rang_risque",
+              "nativeQueryRef": "rang_risque"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "incident"
+                }
+              },
+              "queryRef": "Alertes.incident",
+              "nativeQueryRef": "incident"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "ouvert_le"
+                }
+              },
+              "queryRef": "Alertes.ouvert_le",
+              "nativeQueryRef": "ouvert_le"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Priorités"
+                    }
+                  },
+                  "Property": "libelle"
+                }
+              },
+              "queryRef": "Priorités.libelle",
+              "nativeQueryRef": "libelle"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "risque"
+                }
+              },
+              "queryRef": "Alertes.risque",
+              "nativeQueryRef": "risque"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "raison_1"
+                }
+              },
+              "queryRef": "Alertes.raison_1",
+              "nativeQueryRef": "raison_1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "raison_2"
+                }
+              },
+              "queryRef": "Alertes.raison_2",
+              "nativeQueryRef": "raison_2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "raison_3"
+                }
+              },
+              "queryRef": "Alertes.raison_3",
+              "nativeQueryRef": "raison_3"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "depasse_reellement"
+                }
+              },
+              "queryRef": "Alertes.depasse_reellement",
+              "nativeQueryRef": "depasse_reellement"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Alertes"
+                  }
+                },
+                "Property": "rang_risque"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tickets triés du plus risqué au moins risqué, avec les 3 raisons'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
