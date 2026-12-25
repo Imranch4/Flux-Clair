@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-25",
+  "methode": "Vérification à la main par l'auteur du projet, ticket par ticket : les 5 points calculés (ouverture, résolution, priorité finale, SLA, équipes dans l'ordre) comparés aux lignes brutes du fichier d'origine (data/raw/uci_498/incident_event_log.csv), sur la fiche produite par outils/preparer_20_tickets.py.",
+  "historique": "Une première relecture des 20 tickets prévus, faite par une IA (recalcul depuis le CSV), n'est pas comptée ici. Elle a montré que les 20 tickets finissaient tous en priorité 3 : 3 tickets (priorités finales 1, 2 et 4) ont été ajoutés avant la vérification à la main.",
+  "nb_tickets": 23,
+  "nb_justes": 23,
+  "nb_erreurs": 0,
+  "tickets": [
+    {
+      "id": "T01",
+      "incident": "INC0003669",
+      "raison": "tiré au hasard",
+      "verdict": "juste"
+    },
+    {
+      "id": "T02",
+      "incident": "INC0004138",
+      "raison": "tiré au hasard",
+      "verdict": "juste"
+    },
+    {
+      "id": "T03",
+      "incident": "INC0004884",
+      "raison": "tiré au hasard",
+      "verdict": "juste"
+    },
+    {
+      "id": "T04",
+      "incident": "INC0006663",
+      "raison": "tiré au hasard",
+      "verdict": "juste"
+    },
+    {
+      "id": "T05",
+      "incident": "INC0009096",
+      "raison": "résolution déduite",
+      "verdict": "juste"
+    },
+    {
+      "id": "T06",
+      "incident": "INC0009621",
+      "raison": "résolution déduite",
+      "verdict": "juste"
+    },
+    {
+      "id": "T07",
+      "incident": "INC0010101",
+      "raison": "retour vers une équipe déjà vue",
+      "verdict": "juste"
+    },
+    {
+      "id": "T08",
+      "incident": "INC0010470",
+      "raison": "réouverture",
+      "verdict": "juste"
+    },
+    {
+      "id": "T09",
+      "incident": "INC0012674",
+      "raison": "tiré au hasard",
+      "verdict": "juste"
+    },
+    {
+      "id": "T10",
+      "incident": "INC0014459",
+      "raison": "tiré au hasard",
+      "verdict": "juste"
+    },
+    {
+      "id": "T11",
+      "incident": "INC0014581",
+      "raison": "tiré au hasard",
+      "verdict": "juste"
+    },
+    {
+      "id": "T12",
+      "incident": "INC0016677",
+      "raison": "retour vers une équipe déjà vue",
+      "verdict": "juste"
+    },
+    {
+      "id": "T13",
+      "incident": "INC0020051",
+      "raison": "réouverture",
+      "verdict": "juste"
+    },
+    {
+      "id": "T14",
+      "incident": "INC0021343",
+      "raison": "tiré au hasard",
+      "verdict": "juste"
+    },
+    {
+      "id": "T15",
+      "incident": "INC0022415",
+      "raison": "tiré au hasard",
+      "verdict": "juste"
+    },
+    {
+      "id": "T16",
+      "incident": "INC0022976",
+      "raison": "tiré au hasard",
+      "verdict": "juste"
+    },
+    {
+      "id": "T17",
+      "incident": "INC0025694",
+      "raison": "tiré au hasard",
+      "verdict": "juste"
+    },
+    {
+      "id": "T18",
+      "incident": "INC0031362",
+      "raison": "tiré au hasard",
+      "verdict": "juste"
+    },
+    {
+      "id": "T19",
+      "incident": "INC0032250",
+      "raison": "tiré au hasard",
+      "verdict": "juste"
+    },
+    {
+      "id": "T20",
+      "incident": "INC0033768",
+      "raison": "tiré au hasard",
+      "verdict": "juste"
+    },
+    {
+      "id": "T21",
+      "incident": "INC0019075",
+      "raison": "priorité finale 1 - Critical",
+      "verdict": "juste"
+    },
+    {
+      "id": "T22",
+      "incident": "INC0006730",
+      "raison": "priorité finale 2 - High",
+      "verdict": "juste"
+    },
+    {
+      "id": "T23",
+      "incident": "INC0023391",
+      "raison": "priorité finale 4 - Low",
+      "verdict": "juste"
+    }
+  ]
+}

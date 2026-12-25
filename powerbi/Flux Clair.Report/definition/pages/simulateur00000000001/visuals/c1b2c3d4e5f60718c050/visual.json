@@ -3,9 +3,9 @@
   "name": "c1b2c3d4e5f60718c050",
   "position": {
     "x": 460,
-    "y": 830,
+    "y": 762,
     "z": 16000,
-    "height": 150,
+    "height": 220,
     "width": 1440,
     "tabOrder": 16000
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Vérification du jumeau.reglage",
-              "nativeQueryRef": "reglage"
+              "nativeQueryRef": "reglage",
+              "displayName": "Réglage"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Vérification du jumeau.indicateur",
-              "nativeQueryRef": "indicateur"
+              "nativeQueryRef": "indicateur",
+              "displayName": "Indicateur"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "Vérification du jumeau.reel",
-              "nativeQueryRef": "reel"
+              "nativeQueryRef": "reel",
+              "displayName": "Réel (mai)"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "Vérification du jumeau.p5",
-              "nativeQueryRef": "p5"
+              "nativeQueryRef": "p5",
+              "displayName": "Bas (5e centile)"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "Vérification du jumeau.p50",
-              "nativeQueryRef": "p50"
+              "nativeQueryRef": "p50",
+              "displayName": "Médiane"
             },
             {
               "field": {
@@ -97,7 +102,8 @@
                 }
               },
               "queryRef": "Vérification du jumeau.p95",
-              "nativeQueryRef": "p95"
+              "nativeQueryRef": "p95",
+              "displayName": "Haut (95e centile)"
             },
             {
               "field": {
@@ -111,7 +117,8 @@
                 }
               },
               "queryRef": "Vérification du jumeau.ecart_relatif_pct",
-              "nativeQueryRef": "ecart_relatif_pct"
+              "nativeQueryRef": "ecart_relatif_pct",
+              "displayName": "Écart (%)"
             },
             {
               "field": {
@@ -125,7 +132,8 @@
                 }
               },
               "queryRef": "Vérification du jumeau.dans_fourchette",
-              "nativeQueryRef": "dans_fourchette"
+              "nativeQueryRef": "dans_fourchette",
+              "displayName": "Réel dans la fourchette"
             }
           ]
         }

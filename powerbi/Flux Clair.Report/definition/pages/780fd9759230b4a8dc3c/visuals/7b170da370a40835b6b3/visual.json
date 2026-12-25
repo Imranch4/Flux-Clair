@@ -28,7 +28,8 @@
               },
               "queryRef": "Priorités.libelle",
               "nativeQueryRef": "libelle",
-              "active": true
+              "active": true,
+              "displayName": "Priorité finale"
             }
           ]
         },

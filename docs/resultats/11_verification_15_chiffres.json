@@ -123,7 +123,7 @@
       "id": "C14",
       "page": "Simulateur",
       "mesure": "SLA simulé",
-      "filtre": "scénario C50, hypothèse charge_forte",
+      "filtre": "liste « C. Check-list à l'ouverture (50 %) », hypothèse charge_forte",
       "sql": 0.820658,
       "power_bi": 0.820658,
       "identiques": true
@@ -132,7 +132,7 @@
       "id": "C15",
       "page": "Simulateur",
       "mesure": "Heures gagnées par case",
-      "filtre": "scénario A75, case Autres équipes × En cours",
+      "filtre": "liste « A. Bonne équipe dès l'ouverture (75 %) », case Autres équipes × En cours",
       "sql": 12766.83,
       "power_bi": 12766.830000000002,
       "identiques": true

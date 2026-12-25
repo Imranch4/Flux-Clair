@@ -28,7 +28,8 @@
               },
               "queryRef": "Dates.libelle_mois",
               "nativeQueryRef": "libelle_mois",
-              "active": true
+              "active": true,
+              "displayName": "Mois d'ouverture"
             }
           ]
         }
@@ -51,6 +52,19 @@
       "general": [
         {
           "properties": {}
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Mois d''ouverture'"
+                }
+              }
+            }
+          }
         }
       ]
     },

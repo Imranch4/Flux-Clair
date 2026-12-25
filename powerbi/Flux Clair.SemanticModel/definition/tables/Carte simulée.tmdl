@@ -5,7 +5,7 @@ table 'Carte simulée'
 	measure 'Heures simulées' =
 			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
 			RETURN
-			    CALCULATE ( SUM ( 'Carte simulée'[heures_moyennes] ), 'Scénarios'[scenario_id] = sc )
+			    CALCULATE ( SUM ( 'Carte simulée'[heures_moyennes] ), REMOVEFILTERS ( 'Scénarios' ), 'Scénarios'[scenario_id] = sc )
 		formatString: #,0
 		displayFolder: 4. Simulateur
 		lineageTag: 5abb5961-1cec-4fc9-9df0-2b24b8980ad6
@@ -13,13 +13,13 @@ table 'Carte simulée'
 	measure 'Part du temps simulée' =
 			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
 			RETURN
-			    DIVIDE ( CALCULATE ( SUM ( 'Carte simulée'[part_du_temps_pct] ), 'Scénarios'[scenario_id] = sc ), 100 )
+			    DIVIDE ( CALCULATE ( SUM ( 'Carte simulée'[part_du_temps_pct] ), REMOVEFILTERS ( 'Scénarios' ), 'Scénarios'[scenario_id] = sc ), 100 )
 		formatString: 0.0 %;-0.0 %;0.0 %
 		displayFolder: 4. Simulateur
 		lineageTag: 9a371cd9-fea6-4ea4-b381-745808476a75
 
 	/// Heures de la référence moins heures du scénario choisi : où l'action fait gagner du temps.
-	measure 'Heures gagnées par case' = CALCULATE ( SUM ( 'Carte simulée'[heures_moyennes] ), 'Scénarios'[scenario_id] = "REF" ) - [Heures simulées]
+	measure 'Heures gagnées par case' = CALCULATE ( SUM ( 'Carte simulée'[heures_moyennes] ), REMOVEFILTERS ( 'Scénarios' ), 'Scénarios'[scenario_id] = "REF" ) - [Heures simulées]
 		formatString: #,0
 		displayFolder: 4. Simulateur
 		lineageTag: 2afbf17c-2114-4e4f-a0b9-cafaba7b703e

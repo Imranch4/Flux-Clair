@@ -28,7 +28,8 @@
               },
               "queryRef": "Dates.debut_semaine",
               "nativeQueryRef": "debut_semaine",
-              "active": true
+              "active": true,
+              "displayName": "Semaine"
             }
           ]
         },

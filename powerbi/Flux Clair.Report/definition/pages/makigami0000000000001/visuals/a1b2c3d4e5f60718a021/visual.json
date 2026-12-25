@@ -28,7 +28,8 @@
               },
               "queryRef": "Flèches.type_fleche",
               "nativeQueryRef": "type_fleche",
-              "active": true
+              "active": true,
+              "displayName": "Type de flèche"
             }
           ]
         },
@@ -51,7 +52,8 @@
                 }
               },
               "queryRef": "Sum(Flèches.nb)",
-              "nativeQueryRef": "Somme de nb"
+              "nativeQueryRef": "Somme de nb",
+              "displayName": "Nombre de flèches"
             }
           ]
         }

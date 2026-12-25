@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "« dans_les_20_pct » = vrai : les 20 % de tickets jugés les plus risqués (821 tickets). Le modèle ne voit que ce qui est connu 1 h après l'ouverture.",
+                    "value": "« Parmi les 20 % les plus risqués » = True : les 821 tickets jugés les plus risqués. Le modèle ne voit que ce qui est connu 1 h après l'ouverture.",
                     "textStyle": {
                       "fontSize": "12pt"
                     }
@@ -29,7 +29,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "« depasse_reellement » n'est connu qu'après coup : il sert seulement à vérifier l'alerte. « Part des tickets à risque qui dépassent » = ce que donnerait le hasard.",
+                    "value": "« A vraiment dépassé » n'est connu qu'après coup : il sert seulement à vérifier l'alerte. « Part des tickets à risque qui dépassent » = ce que donnerait le hasard.",
                     "textStyle": {
                       "fontSize": "12pt"
                     }

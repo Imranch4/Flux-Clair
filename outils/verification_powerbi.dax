@@ -15,6 +15,6 @@ UNION (
     ROW ( "id", "C11", "valeur", CALCULATE ( [Précision des alertes], 'Priorités'[libelle] = "3 - Modérée" ) ),
     ROW ( "id", "C12", "valeur", [Dépassements trouvés] ),
     ROW ( "id", "C13", "valeur", CALCULATE ( [Tickets signalés], 'Priorités'[libelle] = "4 - Basse" ) ),
-    ROW ( "id", "C14", "valeur", CALCULATE ( [SLA simulé], 'Scénarios'[scenario_id] = "C50", 'Résultats simulés'[hypothese] = "charge_forte" ) ),
-    ROW ( "id", "C15", "valeur", CALCULATE ( [Heures gagnées par case], 'Scénarios'[scenario_id] = "A75", 'Lignes de la carte'[ligne] = "Autres équipes", 'Étapes'[libelle] = "En cours" ) )
+    ROW ( "id", "C14", "valeur", CALCULATE ( [SLA simulé], 'Scénarios'[libelle] = "C. Check-list à l'ouverture (50 %)", 'Résultats simulés'[hypothese] = "charge_forte" ) ),
+    ROW ( "id", "C15", "valeur", CALCULATE ( [Heures gagnées par case], 'Scénarios'[libelle] = "A. Bonne équipe dès l'ouverture (75 %)", 'Lignes de la carte'[ligne] = "Autres équipes", 'Étapes'[libelle] = "En cours" ) )
 )

@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Alertes.rang_risque",
-              "nativeQueryRef": "rang_risque"
+              "nativeQueryRef": "rang_risque",
+              "displayName": "Rang"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Alertes.incident",
-              "nativeQueryRef": "incident"
+              "nativeQueryRef": "incident",
+              "displayName": "Incident"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "Alertes.ouvert_le",
-              "nativeQueryRef": "ouvert_le"
+              "nativeQueryRef": "ouvert_le",
+              "displayName": "Ouvert le"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "Priorités.libelle",
-              "nativeQueryRef": "libelle"
+              "nativeQueryRef": "libelle",
+              "displayName": "Priorité"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "Alertes.risque",
-              "nativeQueryRef": "risque"
+              "nativeQueryRef": "risque",
+              "displayName": "Risque"
             },
             {
               "field": {
@@ -97,7 +102,8 @@
                 }
               },
               "queryRef": "Alertes.raison_1",
-              "nativeQueryRef": "raison_1"
+              "nativeQueryRef": "raison_1",
+              "displayName": "Raison 1"
             },
             {
               "field": {
@@ -111,7 +117,8 @@
                 }
               },
               "queryRef": "Alertes.raison_2",
-              "nativeQueryRef": "raison_2"
+              "nativeQueryRef": "raison_2",
+              "displayName": "Raison 2"
             },
             {
               "field": {
@@ -125,7 +132,8 @@
                 }
               },
               "queryRef": "Alertes.raison_3",
-              "nativeQueryRef": "raison_3"
+              "nativeQueryRef": "raison_3",
+              "displayName": "Raison 3"
             },
             {
               "field": {
@@ -139,7 +147,8 @@
                 }
               },
               "queryRef": "Alertes.depasse_reellement",
-              "nativeQueryRef": "depasse_reellement"
+              "nativeQueryRef": "depasse_reellement",
+              "displayName": "A vraiment dépassé"
             }
           ]
         }

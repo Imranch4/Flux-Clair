@@ -5,7 +5,8 @@ un fichier JSON : ce script les écrit, à partir des noms exacts des tables et 
 
 Usage (Power BI Desktop FERMÉ, sinon il écrasera ces fichiers en enregistrant) :
     python outils/creer_pages_powerbi.py
-Relancer le script remplace les 3 pages (mêmes identifiants) ; la page Direction n'est pas touchée.
+Relancer le script remplace les 3 pages (mêmes identifiants). Sur la page Direction, faite à la main,
+il ne change que des noms affichés et l'unité du nombre d'incidents.
 """
 
 import json
@@ -27,18 +28,23 @@ def mesure(table, nom):
             "queryRef": f"{table}.{nom}", "nativeQueryRef": nom}
 
 
-def colonne(table, nom, active=False):
+def colonne(table, nom, active=False, affiche=None):
     p = {"field": {"Column": {"Expression": {"SourceRef": {"Entity": table}}, "Property": nom}},
          "queryRef": f"{table}.{nom}", "nativeQueryRef": nom}
     if active:
         p["active"] = True
+    if affiche:
+        p["displayName"] = affiche  # nom lisible dans le visuel, à la place du nom technique
     return p
 
 
-def somme(table, nom):
-    return {"field": {"Aggregation": {"Expression": {"Column": {"Expression": {"SourceRef": {"Entity": table}},
+def somme(table, nom, affiche=None):
+    p = {"field": {"Aggregation": {"Expression": {"Column": {"Expression": {"SourceRef": {"Entity": table}},
                                                                  "Property": nom}}, "Function": 0}},
-            "queryRef": f"Sum({table}.{nom})", "nativeQueryRef": f"Somme de {nom}"}
+         "queryRef": f"Sum({table}.{nom})", "nativeQueryRef": f"Somme de {nom}"}
+    if affiche:
+        p["displayName"] = affiche
+    return p
 
 
 def litteral(v):
@@ -73,14 +79,21 @@ def titre(texte):
     return {"title": [{"properties": {"show": litteral("true"), "text": litteral("'" + texte.replace("'", "''") + "'")}}]}
 
 
-def carte(table, nom):
-    return {"visualType": "cardVisual",
-            "query": {"queryState": {"Data": {"projections": [mesure(table, nom)]}}},
-            "drillFilterOtherVisuals": True}
+def carte(table, nom, unites=False):
+    v = {"visualType": "cardVisual",
+         "query": {"queryState": {"Data": {"projections": [mesure(table, nom)]}}},
+         "drillFilterOtherVisuals": True}
+    if unites:
+        # Affiche 4 105 et non « 4K » : unité d'affichage « aucune » (1D).
+        v["objects"] = {"value": [{"properties": {"displayUnits": litteral("1D")},
+                                   "selector": {"id": "default"}}]}
+    return v
 
 
-def segment(table, nom, choix_unique=False):
+def segment(table, nom, choix_unique=False, entete=None):
     objets = {"data": [{"properties": {"mode": litteral("'Basic'")}}], "general": [{"properties": {}}]}
+    if entete:
+        objets["header"] = [{"properties": {"text": litteral("'" + entete.replace("'", "''") + "'")}}]
     if choix_unique:
         objets["selection"] = [{"properties": {"singleSelect": litteral("true")}}]
     return {"visualType": "slicer",
@@ -142,8 +155,8 @@ NOTE_DONNEES = "Données issues de ServiceNow (UCI, CC BY 4.0). Projet personnel
 def page_makigami():
     v = []
     v.append(("a1b2c3d4e5f60718a001", 20, 10, 1400, 60, texte("Carte Makigami : équipes en lignes, étapes en colonnes, part du temps écoulé", "24pt", True)))
-    v.append(("a1b2c3d4e5f60718a002", 1440, 0, 220, 190, segment("Dates", "libelle_mois")))
-    v.append(("a1b2c3d4e5f60718a003", 1680, 0, 220, 190, segment("Priorités", "libelle")))
+    v.append(("a1b2c3d4e5f60718a002", 1440, 0, 220, 190, segment("Dates", "libelle_mois", entete="Mois d'ouverture")))
+    v.append(("a1b2c3d4e5f60718a003", 1680, 0, 220, 190, segment("Priorités", "libelle", entete="Priorité finale")))
     cartes = [("Parcours", "Passages entre équipes par incident"), ("Parcours", "Part avec 2 passages ou plus"),
               ("Parcours", "Part avec retour vers une équipe déjà vue"), ("Passages", "Part du temps en attente")]
     for i, (t, m) in enumerate(cartes):
@@ -153,7 +166,8 @@ def page_makigami():
         "Part du temps écoulé et temps médian d'un passage, par case (équipe x étape)",
         couleur=("Passages", "Part du temps"))))
     v.append(("a1b2c3d4e5f60718a021", 20, 780, 900, 290, barres(
-        colonne("Flèches", "type_fleche", active=True), somme("Flèches", "nb"),
+        colonne("Flèches", "type_fleche", active=True, affiche="Type de flèche"),
+        somme("Flèches", "nb", affiche="Nombre de flèches"),
         "Flèches entre cases, par type (toute la période)")))
     v.append(("a1b2c3d4e5f60718a022", 940, 780, 960, 290, texte(
         "Lecture : plus la case est rouge, plus le service y passe de temps écoulé (avant la résolution).\n"
@@ -166,20 +180,22 @@ def page_makigami():
 def page_risque():
     v = []
     v.append(("b1b2c3d4e5f60718b001", 20, 10, 1400, 60, texte("Tickets à risque : mai 2016, risque de dépasser le SLA, calculé 1 h après l'ouverture", "24pt", True)))
-    v.append(("b1b2c3d4e5f60718b002", 1440, 0, 220, 190, segment("Alertes", "dans_les_20_pct")))
-    v.append(("b1b2c3d4e5f60718b003", 1680, 0, 220, 190, segment("Priorités", "libelle")))
+    v.append(("b1b2c3d4e5f60718b002", 1440, 0, 220, 190, segment("Alertes", "dans_les_20_pct", entete="Parmi les 20 % les plus risqués")))
+    v.append(("b1b2c3d4e5f60718b003", 1680, 0, 220, 190, segment("Priorités", "libelle", entete="Priorité finale")))
     cartes = [("Alertes", "Tickets notés"), ("Alertes", "Tickets signalés"), ("Alertes", "Précision des alertes"),
               ("Alertes", "Dépassements trouvés"), ("Alertes", "Part des tickets à risque qui dépassent")]
     for i, (t, m) in enumerate(cartes):
-        v.append((f"b1b2c3d4e5f60718b01{i}", 20 + i * 282, 80, 270, 110, carte(t, m)))
-    cols = [colonne("Alertes", "rang_risque"), colonne("Alertes", "incident"), colonne("Alertes", "ouvert_le"),
-            colonne("Priorités", "libelle"), colonne("Alertes", "risque"), colonne("Alertes", "raison_1"),
-            colonne("Alertes", "raison_2"), colonne("Alertes", "raison_3"), colonne("Alertes", "depasse_reellement")]
+        v.append((f"b1b2c3d4e5f60718b01{i}", 20 + i * 282, 80, 270, 110, carte(t, m, unites=(i == 0))))
+    cols = [colonne("Alertes", "rang_risque", affiche="Rang"), colonne("Alertes", "incident", affiche="Incident"),
+            colonne("Alertes", "ouvert_le", affiche="Ouvert le"), colonne("Priorités", "libelle", affiche="Priorité"),
+            colonne("Alertes", "risque", affiche="Risque"), colonne("Alertes", "raison_1", affiche="Raison 1"),
+            colonne("Alertes", "raison_2", affiche="Raison 2"), colonne("Alertes", "raison_3", affiche="Raison 3"),
+            colonne("Alertes", "depasse_reellement", affiche="A vraiment dépassé")]
     tri = ({"Column": {"Expression": {"SourceRef": {"Entity": "Alertes"}}, "Property": "rang_risque"}}, "Ascending")
     v.append(("b1b2c3d4e5f60718b020", 20, 205, 1880, 720, tableau(cols, "Tickets triés du plus risqué au moins risqué, avec les 3 raisons", tri)))
     v.append(("b1b2c3d4e5f60718b021", 20, 935, 1880, 135, texte(
-        "« dans_les_20_pct » = vrai : les 20 % de tickets jugés les plus risqués (821 tickets). Le modèle ne voit que ce qui est connu 1 h après l'ouverture.\n"
-        "« depasse_reellement » n'est connu qu'après coup : il sert seulement à vérifier l'alerte. « Part des tickets à risque qui dépassent » = ce que donnerait le hasard.\n"
+        "« Parmi les 20 % les plus risqués » = True : les 821 tickets jugés les plus risqués. Le modèle ne voit que ce qui est connu 1 h après l'ouverture.\n"
+        "« A vraiment dépassé » n'est connu qu'après coup : il sert seulement à vérifier l'alerte. « Part des tickets à risque qui dépassent » = ce que donnerait le hasard.\n"
         "Raisons = effet estimé de chaque information sur le risque (en points). Une aide pour choisir quoi regarder en premier, pas une décision automatique. " + NOTE_DONNEES, "12pt")))
     return "risque000000000000001", "Tickets à risque", v
 
@@ -187,8 +203,9 @@ def page_risque():
 def page_simulateur():
     v = []
     v.append(("c1b2c3d4e5f60718c001", 20, 10, 1880, 60, texte("Simulateur : choisis une action Lean et son efficacité, la carte, le SLA et le délai de mai 2016 changent", "24pt", True)))
-    v.append(("c1b2c3d4e5f60718c002", 20, 80, 420, 430, segment("Scénarios", "libelle", choix_unique=True)))
-    v.append(("c1b2c3d4e5f60718c003", 20, 520, 420, 190, segment("Résultats simulés", "hypothese", choix_unique=True)))
+    v.append(("c1b2c3d4e5f60718c002", 20, 80, 420, 430, segment("Scénarios", "libelle", choix_unique=True, entete="Action et efficacité")))
+    v.append(("c1b2c3d4e5f60718c003", 20, 520, 420, 190, segment("Résultats simulés", "hypothese", choix_unique=True,
+                                                                  entete="Hypothèse")))
     ligne1 = ["SLA simulé", "Fourchette du SLA simulé", "Gain de SLA (points)", "Fourchette du gain de SLA"]
     ligne2 = ["Délai médian simulé (h)", "Fourchette du délai médian simulé", "Gain de délai médian (h)",
               "Fourchette du gain de délai médian"]
@@ -196,17 +213,19 @@ def page_simulateur():
         v.append((f"c1b2c3d4e5f60718c01{i}", 460 + i * 362, 80, 350, 110, carte("Résultats simulés", m)))
     for i, m in enumerate(ligne2):
         v.append((f"c1b2c3d4e5f60718c02{i}", 460 + i * 362, 200, 350, 110, carte("Résultats simulés", m)))
-    v.append(("c1b2c3d4e5f60718c030", 460, 320, 710, 500, matrice(
+    v.append(("c1b2c3d4e5f60718c030", 460, 320, 710, 430, matrice(
         [mesure("Carte simulée", "Heures simulées")], "Carte simulée de mai : heures écoulées par case",
         couleur=("Carte simulée", "Heures simulées"))))
-    v.append(("c1b2c3d4e5f60718c031", 1190, 320, 710, 500, matrice(
+    v.append(("c1b2c3d4e5f60718c031", 1190, 320, 710, 430, matrice(
         [mesure("Carte simulée", "Heures gagnées par case")], "Heures gagnées par case par rapport à la référence",
         couleur=("Carte simulée", "Heures gagnées par case", VERT))))
     v.append(("c1b2c3d4e5f60718c040", 20, 720, 420, 100, carte("Incidents", "SLA réel de mai")))
     v.append(("c1b2c3d4e5f60718c041", 20, 830, 420, 100, carte("Incidents", "Délai médian réel de mai (h)")))
-    cols = [colonne("Vérification du jumeau", c) for c in
-            ("reglage", "indicateur", "reel", "p5", "p50", "p95", "ecart_relatif_pct", "dans_fourchette")]
-    v.append(("c1b2c3d4e5f60718c050", 460, 830, 1440, 150, tableau(
+    noms = {"reglage": "Réglage", "indicateur": "Indicateur", "reel": "Réel (mai)", "p5": "Bas (5e centile)",
+            "p50": "Médiane", "p95": "Haut (95e centile)", "ecart_relatif_pct": "Écart (%)",
+            "dans_fourchette": "Réel dans la fourchette"}
+    cols = [colonne("Vérification du jumeau", c, affiche=n) for c, n in noms.items()]
+    v.append(("c1b2c3d4e5f60718c050", 460, 762, 1440, 220, tableau(
         cols, "Le jumeau sans action comparé à la réalité de mai (hypothèses de base)"),
         [filtre_egal("Vérification du jumeau", "hypothese", "'base'", "c1b2c3d4e5f60718cf01")]))
     v.append(("c1b2c3d4e5f60718c060", 20, 990, 1880, 85, texte(
@@ -234,10 +253,30 @@ def ecrire_page(nom_page, titre_page, visuels):
          "height": 1080, "width": 1920}, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def retoucher_direction():
+    """Page Direction (faite à la main) : seulement des noms lisibles et le nombre d'incidents en entier."""
+    dossier = RAPPORT / "pages" / "780fd9759230b4a8dc3c" / "visuals"
+    noms = {"libelle_mois": "Mois d'ouverture", "debut_semaine": "Semaine", "libelle": "Priorité finale"}
+    for f in dossier.glob("*/visual.json"):
+        c = json.loads(f.read_text(encoding="utf-8"))
+        v = c["visual"]
+        for role in v.get("query", {}).get("queryState", {}).values():
+            for proj in role["projections"]:
+                if proj.get("nativeQueryRef") in noms and "Column" in proj["field"]:
+                    proj["displayName"] = noms[proj["nativeQueryRef"]]
+        if v["visualType"] == "slicer":
+            v.setdefault("objects", {})["header"] = [{"properties": {"text": litteral("'Mois d''ouverture'")}}]
+        if v["visualType"] == "cardVisual" and \
+                v["query"]["queryState"]["Data"]["projections"][0]["nativeQueryRef"] == "Incidents":
+            v.setdefault("objects", {})["value"] = carte("Incidents", "Incidents", unites=True)["objects"]["value"]
+        f.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def main():
     pages = [page_makigami(), page_risque(), page_simulateur()]
     for p in pages:
         ecrire_page(*p)
+    retoucher_direction()
     meta_chemin = RAPPORT / "pages" / "pages.json"
     meta = json.loads(meta_chemin.read_text(encoding="utf-8"))
     for nom, _, _ in pages:

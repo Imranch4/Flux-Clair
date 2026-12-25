@@ -1,5 +1,5 @@
 {
-  "source": "Power BI Desktop, modèle « Flux Clair » ouvert, requête outils/verification_powerbi.dax lancée le 2026-12-25 par le serveur MCP Power BI Modeling (valeurs recopiées telles quelles)",
+  "source": "Power BI Desktop, modèle « Flux Clair » ouvert, requête outils/verification_powerbi.dax lancée le 2026-12-25 par le serveur MCP Power BI Modeling (valeurs recopiées telles quelles). 2e passage, après la correction de la mesure « Heures gagnées par case » : C14 et C15 filtrent maintenant le libellé du scénario, comme la liste de la page (au 1er passage, filtré sur le code, C15 était juste mais la page était fausse : -124 581,45 h avec le libellé).",
   "valeurs": {
     "C01": 24644,
     "C02": 0.3985547526403558,

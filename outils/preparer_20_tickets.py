@@ -8,7 +8,9 @@ La personne qui vérifie compare les deux et coche « juste » ou « erreur ».
 
 Choix des tickets (graine fixe, donc toujours les mêmes) : 14 tirés au hasard parmi les
 24 644 incidents, plus 6 cas difficiles (2 résolutions déduites, 2 retours vers une
-équipe déjà vue, 2 réouvertures).
+équipe déjà vue, 2 réouvertures). Une première relecture a montré que ces 20 tickets
+finissent tous en priorité 3 (94 % des incidents) : 3 tickets sont ajoutés, un par
+priorité finale 1, 2 et 4. Les 20 premiers ne changent pas (mêmes tirages).
 
 La fiche reste dans data/verification/ (ignoré par Git) : elle contient des lignes du
 journal, et le dépôt ne copie pas les données. Seul le résultat de la vérification est
@@ -55,6 +57,11 @@ def choisir(cur):
         candidats = [r[0] for r in cur.fetchall() if r[0] not in raisons]
         for i in rnd.sample(candidats, 2):
             raisons[i] = raison
+    for prio in (1, 2, 4):
+        cur.execute("select incident from etoile.fait_incident where priorite_id = %s "
+                    "order by incident", (prio,))
+        candidats = [r[0] for r in cur.fetchall() if r[0] not in raisons]
+        raisons[rnd.choice(candidats)] = f"priorité finale {PRIO_EN[prio]}"
     return raisons
 
 
@@ -122,14 +129,21 @@ function resultat() {
   zone.select();
   document.getElementById('etat').textContent = manquants
     ? manquants + ' ticket(s) pas encore vérifié(s).'
-    : 'Les 20 tickets sont vérifiés. Fais Ctrl+C, puis colle le texte dans la conversation.';
+    : 'Tous les tickets sont vérifiés. Fais Ctrl+C, puis colle le texte dans la conversation.';
 }
 """
 
 
+def ordre(raisons):
+    """Les 20 tickets prévus (T01-T20), puis les 3 ajoutés par priorité (T21-T23)."""
+    ajoutes = [i for i, r in raisons.items() if r.startswith("priorité finale")]
+    return sorted(i for i in raisons if i not in ajoutes) + ajoutes
+
+
 def fiche(raisons, brut, calc):
     blocs = []
-    for k, (inc, raison) in enumerate(sorted(raisons.items()), start=1):
+    for k, inc in enumerate(ordre(raisons), start=1):
+        raison = raisons[inc]
         tid = f"T{k:02d}"
         c = calc[inc]
         entete = "".join(f"<th>{html.escape(col)}</th>" for col in COLONNES)
@@ -161,7 +175,7 @@ def fiche(raisons, brut, calc):
 </div>""")
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <title>Flux Clair - vérification de 20 tickets</title><style>{CSS}</style></head><body>
-<h1>Vérification à la main de 20 tickets</h1>
+<h1>Vérification à la main de 23 tickets</h1>
 <div class="aide">
 <b>Ce que tu fais, pour chaque ticket :</b> regarde le tableau du haut (le fichier d'origine) et
 vérifie les 5 points du tableau du bas (ce que le programme a calculé). Puis coche
@@ -169,7 +183,9 @@ vérifie les 5 points du tableau du bas (ce que le programme a calculé). Puis c
 <b>3 règles à connaître :</b><br>
 • Les dates du fichier sont écrites jour/mois/année (29/2/2016 = 29 février 2016).<br>
 • Dans la colonne <b>assignment_group</b>, un « ? » veut dire « pas renseigné » : le ticket reste
-dans l'équipe d'avant. On ne compte qu'une fois une équipe qui revient sur plusieurs lignes de suite.<br>
+dans l'équipe d'avant. On ne compte qu'une fois une équipe qui revient sur plusieurs lignes de suite.
+Si les premières lignes ont « ? » alors qu'aucune équipe n'est encore connue, le programme écrit
+« aucune équipe » au début de la liste (ce n'est pas compté comme un passage entre équipes).<br>
 • « ? » dans <b>resolved_at</b> veut dire « vide ».<br><br>
 À la fin, clique sur le bouton tout en bas, puis copie le texte et colle-le dans la conversation.
 </div>
@@ -189,7 +205,7 @@ def main():
     page = SORTIE / "fiche_20_tickets.html"
     page.write_text(fiche(raisons, brut, calc), encoding="utf-8")
     liste = [{"id": f"T{k:02d}", "incident": inc, "raison": raisons[inc], **calc[inc]}
-             for k, inc in enumerate(sorted(raisons), start=1)]
+             for k, inc in enumerate(ordre(raisons), start=1)]
     LISTE.write_text(json.dumps(liste, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Fiche écrite : {page}")
     print(f"Liste des tickets : {LISTE.relative_to(RACINE)}")

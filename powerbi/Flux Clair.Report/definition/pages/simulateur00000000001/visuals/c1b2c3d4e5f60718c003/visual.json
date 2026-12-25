@@ -53,6 +53,19 @@
           "properties": {}
         }
       ],
+      "header": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Hypothèse'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "selection": [
         {
           "properties": {

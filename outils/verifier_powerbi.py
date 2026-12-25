@@ -25,6 +25,9 @@ SORTIE_SQL = RACINE / "docs" / "resultats" / "11_chiffres_sql.json"
 SORTIE_BILAN = RACINE / "docs" / "resultats" / "11_verification_15_chiffres.json"
 FICHIER_DAX = RACINE / "outils" / "verification_powerbi.dax"
 
+# Les filtres sont posés sur les colonnes qu'utilisent les listes des pages (par exemple le
+# libellé du scénario, pas son code) : une première version filtrait sur le code et n'a pas vu
+# une mesure fausse dans la page Simulateur.
 MAI = "date_ouverture_id >= '2016-05-01' and date_ouverture_id < '2016-06-01'"
 
 # (id, page, mesure, filtre lisible, expression DAX, requête SQL)
@@ -91,13 +94,16 @@ CHIFFRES = [
      "CALCULATE ( [Tickets signalés], 'Priorités'[libelle] = \"4 - Basse\" )",
      "select count(*) from alerte.score a join etoile.fait_incident f using (incident) "
      "where a.dans_les_20_pct and f.priorite_id = 4"),
-    ("C14", "Simulateur", "SLA simulé", "scénario C50, hypothèse charge_forte",
-     "CALCULATE ( [SLA simulé], 'Scénarios'[scenario_id] = \"C50\", "
+    ("C14", "Simulateur", "SLA simulé",
+     "liste « C. Check-list à l'ouverture (50 %) », hypothèse charge_forte",
+     "CALCULATE ( [SLA simulé], 'Scénarios'[libelle] = \"C. Check-list à l'ouverture (50 %)\", "
      "'Résultats simulés'[hypothese] = \"charge_forte\" )",
      "select p50 / 100 from jumeau.resume where reglage = 'avril' "
      "and hypothese = 'charge_forte' and scenario_id = 'C50' and indicateur = 'taux_sla_pct'"),
-    ("C15", "Simulateur", "Heures gagnées par case", "scénario A75, case Autres équipes × En cours",
-     "CALCULATE ( [Heures gagnées par case], 'Scénarios'[scenario_id] = \"A75\", "
+    ("C15", "Simulateur", "Heures gagnées par case",
+     "liste « A. Bonne équipe dès l'ouverture (75 %) », case Autres équipes × En cours",
+     "CALCULATE ( [Heures gagnées par case], "
+     "'Scénarios'[libelle] = \"A. Bonne équipe dès l'ouverture (75 %)\", "
      "'Lignes de la carte'[ligne] = \"Autres équipes\", 'Étapes'[libelle] = \"En cours\" )",
      "select sum(heures_moyennes) filter (where scenario_id = 'REF') "
      "- sum(heures_moyennes) filter (where scenario_id = 'A75') "
