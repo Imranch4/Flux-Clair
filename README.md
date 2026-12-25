@@ -20,6 +20,7 @@ Trois briques prévues :
 6. [Les données](docs/06_donnees.md) : PostgreSQL dans Docker, nettoyage, schéma en étoile et tests de qualité
 7. [La carte Makigami](docs/07_makigami.md) : équipes × étapes en SQL, temps écoulé, retours en arrière, ping-pong, et contrôle à 100 % avec PM4Py
 8. [L'alerte précoce](docs/08_alerte.md) : risque de dépasser le SLA 1 h après l'ouverture, sans fuite d'information, comparé à une règle simple
+9. [Le jumeau numérique](docs/09_jumeau.md) : simulation SimPy réglée sur les données réelles, vérifiée sur mai 2016, hypothèses et effet de 3 actions Lean, en fourchette
 
 ## Données
 
@@ -41,6 +42,7 @@ docker compose up -d
 python src/telecharger_donnees.py
 python src/construire_base.py
 python src/alerte.py
+python src/jumeau.py
 python -m pytest
 ```
 

@@ -219,6 +219,10 @@ officiel sera fait en SQL à l'étape 7.
 | Source | sorties de la simulation, I1 et I2 réels de mai |
 | Piège | le jumeau démarre « vide », alors que le vrai service avait déjà des tickets en cours : on retire une période de chauffe du calcul. La taille et les horaires des équipes sont des hypothèses, et leurs variations sont montrées |
 
+*Étape 9 : réglé sur mars-avril comme prévu, le jumeau échoue sur mai (délai médian
+22 h au lieu de 2 h), à cause de la rupture de mars. Une variante réglée sur avril
+seul, annoncée comme ajoutée après coup, atteint la cible : voir l'[étape 9](09_jumeau.md).*
+
 Le **gain d'une action** n'est pas un 11ᵉ indicateur : c'est la différence de I1
 et de I2 entre le jumeau sans action et le jumeau avec l'action, toujours en
 fourchette.

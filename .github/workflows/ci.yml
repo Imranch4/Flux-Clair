@@ -51,5 +51,10 @@ jobs:
       - name: Entraîner et tester l'alerte précoce
         run: python src/alerte.py
 
+      # Mode rapide : 10 simulations par cas au lieu de 100 (la machine de GitHub n'a que 2 cœurs).
+      # Les chiffres publiés viennent du calcul complet ; ici on vérifie que tout tourne et reste cohérent.
+      - name: Faire tourner le jumeau numérique (mode rapide)
+        run: python src/jumeau.py --simulations 10
+
       - name: Lancer les tests
         run: python -m pytest -v
