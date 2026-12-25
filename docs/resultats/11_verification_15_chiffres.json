@@ -1,0 +1,141 @@
+{
+  "identiques": 15,
+  "total": 15,
+  "chiffres": [
+    {
+      "id": "C01",
+      "page": "Direction",
+      "mesure": "Incidents",
+      "filtre": "aucun",
+      "sql": 24644,
+      "power_bi": 24644,
+      "identiques": true
+    },
+    {
+      "id": "C02",
+      "page": "Direction",
+      "mesure": "Taux de respect du SLA",
+      "filtre": "mois 2016-03",
+      "sql": 0.3985547526403558,
+      "power_bi": 0.3985547526403558,
+      "identiques": true
+    },
+    {
+      "id": "C03",
+      "page": "Direction",
+      "mesure": "Délai médian (h)",
+      "filtre": "mois 2016-04",
+      "sql": 2.7,
+      "power_bi": 2.7,
+      "identiques": true
+    },
+    {
+      "id": "C04",
+      "page": "Direction",
+      "mesure": "Délai 90e centile (h)",
+      "filtre": "priorité 4 - Basse",
+      "sql": 447.86332000000056,
+      "power_bi": 447.86332000000056,
+      "identiques": true
+    },
+    {
+      "id": "C05",
+      "page": "Direction",
+      "mesure": "Incidents hors SLA",
+      "filtre": "priorité 2 - Haute",
+      "sql": 402,
+      "power_bi": 402,
+      "identiques": true
+    },
+    {
+      "id": "C06",
+      "page": "Direction",
+      "mesure": "Incidents par semaine complète",
+      "filtre": "aucun",
+      "sql": 1844.0,
+      "power_bi": 1844,
+      "identiques": true
+    },
+    {
+      "id": "C07",
+      "page": "Makigami",
+      "mesure": "Part du temps",
+      "filtre": "case Équipe 70 × En cours",
+      "sql": 0.02778268744725222,
+      "power_bi": 0.027782687447252218,
+      "identiques": true
+    },
+    {
+      "id": "C08",
+      "page": "Makigami",
+      "mesure": "Temps médian par passage (h)",
+      "filtre": "case Équipe 9 × Attente fournisseur",
+      "sql": 1384.78335,
+      "power_bi": 1384.78335,
+      "identiques": true
+    },
+    {
+      "id": "C09",
+      "page": "Makigami",
+      "mesure": "Part avec retour vers une équipe déjà vue",
+      "filtre": "priorité 3 - Modérée",
+      "sql": 0.10463513397087965,
+      "power_bi": 0.10463513397087965,
+      "identiques": true
+    },
+    {
+      "id": "C10",
+      "page": "Makigami",
+      "mesure": "Part du temps en attente",
+      "filtre": "mois 2016-05",
+      "sql": 0.33269606247813244,
+      "power_bi": 0.3326960624781325,
+      "identiques": true
+    },
+    {
+      "id": "C11",
+      "page": "Tickets à risque",
+      "mesure": "Précision des alertes",
+      "filtre": "priorité 3 - Modérée",
+      "sql": 0.5945121951219512,
+      "power_bi": 0.5945121951219512,
+      "identiques": true
+    },
+    {
+      "id": "C12",
+      "page": "Tickets à risque",
+      "mesure": "Dépassements trouvés",
+      "filtre": "aucun",
+      "sql": 0.32993401319736054,
+      "power_bi": 0.32993401319736054,
+      "identiques": true
+    },
+    {
+      "id": "C13",
+      "page": "Tickets à risque",
+      "mesure": "Tickets signalés",
+      "filtre": "priorité 4 - Basse",
+      "sql": 2,
+      "power_bi": 2,
+      "identiques": true
+    },
+    {
+      "id": "C14",
+      "page": "Simulateur",
+      "mesure": "SLA simulé",
+      "filtre": "scénario C50, hypothèse charge_forte",
+      "sql": 0.820658,
+      "power_bi": 0.820658,
+      "identiques": true
+    },
+    {
+      "id": "C15",
+      "page": "Simulateur",
+      "mesure": "Heures gagnées par case",
+      "filtre": "scénario A75, case Autres équipes × En cours",
+      "sql": 12766.83,
+      "power_bi": 12766.830000000002,
+      "identiques": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+// Étape 11 : 15 chiffres du rapport, à comparer au SQL.
+// À coller dans Power BI Desktop, vue « Requête DAX », puis Exécuter.
+EVALUATE
+UNION (
+    ROW ( "id", "C01", "valeur", [Incidents] ),
+    ROW ( "id", "C02", "valeur", CALCULATE ( [Taux de respect du SLA], Dates[libelle_mois] = "2016-03" ) ),
+    ROW ( "id", "C03", "valeur", CALCULATE ( [Délai médian (h)], Dates[libelle_mois] = "2016-04" ) ),
+    ROW ( "id", "C04", "valeur", CALCULATE ( [Délai 90e centile (h)], 'Priorités'[libelle] = "4 - Basse" ) ),
+    ROW ( "id", "C05", "valeur", CALCULATE ( [Incidents hors SLA], 'Priorités'[libelle] = "2 - Haute" ) ),
+    ROW ( "id", "C06", "valeur", [Incidents par semaine complète] ),
+    ROW ( "id", "C07", "valeur", CALCULATE ( [Part du temps], 'Lignes de la carte'[ligne] = "Équipe 70", 'Étapes'[libelle] = "En cours" ) ),
+    ROW ( "id", "C08", "valeur", CALCULATE ( [Temps médian par passage (h)], 'Lignes de la carte'[ligne] = "Équipe 9", 'Étapes'[libelle] = "Attente fournisseur" ) ),
+    ROW ( "id", "C09", "valeur", CALCULATE ( [Part avec retour vers une équipe déjà vue], 'Priorités'[libelle] = "3 - Modérée" ) ),
+    ROW ( "id", "C10", "valeur", CALCULATE ( [Part du temps en attente], Dates[libelle_mois] = "2016-05" ) ),
+    ROW ( "id", "C11", "valeur", CALCULATE ( [Précision des alertes], 'Priorités'[libelle] = "3 - Modérée" ) ),
+    ROW ( "id", "C12", "valeur", [Dépassements trouvés] ),
+    ROW ( "id", "C13", "valeur", CALCULATE ( [Tickets signalés], 'Priorités'[libelle] = "4 - Basse" ) ),
+    ROW ( "id", "C14", "valeur", CALCULATE ( [SLA simulé], 'Scénarios'[scenario_id] = "C50", 'Résultats simulés'[hypothese] = "charge_forte" ) ),
+    ROW ( "id", "C15", "valeur", CALCULATE ( [Heures gagnées par case], 'Scénarios'[scenario_id] = "A75", 'Lignes de la carte'[ligne] = "Autres équipes", 'Étapes'[libelle] = "En cours" ) )
+)

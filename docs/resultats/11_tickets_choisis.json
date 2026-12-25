@@ -1,0 +1,319 @@
+[
+  {
+    "id": "T01",
+    "incident": "INC0003669",
+    "raison": "tiré au hasard",
+    "ouvert_le": "07/03/2016 14:58",
+    "resolu_le": "10/03/2016 11:26",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "non",
+    "delai_h": 68.4667,
+    "equipes": [
+      "Group 70",
+      "Group 69"
+    ]
+  },
+  {
+    "id": "T02",
+    "incident": "INC0004138",
+    "raison": "tiré au hasard",
+    "ouvert_le": "08/03/2016 10:46",
+    "resolu_le": "11/03/2016 18:55",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "non",
+    "delai_h": 80.15,
+    "equipes": [
+      "Group 20",
+      "Group 76",
+      "Group 70",
+      "Group 76",
+      "Group 70"
+    ]
+  },
+  {
+    "id": "T03",
+    "incident": "INC0004884",
+    "raison": "tiré au hasard",
+    "ouvert_le": "09/03/2016 13:10",
+    "resolu_le": "11/03/2016 15:15",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "non",
+    "delai_h": 50.0833,
+    "equipes": [
+      "Group 74",
+      "Group 73"
+    ]
+  },
+  {
+    "id": "T04",
+    "incident": "INC0006663",
+    "raison": "tiré au hasard",
+    "ouvert_le": "14/03/2016 12:00",
+    "resolu_le": "22/03/2016 15:48",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "non",
+    "delai_h": 195.8,
+    "equipes": [
+      "Group 70",
+      "Group 25"
+    ]
+  },
+  {
+    "id": "T05",
+    "incident": "INC0009096",
+    "raison": "résolution déduite",
+    "ouvert_le": "20/03/2016 08:39",
+    "resolu_le": "20/03/2016 08:39",
+    "resolution_deduite": true,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "oui",
+    "delai_h": 0.0,
+    "equipes": [
+      "Group 70"
+    ]
+  },
+  {
+    "id": "T06",
+    "incident": "INC0009621",
+    "raison": "résolution déduite",
+    "ouvert_le": "21/03/2016 15:57",
+    "resolu_le": "21/03/2016 15:57",
+    "resolution_deduite": true,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "oui",
+    "delai_h": 0.0,
+    "equipes": [
+      "Group 70"
+    ]
+  },
+  {
+    "id": "T07",
+    "incident": "INC0010101",
+    "raison": "retour vers une équipe déjà vue",
+    "ouvert_le": "22/03/2016 14:59",
+    "resolu_le": "29/03/2016 09:37",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "non",
+    "delai_h": 162.6333,
+    "equipes": [
+      "Group 70",
+      "Group 3",
+      "Group 70",
+      "Group 54",
+      "Group 70",
+      "Group 5"
+    ]
+  },
+  {
+    "id": "T08",
+    "incident": "INC0010470",
+    "raison": "réouverture",
+    "ouvert_le": "23/03/2016 11:12",
+    "resolu_le": "14/04/2016 14:28",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "non",
+    "delai_h": 531.2667,
+    "equipes": [
+      "Group 65"
+    ]
+  },
+  {
+    "id": "T09",
+    "incident": "INC0012674",
+    "raison": "tiré au hasard",
+    "ouvert_le": "29/03/2016 16:04",
+    "resolu_le": "07/04/2016 14:39",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "non",
+    "delai_h": 214.5833,
+    "equipes": [
+      "aucune équipe",
+      "Group 28",
+      "Group 26",
+      "Group 29",
+      "Group 28"
+    ]
+  },
+  {
+    "id": "T10",
+    "incident": "INC0014459",
+    "raison": "tiré au hasard",
+    "ouvert_le": "03/04/2016 06:56",
+    "resolu_le": "03/04/2016 08:15",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "oui",
+    "delai_h": 1.3167,
+    "equipes": [
+      "Group 64"
+    ]
+  },
+  {
+    "id": "T11",
+    "incident": "INC0014581",
+    "raison": "tiré au hasard",
+    "ouvert_le": "04/04/2016 08:27",
+    "resolu_le": "04/04/2016 08:31",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "oui",
+    "delai_h": 0.0667,
+    "equipes": [
+      "Group 24"
+    ]
+  },
+  {
+    "id": "T12",
+    "incident": "INC0016677",
+    "raison": "retour vers une équipe déjà vue",
+    "ouvert_le": "07/04/2016 16:32",
+    "resolu_le": "07/04/2016 17:24",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "oui",
+    "delai_h": 0.8667,
+    "equipes": [
+      "Group 70",
+      "Group 39",
+      "Group 70",
+      "Group 39"
+    ]
+  },
+  {
+    "id": "T13",
+    "incident": "INC0020051",
+    "raison": "réouverture",
+    "ouvert_le": "16/04/2016 14:39",
+    "resolu_le": "28/04/2016 09:39",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "non",
+    "delai_h": 283.0,
+    "equipes": [
+      "Group 70",
+      "Group 25",
+      "Group 72",
+      "Group 70",
+      "Group 59"
+    ]
+  },
+  {
+    "id": "T14",
+    "incident": "INC0021343",
+    "raison": "tiré au hasard",
+    "ouvert_le": "20/04/2016 13:30",
+    "resolu_le": "20/04/2016 13:38",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "oui",
+    "delai_h": 0.1333,
+    "equipes": [
+      "Group 70"
+    ]
+  },
+  {
+    "id": "T15",
+    "incident": "INC0022415",
+    "raison": "tiré au hasard",
+    "ouvert_le": "25/04/2016 14:52",
+    "resolu_le": "25/04/2016 15:08",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "oui",
+    "delai_h": 0.2667,
+    "equipes": [
+      "Group 70"
+    ]
+  },
+  {
+    "id": "T16",
+    "incident": "INC0022976",
+    "raison": "tiré au hasard",
+    "ouvert_le": "27/04/2016 03:00",
+    "resolu_le": "27/04/2016 03:12",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "oui",
+    "delai_h": 0.2,
+    "equipes": [
+      "Group 70"
+    ]
+  },
+  {
+    "id": "T17",
+    "incident": "INC0025694",
+    "raison": "tiré au hasard",
+    "ouvert_le": "04/05/2016 08:59",
+    "resolu_le": "10/05/2016 10:14",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "non",
+    "delai_h": 145.25,
+    "equipes": [
+      "Group 70",
+      "Group 10",
+      "Group 58",
+      "Group 10",
+      "Group 39",
+      "Group 58",
+      "Group 10",
+      "Group 39"
+    ]
+  },
+  {
+    "id": "T18",
+    "incident": "INC0031362",
+    "raison": "tiré au hasard",
+    "ouvert_le": "19/05/2016 16:17",
+    "resolu_le": "25/05/2016 10:39",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "oui",
+    "delai_h": 138.3667,
+    "equipes": [
+      "Group 22",
+      "Group 6"
+    ]
+  },
+  {
+    "id": "T19",
+    "incident": "INC0032250",
+    "raison": "tiré au hasard",
+    "ouvert_le": "23/05/2016 13:57",
+    "resolu_le": "26/05/2016 15:58",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "oui",
+    "delai_h": 74.0167,
+    "equipes": [
+      "Group 70",
+      "Group 19",
+      "Group 56",
+      "Group 57",
+      "Group 19",
+      "Group 56"
+    ]
+  },
+  {
+    "id": "T20",
+    "incident": "INC0033768",
+    "raison": "tiré au hasard",
+    "ouvert_le": "30/05/2016 11:34",
+    "resolu_le": "31/05/2016 11:17",
+    "resolution_deduite": false,
+    "priorite": "3 - Moderate",
+    "sla_respecte": "oui",
+    "delai_h": 23.7167,
+    "equipes": [
+      "Group 24",
+      "Group 49"
+    ]
+  }
+]
