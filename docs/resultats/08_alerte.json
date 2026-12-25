@@ -1,0 +1,69 @@
+{
+  "protocole": "apprentissage 29/02-30/04/2016, test mai 2016, informations connues à ouverture + 1 h",
+  "tickets": {
+    "apprentissage": 11540,
+    "test": 4105
+  },
+  "taux_depassement": {
+    "apprentissage": 0.5863,
+    "test": 0.4061
+  },
+  "validation_interne_16_30_avril": {
+    "régression logistique": {
+      "precision_moyenne": 0.6525,
+      "rappel_a_20_pct": 0.307,
+      "precision_a_20_pct": 0.6838,
+      "auc_roc": 0.6691
+    },
+    "arbres boostés": {
+      "precision_moyenne": 0.6673,
+      "rappel_a_20_pct": 0.3058,
+      "precision_a_20_pct": 0.681,
+      "auc_roc": 0.6896
+    },
+    "règle simple": {
+      "precision_moyenne": 0.4898,
+      "rappel_a_20_pct": 0.237,
+      "precision_a_20_pct": 0.5278,
+      "auc_roc": 0.5448
+    }
+  },
+  "modele_choisi": "arbres boostés",
+  "test_mai": {
+    "modele": {
+      "precision_moyenne": 0.6331,
+      "rappel_a_20_pct": 0.3299,
+      "precision_a_20_pct": 0.6699,
+      "auc_roc": 0.6947
+    },
+    "regle_simple": {
+      "precision_moyenne": 0.4255,
+      "rappel_a_20_pct": 0.2169,
+      "precision_a_20_pct": 0.4403,
+      "auc_roc": 0.5163
+    },
+    "hasard_precision_moyenne": 0.4061
+  },
+  "bootstrap_modele_moins_regle": {
+    "ecart_precision_moyenne_ic95": [
+      0.1879,
+      0.2289
+    ],
+    "ecart_rappel_20_pct_ic95": [
+      0.0969,
+      0.1316
+    ],
+    "tirages": 1000
+  },
+  "verdict": "le modèle fait mieux que la règle simple",
+  "exploratoire_apprentissage_avril_seul": {
+    "modele": {
+      "precision_moyenne": 0.6103,
+      "rappel_a_20_pct": 0.3191,
+      "precision_a_20_pct": 0.648,
+      "auc_roc": 0.6697
+    },
+    "attention": "analyse ajoutée après avoir vu la rupture de mars : ne remplace pas le protocole"
+  },
+  "tickets_alerte_mai": 821
+}

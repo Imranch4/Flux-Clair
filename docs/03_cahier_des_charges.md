@@ -46,6 +46,10 @@ temps. C'est justement ce que le jumeau sert à estimer, avec ses hypothèses
 | + 24 h | 51,5 % | 62,6 % | 88,1 % |
 | + 72 h | 39,4 % | 75,2 % | 81,0 % |
 
+*Ces chiffres ont été calculés avant la correction de la date de résolution
+(étape 7). Après correction, 15 645 tickets (63,5 %) sont encore ouverts à
++ 1 h. Le choix de + 1 h ne change pas : voir l'[étape 8](08_alerte.md).*
+
 À **+ 1 h**, le ticket a déjà été trié (priorité, catégorie, première équipe), et
 **95,4 %** des futurs dépassements sont encore ouverts : on peut encore agir. Plus
 tard, l'alerte devient plus facile, mais elle arrive trop tard.

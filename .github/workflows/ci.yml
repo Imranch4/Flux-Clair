@@ -45,8 +45,11 @@ jobs:
       - name: Télécharger les données (UCI, empreinte vérifiée)
         run: python src/telecharger_donnees.py
 
-      - name: Construire la base (brut, propre, etoile)
+      - name: Construire la base (brut, propre, etoile, makigami, alerte)
         run: python src/construire_base.py
+
+      - name: Entraîner et tester l'alerte précoce
+        run: python src/alerte.py
 
       - name: Lancer les tests
         run: python -m pytest -v
