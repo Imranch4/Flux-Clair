@@ -6,7 +6,7 @@ un fichier JSON : ce script les écrit, à partir des noms exacts des tables et 
 Usage (Power BI Desktop FERMÉ, sinon il écrasera ces fichiers en enregistrant) :
     python outils/creer_pages_powerbi.py
 Relancer le script remplace les 3 pages (mêmes identifiants). Sur la page Direction, faite à la main,
-il ne change que des noms affichés et l'unité du nombre d'incidents.
+il ne change que des noms affichés.
 """
 
 import json
@@ -79,15 +79,13 @@ def titre(texte):
     return {"title": [{"properties": {"show": litteral("true"), "text": litteral("'" + texte.replace("'", "''") + "'")}}]}
 
 
-def carte(table, nom, unites=False):
-    v = {"visualType": "cardVisual",
-         "query": {"queryState": {"Data": {"projections": [mesure(table, nom)]}}},
-         "drillFilterOtherVisuals": True}
-    if unites:
-        # Affiche 4 105 et non « 4K » : unité d'affichage « aucune » (1D).
-        v["objects"] = {"value": [{"properties": {"displayUnits": litteral("1D")},
-                                   "selector": {"id": "default"}}]}
-    return v
+def carte(table, nom):
+    # Remarque : Power BI Desktop affiche les grands nombres en milliers (« 4K »). Une propriété
+    # « displayUnits » écrite ici a été retirée par Power BI à l'enregistrement : elle n'est pas
+    # reconnue pour ce visuel, on garde donc l'affichage par défaut.
+    return {"visualType": "cardVisual",
+            "query": {"queryState": {"Data": {"projections": [mesure(table, nom)]}}},
+            "drillFilterOtherVisuals": True}
 
 
 def segment(table, nom, choix_unique=False, entete=None):
@@ -185,7 +183,7 @@ def page_risque():
     cartes = [("Alertes", "Tickets notés"), ("Alertes", "Tickets signalés"), ("Alertes", "Précision des alertes"),
               ("Alertes", "Dépassements trouvés"), ("Alertes", "Part des tickets à risque qui dépassent")]
     for i, (t, m) in enumerate(cartes):
-        v.append((f"b1b2c3d4e5f60718b01{i}", 20 + i * 282, 80, 270, 110, carte(t, m, unites=(i == 0))))
+        v.append((f"b1b2c3d4e5f60718b01{i}", 20 + i * 282, 80, 270, 110, carte(t, m)))
     cols = [colonne("Alertes", "rang_risque", affiche="Rang"), colonne("Alertes", "incident", affiche="Incident"),
             colonne("Alertes", "ouvert_le", affiche="Ouvert le"), colonne("Priorités", "libelle", affiche="Priorité"),
             colonne("Alertes", "risque", affiche="Risque"), colonne("Alertes", "raison_1", affiche="Raison 1"),
@@ -213,10 +211,10 @@ def page_simulateur():
         v.append((f"c1b2c3d4e5f60718c01{i}", 460 + i * 362, 80, 350, 110, carte("Résultats simulés", m)))
     for i, m in enumerate(ligne2):
         v.append((f"c1b2c3d4e5f60718c02{i}", 460 + i * 362, 200, 350, 110, carte("Résultats simulés", m)))
-    v.append(("c1b2c3d4e5f60718c030", 460, 320, 710, 430, matrice(
+    v.append(("c1b2c3d4e5f60718c030", 460, 320, 710, 482, matrice(
         [mesure("Carte simulée", "Heures simulées")], "Carte simulée de mai : heures écoulées par case",
         couleur=("Carte simulée", "Heures simulées"))))
-    v.append(("c1b2c3d4e5f60718c031", 1190, 320, 710, 430, matrice(
+    v.append(("c1b2c3d4e5f60718c031", 1190, 320, 710, 482, matrice(
         [mesure("Carte simulée", "Heures gagnées par case")], "Heures gagnées par case par rapport à la référence",
         couleur=("Carte simulée", "Heures gagnées par case", VERT))))
     v.append(("c1b2c3d4e5f60718c040", 20, 720, 420, 100, carte("Incidents", "SLA réel de mai")))
@@ -225,7 +223,7 @@ def page_simulateur():
             "p50": "Médiane", "p95": "Haut (95e centile)", "ecart_relatif_pct": "Écart (%)",
             "dans_fourchette": "Réel dans la fourchette"}
     cols = [colonne("Vérification du jumeau", c, affiche=n) for c, n in noms.items()]
-    v.append(("c1b2c3d4e5f60718c050", 460, 762, 1440, 220, tableau(
+    v.append(("c1b2c3d4e5f60718c050", 460, 810, 1440, 175, tableau(
         cols, "Le jumeau sans action comparé à la réalité de mai (hypothèses de base)"),
         [filtre_egal("Vérification du jumeau", "hypothese", "'base'", "c1b2c3d4e5f60718cf01")]))
     v.append(("c1b2c3d4e5f60718c060", 20, 990, 1880, 85, texte(
@@ -254,7 +252,7 @@ def ecrire_page(nom_page, titre_page, visuels):
 
 
 def retoucher_direction():
-    """Page Direction (faite à la main) : seulement des noms lisibles et le nombre d'incidents en entier."""
+    """Page Direction (faite à la main) : seulement des noms lisibles."""
     dossier = RAPPORT / "pages" / "780fd9759230b4a8dc3c" / "visuals"
     noms = {"libelle_mois": "Mois d'ouverture", "debut_semaine": "Semaine", "libelle": "Priorité finale"}
     for f in dossier.glob("*/visual.json"):
@@ -266,9 +264,10 @@ def retoucher_direction():
                     proj["displayName"] = noms[proj["nativeQueryRef"]]
         if v["visualType"] == "slicer":
             v.setdefault("objects", {})["header"] = [{"properties": {"text": litteral("'Mois d''ouverture'")}}]
-        if v["visualType"] == "cardVisual" and \
-                v["query"]["queryState"]["Data"]["projections"][0]["nativeQueryRef"] == "Incidents":
-            v.setdefault("objects", {})["value"] = carte("Incidents", "Incidents", unites=True)["objects"]["value"]
+        if v["visualType"] == "cardVisual" and "value" in v.get("objects", {}):
+            del v["objects"]["value"]  # propriété non reconnue par Power BI (voir carte())
+            if not v["objects"]:
+                del v["objects"]
         f.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
@@ -282,6 +281,7 @@ def main():
     for nom, _, _ in pages:
         if nom not in meta["pageOrder"]:
             meta["pageOrder"].append(nom)
+    meta["activePageName"] = "780fd9759230b4a8dc3c"  # le rapport s'ouvre sur la page Direction
     meta_chemin.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Pages écrites :", ", ".join(t for _, t, _ in pages))
 

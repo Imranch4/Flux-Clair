@@ -135,7 +135,8 @@ noms d'équipes sont codés dans les données.
 ## 8. Les limites
 
 - **Publier le rapport sur le web demande une licence Power BI Pro ou PPU.** Le compte
-  étudiant sera vérifié à l'étape 11. Sans licence, la démo sera une vidéo et des captures.
+  étudiant a été vérifié à l'étape 11 : sa licence est gratuite. La démo est donc une vidéo et
+  des captures (voir [l'évaluation](11_evaluation.md#4-la-publication-sur-le-web)).
 - **Le rapport lit des résultats calculés à l'avance.** Le simulateur ne relance pas
   SimPy : il montre les 10 scénarios et leurs hypothèses déjà simulés à l'étape 9.
 - **Les pages écrites par script** utilisent le format PBIR, en préversion dans la version

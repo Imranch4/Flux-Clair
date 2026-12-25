@@ -33,25 +33,7 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true,
-    "objects": {
-      "value": [
-        {
-          "properties": {
-            "displayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ]
-    }
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [

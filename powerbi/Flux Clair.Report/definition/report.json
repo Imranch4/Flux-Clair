@@ -62,5 +62,5 @@
     "customMemoryLimit": "1048576",
     "customTimeoutLimit": "225"
   },
-  "linguisticSchemaSyncVersion": 0
+  "linguisticSchemaSyncVersion": 2
 }

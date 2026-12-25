@@ -1,2 +1,441 @@
 cultureInfo fr-FR
 
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "priorités.libelle": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Priorités",
+			          "ConceptualProperty": "libelle"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Priorité finale": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Priorité": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dates.libelle_mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dates",
+			          "ConceptualProperty": "libelle_mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mois d'ouverture": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dates.debut_semaine": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dates",
+			          "ConceptualProperty": "debut_semaine"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Semaine": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "flèches.type_fleche": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Flèches",
+			          "ConceptualProperty": "type_fleche"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Type de flèche": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "alertes.rang_risque": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Alertes",
+			          "ConceptualProperty": "rang_risque"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rang": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "alertes.incident": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Alertes",
+			          "ConceptualProperty": "incident"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Incident": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "alertes.ouvert_le": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Alertes",
+			          "ConceptualProperty": "ouvert_le"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ouvert le": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "alertes.risque": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Alertes",
+			          "ConceptualProperty": "risque"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Risque": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "alertes.raison_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Alertes",
+			          "ConceptualProperty": "raison_1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Raison 1": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "alertes.raison_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Alertes",
+			          "ConceptualProperty": "raison_2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Raison 2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "alertes.raison_3": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Alertes",
+			          "ConceptualProperty": "raison_3"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Raison 3": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "alertes.depasse_reellement": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Alertes",
+			          "ConceptualProperty": "depasse_reellement"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "A vraiment dépassé": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vérification_du_jumeau.reglage": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vérification du jumeau",
+			          "ConceptualProperty": "reglage"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Réglage": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vérification_du_jumeau.indicateur": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vérification du jumeau",
+			          "ConceptualProperty": "indicateur"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Indicateur": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vérification_du_jumeau.reel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vérification du jumeau",
+			          "ConceptualProperty": "reel"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Réel (mai)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vérification_du_jumeau.p5": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vérification du jumeau",
+			          "ConceptualProperty": "p5"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bas (5e centile)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vérification_du_jumeau.p50": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vérification du jumeau",
+			          "ConceptualProperty": "p50"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Médiane": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vérification_du_jumeau.p95": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vérification du jumeau",
+			          "ConceptualProperty": "p95"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Haut (95e centile)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vérification_du_jumeau.ecart_relatif_pct": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vérification du jumeau",
+			          "ConceptualProperty": "ecart_relatif_pct"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Écart (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vérification_du_jumeau.dans_fourchette": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vérification du jumeau",
+			          "ConceptualProperty": "dans_fourchette"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Réel dans la fourchette": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+
