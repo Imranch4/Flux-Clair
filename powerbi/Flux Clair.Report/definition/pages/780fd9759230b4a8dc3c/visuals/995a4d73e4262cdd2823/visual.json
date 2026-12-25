@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "995a4d73e4262cdd2823",
+  "position": {
+    "x": 0,
+    "y": 267.5,
+    "z": 7000,
+    "height": 707.5,
+    "width": 997.5,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "lineClusteredColumnComboChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dates"
+                    }
+                  },
+                  "Property": "debut_semaine"
+                }
+              },
+              "queryRef": "Dates.debut_semaine",
+              "nativeQueryRef": "debut_semaine",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Incidents"
+                    }
+                  },
+                  "Property": "Incidents"
+                }
+              },
+              "queryRef": "Incidents.Incidents",
+              "nativeQueryRef": "Incidents"
+            }
+          ]
+        },
+        "Y2": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Incidents"
+                    }
+                  },
+                  "Property": "Taux de respect du SLA"
+                }
+              },
+              "queryRef": "Incidents.Taux de respect du SLA",
+              "nativeQueryRef": "Taux de respect du SLA"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dates"
+                  }
+                },
+                "Property": "debut_semaine"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "84c2f465198ebed0271e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dates"
+              }
+            },
+            "Property": "debut_semaine"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a8bb9a4f43c52d4a2459",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Incidents"
+              }
+            },
+            "Property": "Incidents"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "32528030412bbd03adc3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Incidents"
+              }
+            },
+            "Property": "Taux de respect du SLA"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

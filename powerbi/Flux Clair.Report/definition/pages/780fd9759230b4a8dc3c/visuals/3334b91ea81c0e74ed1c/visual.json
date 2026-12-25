@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "3334b91ea81c0e74ed1c",
+  "position": {
+    "x": 1325.0000762939453,
+    "y": 104.00001525878906,
+    "z": 2000,
+    "height": 117.5,
+    "width": 240,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Incidents"
+                    }
+                  },
+                  "Property": "Délai médian (h)"
+                }
+              },
+              "queryRef": "Incidents.Délai médian (h)",
+              "nativeQueryRef": "Délai médian (h)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

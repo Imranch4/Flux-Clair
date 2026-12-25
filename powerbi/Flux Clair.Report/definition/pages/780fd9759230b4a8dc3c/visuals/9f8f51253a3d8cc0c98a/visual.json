@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "9f8f51253a3d8cc0c98a",
+  "position": {
+    "x": 20,
+    "y": 992.5,
+    "z": 8003,
+    "height": 87.5,
+    "width": 1900,
+    "tabOrder": 8003
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Délais = temps écoulé (heures de calendrier), pas temps travaillé. Mars 2016 : rupture inexpliquée (60 % hors SLA, contre 23 % en avril et en mai). La dernière semaine de mai est incomplète. Données issues de ServiceNow (UCI, CC BY 4.0). Projet personnel, sans lien avec Framatome.",
+                    "textStyle": {
+                      "fontSize": "20pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

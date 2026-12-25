@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "41ee15036be1d02d29db",
+  "position": {
+    "x": 1566.0000610351563,
+    "y": 104.00001525878906,
+    "z": 6000,
+    "height": 117.5,
+    "width": 275,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Passages"
+                    }
+                  },
+                  "Property": "Part du temps en attente"
+                }
+              },
+              "queryRef": "Passages.Part du temps en attente",
+              "nativeQueryRef": "Part du temps en attente"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

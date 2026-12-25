@@ -37,7 +37,6 @@ table Dates
 		lineageTag: f6ea6a5f-42e6-4f74-a8fe-08d8887bddb6
 		summarizeBy: none
 		sourceColumn: libelle_mois
-		sortByColumn: mois
 
 		annotation SummarizationSetBy = Automatic
 
@@ -84,9 +83,11 @@ table Dates
 		source =
 				let
 				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
-				    etoile_dim_date = Source{[Schema="etoile",Item="dim_date"]}[Data]
+				    etoile_dim_date = Source{[Schema="etoile",Item="dim_date"]}[Data],
+				    // Seulement la période étudiée (incidents ouverts du 29/02 au 31/05/2016) : les filtres n'affichent pas de mois vides.
+				    Periode = Table.SelectRows(etoile_dim_date, each [date_id] >= #date(2016, 2, 29) and [date_id] <= #date(2016, 5, 31))
 				in
-				    etoile_dim_date
+				    Periode
 
 	annotation PBI_ResultType = Table
 

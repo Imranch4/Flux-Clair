@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e3f110d194b35675e7d6",
+  "position": {
+    "x": 680.00007629394531,
+    "y": 104.00001525878906,
+    "z": 1000,
+    "height": 117.5,
+    "width": 202.5,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Incidents"
+                    }
+                  },
+                  "Property": "Taux de respect du SLA"
+                }
+              },
+              "queryRef": "Incidents.Taux de respect du SLA",
+              "nativeQueryRef": "Taux de respect du SLA"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
