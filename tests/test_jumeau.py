@@ -158,6 +158,11 @@ def test_carte_de_chaque_scenario_fait_100_pct(cur):
         assert float(s) == pytest.approx(100, abs=0.05)
 
 
+def test_la_carte_simulee_a_les_memes_lignes_que_la_reelle(valeur):
+    assert valeur("""SELECT count(*) FROM jumeau.carte c
+                     LEFT JOIN makigami.dim_ligne d USING (ligne) WHERE d.ligne IS NULL""") == 0
+
+
 def test_check_list_retire_l_attente_utilisateur_de_la_carte(valeur):
     ref = valeur("SELECT sum(heures_moyennes) FROM jumeau.carte WHERE scenario_id = 'REF' AND etat_id = 3")
     c75 = valeur("SELECT coalesce(sum(heures_moyennes), 0) FROM jumeau.carte WHERE scenario_id = 'C75' AND etat_id = 3")

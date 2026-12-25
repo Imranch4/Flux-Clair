@@ -53,6 +53,17 @@ SELECT e.equipe_id,
             ELSE 'Autres équipes' END                                AS ligne
 FROM etoile.dim_equipe e LEFT JOIN t USING (equipe_id);
 
+-- Les 12 lignes de la carte, dans l'ordre d'affichage. Power BI s'en sert pour la carte
+-- réelle (makigami.passage) et pour la carte simulée (jumeau.carte).
+CREATE TABLE makigami.dim_ligne AS
+SELECT ligne,
+       min(CASE WHEN ligne LIKE 'Équipe%' THEN rang_temps
+                WHEN ligne = 'Autres équipes' THEN 11 ELSE 12 END)::int AS ordre_ligne
+FROM makigami.ligne_equipe
+GROUP BY ligne;
+
+ALTER TABLE makigami.dim_ligne ADD PRIMARY KEY (ligne);
+
 -- ---------------------------------------------------------------- Cases (I7)
 
 CREATE VIEW makigami.case_carte AS

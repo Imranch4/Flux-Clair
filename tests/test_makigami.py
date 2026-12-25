@@ -70,3 +70,10 @@ def test_pm4py_trouve_les_memes_passages_que_le_sql():
     r = controler()
     for resultat in r["resultats"]:
         assert resultat["identique_a_100_pct"], resultat["controle"]
+
+
+def test_dim_ligne_donne_12_lignes_dans_l_ordre(cur, valeur):
+    cur.execute("SELECT ordre_ligne FROM makigami.dim_ligne ORDER BY ordre_ligne")
+    assert [r[0] for r in cur.fetchall()] == list(range(1, 13))
+    assert valeur("""SELECT count(*) FROM makigami.ligne_equipe l
+                     LEFT JOIN makigami.dim_ligne d USING (ligne) WHERE d.ligne IS NULL""") == 0
