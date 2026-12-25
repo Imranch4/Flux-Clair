@@ -1,0 +1,256 @@
+table 'Résultats simulés'
+	lineageTag: d7f98f27-acbe-4506-85e4-6951283b8f27
+
+	/// Taux de respect du SLA simulé pour mai 2016 (médiane de 100 simulations). Une estimation, pas une promesse.
+	measure 'SLA simulé' =
+			VAR h = CALCULATE ( SELECTEDVALUE ( 'Résultats simulés'[hypothese], "base" ), REMOVEFILTERS ( 'Scénarios' ) )
+			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
+			RETURN
+			    DIVIDE ( CALCULATE ( MAX ( 'Résultats simulés'[p50] ), 'Résultats simulés'[indicateur] = "taux_sla_pct", 'Résultats simulés'[hypothese] = h, 'Scénarios'[scenario_id] = sc ), 100 )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: 4. Simulateur
+		lineageTag: 113ce5fb-23a9-4858-a64d-42f893e1eae3
+
+	/// 5e centile des simulations.
+	measure 'SLA simulé bas' =
+			VAR h = CALCULATE ( SELECTEDVALUE ( 'Résultats simulés'[hypothese], "base" ), REMOVEFILTERS ( 'Scénarios' ) )
+			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
+			RETURN
+			    DIVIDE ( CALCULATE ( MAX ( 'Résultats simulés'[p5] ), 'Résultats simulés'[indicateur] = "taux_sla_pct", 'Résultats simulés'[hypothese] = h, 'Scénarios'[scenario_id] = sc ), 100 )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: 4. Simulateur
+		lineageTag: cde5695a-9e00-4976-bb73-c65310a6ec45
+
+	/// 95e centile des simulations.
+	measure 'SLA simulé haut' =
+			VAR h = CALCULATE ( SELECTEDVALUE ( 'Résultats simulés'[hypothese], "base" ), REMOVEFILTERS ( 'Scénarios' ) )
+			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
+			RETURN
+			    DIVIDE ( CALCULATE ( MAX ( 'Résultats simulés'[p95] ), 'Résultats simulés'[indicateur] = "taux_sla_pct", 'Résultats simulés'[hypothese] = h, 'Scénarios'[scenario_id] = sc ), 100 )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: 4. Simulateur
+		lineageTag: 3a0e6c04-a38e-4ff0-b739-713f1522de7a
+
+	/// Différence avec la référence, en points de pourcentage, simulation par simulation (médiane).
+	measure 'Gain de SLA (points)' =
+			VAR h = CALCULATE ( SELECTEDVALUE ( 'Résultats simulés'[hypothese], "base" ), REMOVEFILTERS ( 'Scénarios' ) )
+			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
+			RETURN
+			    CALCULATE ( MAX ( 'Résultats simulés'[gain_p50] ), 'Résultats simulés'[indicateur] = "taux_sla_pct", 'Résultats simulés'[hypothese] = h, 'Scénarios'[scenario_id] = sc )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 4. Simulateur
+		lineageTag: 806bfbbb-3819-4443-9a94-e64158d38a03
+
+	measure 'Gain de SLA bas' =
+			VAR h = CALCULATE ( SELECTEDVALUE ( 'Résultats simulés'[hypothese], "base" ), REMOVEFILTERS ( 'Scénarios' ) )
+			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
+			RETURN
+			    CALCULATE ( MAX ( 'Résultats simulés'[gain_p5] ), 'Résultats simulés'[indicateur] = "taux_sla_pct", 'Résultats simulés'[hypothese] = h, 'Scénarios'[scenario_id] = sc )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 4. Simulateur
+		lineageTag: 9ca559b3-d242-4345-b0c0-4a22146d087f
+
+	measure 'Gain de SLA haut' =
+			VAR h = CALCULATE ( SELECTEDVALUE ( 'Résultats simulés'[hypothese], "base" ), REMOVEFILTERS ( 'Scénarios' ) )
+			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
+			RETURN
+			    CALCULATE ( MAX ( 'Résultats simulés'[gain_p95] ), 'Résultats simulés'[indicateur] = "taux_sla_pct", 'Résultats simulés'[hypothese] = h, 'Scénarios'[scenario_id] = sc )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 4. Simulateur
+		lineageTag: 9c7f09fe-1025-4450-90f8-bca8d5aef2cf
+
+	measure 'Délai médian simulé (h)' =
+			VAR h = CALCULATE ( SELECTEDVALUE ( 'Résultats simulés'[hypothese], "base" ), REMOVEFILTERS ( 'Scénarios' ) )
+			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
+			RETURN
+			    CALCULATE ( MAX ( 'Résultats simulés'[p50] ), 'Résultats simulés'[indicateur] = "delai_median_h", 'Résultats simulés'[hypothese] = h, 'Scénarios'[scenario_id] = sc )
+		formatString: #,0.00
+		displayFolder: 4. Simulateur
+		lineageTag: cbd27b5d-7b9e-4022-8648-f95490ed6aee
+
+	measure 'Délai médian simulé bas (h)' =
+			VAR h = CALCULATE ( SELECTEDVALUE ( 'Résultats simulés'[hypothese], "base" ), REMOVEFILTERS ( 'Scénarios' ) )
+			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
+			RETURN
+			    CALCULATE ( MAX ( 'Résultats simulés'[p5] ), 'Résultats simulés'[indicateur] = "delai_median_h", 'Résultats simulés'[hypothese] = h, 'Scénarios'[scenario_id] = sc )
+		formatString: #,0.00
+		displayFolder: 4. Simulateur
+		lineageTag: 174bdc10-2a81-4ce0-9087-928d8e3ac6eb
+
+	measure 'Délai médian simulé haut (h)' =
+			VAR h = CALCULATE ( SELECTEDVALUE ( 'Résultats simulés'[hypothese], "base" ), REMOVEFILTERS ( 'Scénarios' ) )
+			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
+			RETURN
+			    CALCULATE ( MAX ( 'Résultats simulés'[p95] ), 'Résultats simulés'[indicateur] = "delai_median_h", 'Résultats simulés'[hypothese] = h, 'Scénarios'[scenario_id] = sc )
+		formatString: #,0.00
+		displayFolder: 4. Simulateur
+		lineageTag: 9ab92f6f-b6cc-40eb-940d-1c9c310537f2
+
+	/// Négatif = le délai baisse.
+	measure 'Gain de délai médian (h)' =
+			VAR h = CALCULATE ( SELECTEDVALUE ( 'Résultats simulés'[hypothese], "base" ), REMOVEFILTERS ( 'Scénarios' ) )
+			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
+			RETURN
+			    CALCULATE ( MAX ( 'Résultats simulés'[gain_p50] ), 'Résultats simulés'[indicateur] = "delai_median_h", 'Résultats simulés'[hypothese] = h, 'Scénarios'[scenario_id] = sc )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 4. Simulateur
+		lineageTag: 811834d8-7f69-4acd-8c89-87f064bf00d3
+
+	measure 'Gain de délai médian bas (h)' =
+			VAR h = CALCULATE ( SELECTEDVALUE ( 'Résultats simulés'[hypothese], "base" ), REMOVEFILTERS ( 'Scénarios' ) )
+			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
+			RETURN
+			    CALCULATE ( MAX ( 'Résultats simulés'[gain_p5] ), 'Résultats simulés'[indicateur] = "delai_median_h", 'Résultats simulés'[hypothese] = h, 'Scénarios'[scenario_id] = sc )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 4. Simulateur
+		lineageTag: f7344457-4af0-432d-899d-290538da8bfa
+
+	measure 'Gain de délai médian haut (h)' =
+			VAR h = CALCULATE ( SELECTEDVALUE ( 'Résultats simulés'[hypothese], "base" ), REMOVEFILTERS ( 'Scénarios' ) )
+			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
+			RETURN
+			    CALCULATE ( MAX ( 'Résultats simulés'[gain_p95] ), 'Résultats simulés'[indicateur] = "delai_median_h", 'Résultats simulés'[hypothese] = h, 'Scénarios'[scenario_id] = sc )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 4. Simulateur
+		lineageTag: 440c846f-eb46-4f94-99c4-13b0ecdfa14d
+
+	measure 'Fourchette du SLA simulé' =
+			IF (
+			    ISBLANK ( [SLA simulé bas] ),
+			    "non simulé pour cette hypothèse",
+			    FORMAT ( [SLA simulé bas], "0.0 %" ) & " à " & FORMAT ( [SLA simulé haut], "0.0 %" )
+			)
+		displayFolder: 4. Simulateur
+		lineageTag: 213de31f-8a02-4617-b38e-932d537893b1
+
+	measure 'Fourchette du délai médian simulé' =
+			IF (
+			    ISBLANK ( [Délai médian simulé bas (h)] ),
+			    "non simulé pour cette hypothèse",
+			    FORMAT ( [Délai médian simulé bas (h)], "0.00" ) & " h à " & FORMAT ( [Délai médian simulé haut (h)], "0.00" ) & " h"
+			)
+		displayFolder: 4. Simulateur
+		lineageTag: ba790568-d419-4670-b5c6-8d28d5376867
+
+	measure 'Fourchette du gain de SLA' =
+			IF (
+			    ISBLANK ( [Gain de SLA bas] ),
+			    "non simulé pour cette hypothèse",
+			    FORMAT ( [Gain de SLA bas], "+0.0;-0.0;0.0" ) & " à " & FORMAT ( [Gain de SLA haut], "+0.0;-0.0;0.0" ) & " points"
+			)
+		displayFolder: 4. Simulateur
+		lineageTag: 27b64ce6-113f-4006-8cc7-5681b7cf4934
+
+	measure 'Fourchette du gain de délai médian' =
+			IF (
+			    ISBLANK ( [Gain de délai médian bas (h)] ),
+			    "non simulé pour cette hypothèse",
+			    FORMAT ( [Gain de délai médian bas (h)], "+0.00;-0.00;0.00" ) & " h à " & FORMAT ( [Gain de délai médian haut (h)], "+0.00;-0.00;0.00" ) & " h"
+			)
+		displayFolder: 4. Simulateur
+		lineageTag: 989078b5-5ed5-441b-810a-e527819da704
+
+	column reglage
+		dataType: string
+		lineageTag: 4951aec5-5c50-4de1-a835-531f897edfa2
+		summarizeBy: none
+		sourceColumn: reglage
+
+		annotation SummarizationSetBy = Automatic
+
+	column hypothese
+		dataType: string
+		lineageTag: 7fdad1a9-b45f-4a11-9de9-fe75ab0a620d
+		summarizeBy: none
+		sourceColumn: hypothese
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenario_id
+		dataType: string
+		isHidden
+		lineageTag: 073f3ac5-621c-47f2-978c-8816513addfc
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicateur
+		dataType: string
+		lineageTag: 6ccede94-259c-4976-b93d-5ca74e008701
+		summarizeBy: none
+		sourceColumn: indicateur
+
+		annotation SummarizationSetBy = Automatic
+
+	column p5
+		dataType: double
+		lineageTag: 52f6ba2d-4a23-4c2e-bac6-318a22435c97
+		summarizeBy: sum
+		sourceColumn: p5
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p50
+		dataType: double
+		lineageTag: 58845b1f-ceb1-4a4c-b844-7d8c3b0e2507
+		summarizeBy: sum
+		sourceColumn: p50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p95
+		dataType: double
+		lineageTag: d88c0641-e30c-4c14-abce-4a2f566d0c3a
+		summarizeBy: sum
+		sourceColumn: p95
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gain_p5
+		dataType: double
+		lineageTag: 30fe5da0-5c9c-4781-9f31-7e5f4d4da3ec
+		summarizeBy: sum
+		sourceColumn: gain_p5
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gain_p50
+		dataType: double
+		lineageTag: cfff766e-0a59-4cfe-8b65-c48e602bd150
+		summarizeBy: sum
+		sourceColumn: gain_p50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gain_p95
+		dataType: double
+		lineageTag: e6e05ff6-1907-465b-b282-9a263518d3e3
+		summarizeBy: sum
+		sourceColumn: gain_p95
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'jumeau resume' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    jumeau_resume = Source{[Schema="jumeau",Item="resume"]}[Data]
+				in
+				    jumeau_resume
+
+	annotation PBI_ResultType = Table
+

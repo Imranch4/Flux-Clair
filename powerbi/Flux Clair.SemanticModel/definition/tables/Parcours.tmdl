@@ -1,0 +1,166 @@
+table Parcours
+	lineageTag: 9908a940-7d10-4af0-98bd-6a7febf035e0
+
+	/// I4a. Indice ping-pong moyen.
+	measure 'Passages entre équipes par incident' = AVERAGE ( Parcours[nb_passages_equipe] )
+		formatString: 0.000
+		displayFolder: 1. Direction
+		lineageTag: f47a00bd-8dba-40ca-9b6a-cd5060b237c4
+
+	/// I4b.
+	measure 'Part avec 2 passages ou plus' = DIVIDE ( CALCULATE ( COUNTROWS ( Parcours ), Parcours[nb_passages_equipe] >= 2 ), COUNTROWS ( Parcours ) )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: 1. Direction
+		lineageTag: 0a488b52-6357-4231-a0ff-ce60a4907c94
+
+	/// I5a. Retour vers une équipe déjà vue ou réouverture.
+	measure 'Part avec retour en arrière' = DIVIDE ( CALCULATE ( COUNTROWS ( Parcours ), Parcours[retour_en_arriere] = TRUE () ), CALCULATE ( COUNTROWS ( Parcours ), NOT ISBLANK ( Parcours[retour_en_arriere] ) ) )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: 1. Direction
+		lineageTag: a46525c2-64c6-4879-85f0-a7b13e6532c3
+
+	/// I5b. A -> B -> A.
+	measure 'Part avec retour vers une équipe déjà vue' = DIVIDE ( CALCULATE ( COUNTROWS ( Parcours ), Parcours[retour_equipe] = TRUE () ), CALCULATE ( COUNTROWS ( Parcours ), NOT ISBLANK ( Parcours[retour_equipe] ) ) )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: 1. Direction
+		lineageTag: 98e3819f-ba56-418f-a641-e7c0d3653f59
+
+	/// I6. Incidents sans aucune équipe exclus.
+	measure 'Part traitée par une seule équipe' = DIVIDE ( CALCULATE ( COUNTROWS ( Parcours ), Parcours[une_seule_equipe] = TRUE () ), CALCULATE ( COUNTROWS ( Parcours ), NOT ISBLANK ( Parcours[une_seule_equipe] ) ) )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: 1. Direction
+		lineageTag: d8b5f405-fcd2-4872-8e2d-b23e2f413621
+
+	column incident
+		dataType: string
+		isHidden
+		lineageTag: ae7dbc2e-21eb-4949-ab35-37e88b793404
+		summarizeBy: none
+		sourceColumn: incident
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_ouverture_id
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 584faa6e-97c8-4186-b5fd-f69072fda5af
+		summarizeBy: none
+		sourceColumn: date_ouverture_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column priorite_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 812bcf91-d6f6-457d-9d0e-e197c3c24acc
+		summarizeBy: none
+		sourceColumn: priorite_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_respecte
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 064de55b-558d-4e42-a2ad-f31092a29f7d
+		summarizeBy: none
+		sourceColumn: sla_respecte
+
+		annotation SummarizationSetBy = Automatic
+
+	column delai_resolution_h
+		dataType: double
+		lineageTag: d0ae1126-9101-4e72-8f13-00d2eb7f4ff1
+		summarizeBy: sum
+		sourceColumn: delai_resolution_h
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nb_equipes
+		dataType: int64
+		formatString: 0
+		lineageTag: 99670dfb-20aa-4207-a037-34d82fd77c2c
+		summarizeBy: sum
+		sourceColumn: nb_equipes
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_passages_equipe
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a07655c-0000-454d-a318-3423971ad739
+		summarizeBy: sum
+		sourceColumn: nb_passages_equipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_retours_equipe
+		dataType: int64
+		formatString: 0
+		lineageTag: 7bcd8631-711e-4355-8342-8917fd66e4c0
+		summarizeBy: sum
+		sourceColumn: nb_retours_equipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column retour_equipe
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8503c672-62dd-4597-b607-6d819ed31b14
+		summarizeBy: none
+		sourceColumn: retour_equipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column reouvert
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aa7287c2-20c3-4b20-8367-c4d86b774936
+		summarizeBy: none
+		sourceColumn: reouvert
+
+		annotation SummarizationSetBy = Automatic
+
+	column retour_en_arriere
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0a3f9896-5e8d-426b-a3bc-19c8f22c2d61
+		summarizeBy: none
+		sourceColumn: retour_en_arriere
+
+		annotation SummarizationSetBy = Automatic
+
+	column une_seule_equipe
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aaed873a-35ca-468a-91c5-eded4e4b06ab
+		summarizeBy: none
+		sourceColumn: une_seule_equipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column reassignment_count_final
+		dataType: int64
+		formatString: 0
+		lineageTag: 7eb4155d-b592-42a4-b5dd-37b10a3e060e
+		summarizeBy: sum
+		sourceColumn: reassignment_count_final
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'makigami parcours_incident' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    makigami_parcours_incident = Source{[Schema="makigami",Item="parcours_incident"]}[Data]
+				in
+				    makigami_parcours_incident
+
+	annotation PBI_ResultType = Table
+

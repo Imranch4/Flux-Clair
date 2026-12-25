@@ -1,0 +1,32 @@
+table Priorités
+	lineageTag: 35016841-5637-4ee8-b526-afdb788d70ec
+
+	column priorite_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f84b3ce6-9034-4788-bf83-fce405880e5e
+		summarizeBy: none
+		sourceColumn: priorite_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column libelle
+		dataType: string
+		lineageTag: 350089bd-102f-4ef7-ad35-529371dcd432
+		summarizeBy: none
+		sourceColumn: libelle
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'etoile dim_priorite' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    etoile_dim_priorite = Source{[Schema="etoile",Item="dim_priorite"]}[Data]
+				in
+				    etoile_dim_priorite
+
+	annotation PBI_ResultType = Table
+

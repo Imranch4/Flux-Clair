@@ -1,0 +1,33 @@
+table 'Lignes de la carte'
+	lineageTag: 115e4e39-2d48-4781-b253-551c5a59cd6e
+
+	column ligne
+		dataType: string
+		lineageTag: 17d0eeee-2d26-4940-8474-5c3fbfa4a85f
+		summarizeBy: none
+		sourceColumn: ligne
+		sortByColumn: ordre_ligne
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordre_ligne
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f0d20743-df7e-4336-9a09-67db600c6bb3
+		summarizeBy: none
+		sourceColumn: ordre_ligne
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'makigami dim_ligne' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    makigami_dim_ligne = Source{[Schema="makigami",Item="dim_ligne"]}[Data]
+				in
+				    makigami_dim_ligne
+
+	annotation PBI_ResultType = Table
+

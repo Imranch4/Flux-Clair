@@ -1,0 +1,63 @@
+table Flèches
+	lineageTag: 4a671be5-2af4-4150-8294-aeeaffc0415d
+
+	column ligne_depart
+		dataType: string
+		lineageTag: b7e1c741-a7a2-43c0-919d-956022932abe
+		summarizeBy: none
+		sourceColumn: ligne_depart
+
+		annotation SummarizationSetBy = Automatic
+
+	column etape_depart
+		dataType: string
+		lineageTag: 0a2a2102-ef46-4ba2-a4ce-08575d6181aa
+		summarizeBy: none
+		sourceColumn: etape_depart
+
+		annotation SummarizationSetBy = Automatic
+
+	column ligne_arrivee
+		dataType: string
+		lineageTag: e0fe8fc1-89bb-41f3-847d-1fc80f4587e7
+		summarizeBy: none
+		sourceColumn: ligne_arrivee
+
+		annotation SummarizationSetBy = Automatic
+
+	column etape_arrivee
+		dataType: string
+		lineageTag: 106407c1-00bf-40e5-8878-3e39c7a41a17
+		summarizeBy: none
+		sourceColumn: etape_arrivee
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_fleche
+		dataType: string
+		lineageTag: e23f77b8-83f2-41a3-9d20-9c85401c94d6
+		summarizeBy: none
+		sourceColumn: type_fleche
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b8fa1aa-6881-400c-ac10-f7826efbdfae
+		summarizeBy: sum
+		sourceColumn: nb
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'makigami fleche' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    makigami_fleche = Source{[Schema="makigami",Item="fleche"]}[Data]
+				in
+				    makigami_fleche
+
+	annotation PBI_ResultType = Table
+

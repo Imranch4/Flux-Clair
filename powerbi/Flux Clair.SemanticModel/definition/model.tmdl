@@ -1,0 +1,35 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-CA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["etoile dim_canal","etoile dim_categorie","etoile dim_date","etoile dim_etat","etoile dim_priorite","etoile fait_evenement","etoile fait_incident","makigami dim_ligne","makigami fleche","makigami indicateur","makigami ligne_equipe","makigami parcours_incident","makigami passage","alerte score","jumeau carte","jumeau resume","jumeau scenario","jumeau validation"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Canaux
+ref table Catégories
+ref table Dates
+ref table Étapes
+ref table Priorités
+ref table Incidents
+ref table 'Lignes de la carte'
+ref table Flèches
+ref table 'Indicateurs SQL'
+ref table Équipes
+ref table Parcours
+ref table Passages
+ref table Alertes
+ref table 'Carte simulée'
+ref table 'Résultats simulés'
+ref table Scénarios
+ref table 'Vérification du jumeau'
+
+ref cultureInfo fr-FR
+

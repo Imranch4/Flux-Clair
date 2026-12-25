@@ -1,0 +1,40 @@
+table Catégories
+	lineageTag: e4934024-8183-4a5f-8c7a-f5a216977810
+
+	column categorie_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8f55752a-89b9-43ed-8dff-f68b0439bef1
+		summarizeBy: none
+		sourceColumn: categorie_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column code
+		dataType: string
+		lineageTag: 93e090f5-c9cf-4891-8ac2-48b851421865
+		summarizeBy: none
+		sourceColumn: code
+
+		annotation SummarizationSetBy = Automatic
+
+	column libelle
+		dataType: string
+		lineageTag: e3d8344f-9134-4690-9242-2029704b61e6
+		summarizeBy: none
+		sourceColumn: libelle
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'etoile dim_categorie' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    etoile_dim_categorie = Source{[Schema="etoile",Item="dim_categorie"]}[Data]
+				in
+				    etoile_dim_categorie
+
+	annotation PBI_ResultType = Table
+

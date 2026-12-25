@@ -1,0 +1,92 @@
+table Dates
+	lineageTag: 84887600-454e-4006-82be-9f70abdb209e
+	dataCategory: Time
+
+	column date_id
+		dataType: dateTime
+		isUnique
+		formatString: Long Date
+		lineageTag: e310e393-6b64-4eb6-8439-b67dbb31e913
+		summarizeBy: none
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b0d2cfe-b220-4cf6-94a7-48e0641b520a
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = Automatic
+
+	column mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f897e44-d366-40e8-a2f4-2f4a6dbac270
+		summarizeBy: none
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column libelle_mois
+		dataType: string
+		lineageTag: f6ea6a5f-42e6-4f74-a8fe-08d8887bddb6
+		summarizeBy: none
+		sourceColumn: libelle_mois
+		sortByColumn: mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column semaine_iso
+		dataType: int64
+		formatString: 0
+		lineageTag: be21671d-a977-47ab-9937-98cf3bdb2f47
+		summarizeBy: none
+		sourceColumn: semaine_iso
+
+		annotation SummarizationSetBy = Automatic
+
+	column debut_semaine
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 25abffab-5fad-493f-aa67-13fcabf1576b
+		summarizeBy: none
+		sourceColumn: debut_semaine
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column jour_semaine
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c89f54b-89f8-469c-9129-3ed8f5865cbd
+		summarizeBy: none
+		sourceColumn: jour_semaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_week_end
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0fc413ac-90ef-47c8-9026-be5ff7db22bf
+		summarizeBy: none
+		sourceColumn: est_week_end
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'etoile dim_date' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    etoile_dim_date = Source{[Schema="etoile",Item="dim_date"]}[Data]
+				in
+				    etoile_dim_date
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,40 @@
+table Canaux
+	lineageTag: 3efd59b4-fbcc-4555-a17e-d1f0f6124650
+
+	column canal_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5951d180-44d8-4b5a-b0f0-eb08da5b2129
+		summarizeBy: none
+		sourceColumn: canal_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column code
+		dataType: string
+		lineageTag: ac883aba-ac55-46f1-a78a-3cec5f096aa6
+		summarizeBy: none
+		sourceColumn: code
+
+		annotation SummarizationSetBy = Automatic
+
+	column libelle
+		dataType: string
+		lineageTag: 5591480f-1a7b-42ee-b647-a279d2bc2a62
+		summarizeBy: none
+		sourceColumn: libelle
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'etoile dim_canal' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    etoile_dim_canal = Source{[Schema="etoile",Item="dim_canal"]}[Data]
+				in
+				    etoile_dim_canal
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,58 @@
+table Scénarios
+	lineageTag: c2c1deb1-1968-4350-bece-aedb0895d4ca
+
+	column scenario_id
+		dataType: string
+		lineageTag: c229193b-02bb-4986-b709-e2845057de2f
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordre
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8cffe4b7-4e9d-4035-aba0-53c17d56e645
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: 5b37efda-d403-4803-b12c-fb11de5bffd9
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = Automatic
+
+	column efficacite_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 4df10f2c-01b3-4ebb-bafc-cc5e64e215d7
+		summarizeBy: none
+		sourceColumn: efficacite_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column libelle
+		dataType: string
+		lineageTag: 28d66cf3-600c-4e3e-a12e-5f1d60e96395
+		summarizeBy: none
+		sourceColumn: libelle
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'jumeau scenario' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    jumeau_scenario = Source{[Schema="jumeau",Item="scenario"]}[Data]
+				in
+				    jumeau_scenario
+
+	annotation PBI_ResultType = Table
+

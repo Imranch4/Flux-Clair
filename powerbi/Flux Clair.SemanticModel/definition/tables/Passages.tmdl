@@ -1,0 +1,142 @@
+table Passages
+	lineageTag: 0510ee9d-e275-4f6f-8974-26c02f93d368
+
+	/// I7. Temps écoulé avant la résolution, rangé dans les cases (équipe x étape). Jamais du temps travaillé.
+	measure 'Heures écoulées' = SUM ( Passages[duree_h] )
+		formatString: #,0
+		displayFolder: 2. Makigami
+		lineageTag: d66df18e-94a3-40df-b32e-87d89600f2e4
+
+	/// Part du temps de la carte dans cette case (les filtres de date et de priorité restent).
+	measure 'Part du temps' =
+			DIVIDE (
+			    [Heures écoulées],
+			    CALCULATE ( [Heures écoulées], REMOVEFILTERS ( 'Étapes' ), REMOVEFILTERS ( 'Lignes de la carte' ), REMOVEFILTERS ( 'Équipes' ) )
+			)
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: 2. Makigami
+		lineageTag: 7512fa58-b8b2-4da1-94b8-4c1e6291176b
+
+	/// Médiane du temps écoulé d'un passage dans la case.
+	measure 'Temps médian par passage (h)' = MEDIAN ( Passages[duree_h] )
+		formatString: #,0.00
+		displayFolder: 2. Makigami
+		lineageTag: 9d863e4b-8ec6-47cb-9c92-67b8d6c217e8
+
+	measure 'Incidents passés par la case' = DISTINCTCOUNT ( Passages[incident] )
+		formatString: #,0
+		displayFolder: 2. Makigami
+		lineageTag: 57326aa4-026a-46a7-ab77-c5600b72a965
+
+	/// 1 si moins de 30 incidents : la case est à griser, ses chiffres sont fragiles.
+	measure 'Case à faible effectif' = IF ( [Incidents passés par la case] < 30, 1, 0 )
+		formatString: 0
+		displayFolder: 2. Makigami
+		lineageTag: c57d2099-4fc9-45e6-82d1-704e3b899e2b
+
+	/// I8. Ce n'est pas du temps perdu : on ne sait pas si l'horloge du SLA s'arrête.
+	measure 'Part du temps en attente' =
+			DIVIDE (
+			    CALCULATE ( [Heures écoulées], 'Étapes'[est_attente] = TRUE (), NOT ISBLANK ( Incidents[resolu_le_effectif] ) ),
+			    CALCULATE ( [Heures écoulées], NOT ISBLANK ( Incidents[resolu_le_effectif] ) )
+			)
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: 1. Direction
+		lineageTag: 4b5e465b-a2ba-4ce4-aa94-1ac03ed28f01
+
+	column incident
+		dataType: string
+		isHidden
+		lineageTag: d8a7028c-0c47-4919-a81a-6ffd986167dc
+		summarizeBy: none
+		sourceColumn: incident
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_passage
+		dataType: int64
+		formatString: 0
+		lineageTag: 12a2f0cf-3232-4f98-8d48-497c016e1b7a
+		summarizeBy: none
+		sourceColumn: num_passage
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipe_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cf979b78-7d9b-4850-a04d-16473d812c03
+		summarizeBy: none
+		sourceColumn: equipe_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column etat_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0030b803-bf0d-4200-8c5c-ee12284931d1
+		summarizeBy: none
+		sourceColumn: etat_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column priorite_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 91fb1b7a-1a6f-45c3-b86f-3ca5d1137d0e
+		summarizeBy: none
+		sourceColumn: priorite_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column debut
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c2757c6b-c513-45c7-b5c5-ed241f320d13
+		summarizeBy: none
+		sourceColumn: debut
+
+		annotation SummarizationSetBy = Automatic
+
+	column fin
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 593cd754-fb8a-4adf-aaf2-dfde1e13caae
+		summarizeBy: none
+		sourceColumn: fin
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_mises_a_jour
+		dataType: int64
+		formatString: 0
+		lineageTag: e391115e-d073-4ef6-9a97-48df0a3043f1
+		summarizeBy: none
+		sourceColumn: nb_mises_a_jour
+
+		annotation SummarizationSetBy = Automatic
+
+	column duree_h
+		dataType: double
+		lineageTag: ffd90601-db95-4a36-9300-634901a2b67e
+		summarizeBy: none
+		sourceColumn: duree_h
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'makigami passage' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    makigami_passage = Source{[Schema="makigami",Item="passage"]}[Data]
+				in
+				    makigami_passage
+
+	annotation PBI_ResultType = Table
+

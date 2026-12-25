@@ -1,0 +1,277 @@
+table Incidents
+	lineageTag: 55cadb45-b2a4-46fe-8350-d592c83b1c1b
+
+	/// Nombre d'incidents ouverts (I3 par semaine).
+	measure Incidents = COUNTROWS ( Incidents )
+		formatString: #,0
+		displayFolder: 1. Direction
+		lineageTag: 048a237b-7e61-47c0-9145-e3ba3c55f75f
+
+	/// Verdict made_sla final = false (SLA dépassé).
+	measure 'Incidents hors SLA' = CALCULATE ( COUNTROWS ( Incidents ), Incidents[sla_respecte] = FALSE () )
+		formatString: #,0
+		displayFolder: 1. Direction
+		lineageTag: f8832333-5079-4853-887d-d396a6f20d92
+
+	/// I1. made_sla = true veut dire SLA respecté (preuve dans le README).
+	measure 'Taux de respect du SLA' = DIVIDE ( CALCULATE ( COUNTROWS ( Incidents ), Incidents[sla_respecte] = TRUE () ), COUNTROWS ( Incidents ) )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: 1. Direction
+		lineageTag: 196d2d1b-ff5f-4891-a6be-641dbae5a06f
+
+	/// I2a. Temps écoulé (heures de calendrier) de l'ouverture à la résolution, médiane.
+	measure 'Délai médian (h)' = MEDIAN ( Incidents[delai_resolution_h] )
+		formatString: #,0.00
+		displayFolder: 1. Direction
+		lineageTag: c46cea99-ae18-4a59-98aa-fe0db2382d40
+
+	/// I2b. 90e centile du temps écoulé jusqu'à la résolution.
+	measure 'Délai 90e centile (h)' = PERCENTILEX.INC ( FILTER ( Incidents, NOT ISBLANK ( Incidents[delai_resolution_h] ) ), Incidents[delai_resolution_h], 0.9 )
+		formatString: #,0.00
+		displayFolder: 1. Direction
+		lineageTag: 99f389dd-f76d-4c26-a557-969827bfe1da
+
+	/// I2c. Date de résolution reprise de la dernière ligne « Résolu ».
+	measure 'Résolutions déduites' = CALCULATE ( COUNTROWS ( Incidents ), Incidents[resolution_deduite] = TRUE () )
+		formatString: #,0
+		displayFolder: 1. Direction
+		lineageTag: f0804d0e-0a0f-4d8b-9309-08d95893dd44
+
+	/// I2d. Exclus du délai.
+	measure 'Fermés sans résolution' = CALCULATE ( COUNTROWS ( Incidents ), ISBLANK ( Incidents[resolu_le_effectif] ) )
+		formatString: #,0
+		displayFolder: 1. Direction
+		lineageTag: 27bacc6f-d50c-4953-9d18-16b631b1d9ca
+
+	/// I3. Moyenne sur les semaines dont les 7 jours sont dans la période.
+	measure 'Incidents par semaine complète' =
+			AVERAGEX (
+			    FILTER (
+			        VALUES ( Dates[debut_semaine] ),
+			        Dates[debut_semaine] >= DATE ( 2016, 2, 29 )
+			            && Dates[debut_semaine] + 6 <= DATE ( 2016, 5, 31 )
+			    ),
+			    [Incidents]
+			)
+		formatString: #,0.0
+		displayFolder: 1. Direction
+		lineageTag: 3a68482c-a6c9-4606-a38b-4a1e5ccd8199
+
+	/// Pour comparer avec la référence du jumeau.
+	measure 'SLA réel de mai' = CALCULATE ( [Taux de respect du SLA], REMOVEFILTERS ( Dates ), Dates[annee] = 2016, Dates[mois] = 5 )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: 4. Simulateur
+		lineageTag: 962feb56-9fde-4f50-9cac-a67e88f36d21
+
+	measure 'Délai médian réel de mai (h)' = CALCULATE ( [Délai médian (h)], REMOVEFILTERS ( Dates ), Dates[annee] = 2016, Dates[mois] = 5 )
+		formatString: #,0.00
+		displayFolder: 4. Simulateur
+		lineageTag: bab35071-649a-41a0-9e9b-e0479d48b187
+
+	column incident
+		dataType: string
+		lineageTag: 8edaadb0-642b-4ad7-b3d1-f8afebe3e4f2
+		summarizeBy: none
+		sourceColumn: incident
+
+		annotation SummarizationSetBy = Automatic
+
+	column ouvert_le
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f8aae112-6f0b-4cf0-818d-56e39a5725e7
+		summarizeBy: none
+		sourceColumn: ouvert_le
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_ouverture_id
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 10ed682c-8026-4ebb-afe2-aba4d9b2c758
+		summarizeBy: none
+		sourceColumn: date_ouverture_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column resolu_le
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 05168ea6-2e7e-4d90-9069-352677ab4e44
+		summarizeBy: none
+		sourceColumn: resolu_le
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolu_le_effectif
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e18747ca-0025-4d16-b664-373226694af4
+		summarizeBy: none
+		sourceColumn: resolu_le_effectif
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolution_deduite
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bcec4792-097a-4abc-ac2f-33c196d31709
+		summarizeBy: none
+		sourceColumn: resolution_deduite
+
+		annotation SummarizationSetBy = Automatic
+
+	column ferme_le
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0a3553f5-da7e-41e9-b348-2dc726b65b23
+		summarizeBy: none
+		sourceColumn: ferme_le
+
+		annotation SummarizationSetBy = Automatic
+
+	column delai_resolution_h
+		dataType: double
+		lineageTag: 7ccfc8ac-bbbb-4619-b088-0143ff3e24b2
+		summarizeBy: none
+		sourceColumn: delai_resolution_h
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sla_respecte
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cbb2e0c2-953a-4eca-b44a-07038a8ed698
+		summarizeBy: none
+		sourceColumn: sla_respecte
+
+		annotation SummarizationSetBy = Automatic
+
+	column priorite_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6bb47426-13b4-4efc-bc2d-912330af1aa6
+		summarizeBy: none
+		sourceColumn: priorite_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column priorite_ouverture_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 212473f7-0c37-4829-a6e3-145a23da9245
+		summarizeBy: none
+		sourceColumn: priorite_ouverture_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column categorie_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 010b0863-3aec-4cbc-b573-705d4dc81c7f
+		summarizeBy: none
+		sourceColumn: categorie_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column canal_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: accb15f9-b0db-4b3a-ada4-469ad13783db
+		summarizeBy: none
+		sourceColumn: canal_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column lieu
+		dataType: string
+		lineageTag: 682269fc-b4f3-4565-9087-4e96dfda7a62
+		summarizeBy: none
+		sourceColumn: lieu
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_evenements
+		dataType: int64
+		formatString: 0
+		lineageTag: c0e6d9f3-dad9-4dda-8c5b-83241c5a7123
+		summarizeBy: none
+		sourceColumn: nb_evenements
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_maj_absentes
+		dataType: int64
+		formatString: 0
+		lineageTag: 914170c7-842a-43a4-b1b5-e6f68f9a4d83
+		summarizeBy: none
+		sourceColumn: nb_maj_absentes
+
+		annotation SummarizationSetBy = Automatic
+
+	column journal_complet
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7255ca35-a349-4462-bc38-6cf1c04063c5
+		summarizeBy: none
+		sourceColumn: journal_complet
+
+		annotation SummarizationSetBy = Automatic
+
+	column commence_par_new
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ce2344de-29c8-4d3d-80d3-8f585dc5066f
+		summarizeBy: none
+		sourceColumn: commence_par_new
+
+		annotation SummarizationSetBy = Automatic
+
+	column reassignment_count_final
+		dataType: int64
+		formatString: 0
+		lineageTag: 4bdde927-c309-4ccd-a814-bee20f261741
+		summarizeBy: none
+		sourceColumn: reassignment_count_final
+
+		annotation SummarizationSetBy = Automatic
+
+	column reopen_count_final
+		dataType: int64
+		formatString: 0
+		lineageTag: 01bb0042-3e20-47af-9182-b807c69a758b
+		summarizeBy: none
+		sourceColumn: reopen_count_final
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Connu seulement à la fermeture : interdit pour l'alerte.
+	column code_cloture
+		dataType: string
+		isHidden
+		lineageTag: 62ddb17e-f6a3-49ed-8dd5-9fc14b0fa4cd
+		summarizeBy: none
+		sourceColumn: code_cloture
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'etoile fait_incident' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    etoile_fait_incident = Source{[Schema="etoile",Item="fait_incident"]}[Data]
+				in
+				    etoile_fait_incident
+
+	annotation PBI_ResultType = Table
+

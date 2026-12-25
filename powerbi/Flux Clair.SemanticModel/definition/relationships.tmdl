@@ -1,0 +1,79 @@
+relationship 5f0f9a4d-2066-4273-81c6-a10757efd810
+	fromColumn: Incidents.canal_id
+	toColumn: Canaux.canal_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship d8747536-1c2f-4ed5-adfb-779311e4b0a3
+	fromColumn: Incidents.categorie_id
+	toColumn: Catégories.categorie_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship d3b755f8-79ef-49cb-b602-5b7fae9374cd
+	fromColumn: Incidents.date_ouverture_id
+	toColumn: Dates.date_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 201e3b73-d44d-4f3e-9816-db4c769a3708
+	fromColumn: Incidents.priorite_id
+	toColumn: Priorités.priorite_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship cd32ff28-8fca-4cb0-8e08-220e3d9b9af7
+	isActive: false
+	fromColumn: Incidents.priorite_ouverture_id
+	toColumn: Priorités.priorite_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 7ae8fad5-436a-4c5b-9a7f-25a0b60dea4e
+	fromColumn: Alertes.incident
+	toColumn: Incidents.incident
+
+	annotation PBI_IsFromSource = FS
+
+relationship 801ad52e-7988-46c8-a182-d51b070b1454
+	fromColumn: 'Carte simulée'.etat_id
+	toColumn: Étapes.etat_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 36279814-8f45-477c-bdd0-0951dea893bb
+	fromColumn: 'Carte simulée'.scenario_id
+	toColumn: Scénarios.scenario_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 075bdd90-dc75-42cf-87d4-d5393374bd3f
+	fromColumn: 'Résultats simulés'.scenario_id
+	toColumn: Scénarios.scenario_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 'makigami passage_incident_etoile fait_incident_incident'
+	fromColumn: Passages.incident
+	toColumn: Incidents.incident
+
+relationship 'makigami passage_etat_id_etoile dim_etat_etat_id'
+	fromColumn: Passages.etat_id
+	toColumn: Étapes.etat_id
+
+relationship 'makigami passage_equipe_id_makigami ligne_equipe_equipe_id'
+	fromColumn: Passages.equipe_id
+	toColumn: Équipes.equipe_id
+
+relationship 'makigami ligne_equipe_ligne_makigami dim_ligne_ligne'
+	fromColumn: Équipes.ligne
+	toColumn: 'Lignes de la carte'.ligne
+
+relationship 'makigami parcours_incident_incident_etoile fait_incident_incident'
+	fromColumn: Parcours.incident
+	toColumn: Incidents.incident
+
+relationship 'jumeau carte_ligne_makigami dim_ligne_ligne'
+	fromColumn: 'Carte simulée'.ligne
+	toColumn: 'Lignes de la carte'.ligne
+

@@ -1,0 +1,85 @@
+table 'Carte simulée'
+	lineageTag: 90e64575-cf9b-4487-9dea-b0451de121c6
+
+	/// Heures écoulées par case sur les tickets de mai, moyenne des 100 simulations (hypothèses de base).
+	measure 'Heures simulées' =
+			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
+			RETURN
+			    CALCULATE ( SUM ( 'Carte simulée'[heures_moyennes] ), 'Scénarios'[scenario_id] = sc )
+		formatString: #,0
+		displayFolder: 4. Simulateur
+		lineageTag: 5abb5961-1cec-4fc9-9df0-2b24b8980ad6
+
+	measure 'Part du temps simulée' =
+			VAR sc = SELECTEDVALUE ( 'Scénarios'[scenario_id], "REF" )
+			RETURN
+			    DIVIDE ( CALCULATE ( SUM ( 'Carte simulée'[part_du_temps_pct] ), 'Scénarios'[scenario_id] = sc ), 100 )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: 4. Simulateur
+		lineageTag: 9a371cd9-fea6-4ea4-b381-745808476a75
+
+	/// Heures de la référence moins heures du scénario choisi : où l'action fait gagner du temps.
+	measure 'Heures gagnées par case' = CALCULATE ( SUM ( 'Carte simulée'[heures_moyennes] ), 'Scénarios'[scenario_id] = "REF" ) - [Heures simulées]
+		formatString: #,0
+		displayFolder: 4. Simulateur
+		lineageTag: 2afbf17c-2114-4e4f-a0b9-cafaba7b703e
+
+	column scenario_id
+		dataType: string
+		isHidden
+		lineageTag: cea6aafa-7688-4b05-947a-4e373b1e50b6
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ligne
+		dataType: string
+		isHidden
+		lineageTag: dc97b243-3e21-479d-b780-4d305241a938
+		summarizeBy: none
+		sourceColumn: ligne
+
+		annotation SummarizationSetBy = Automatic
+
+	column etat_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2f5486ce-6f84-4c97-9f58-7684def6cb54
+		summarizeBy: none
+		sourceColumn: etat_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column heures_moyennes
+		dataType: double
+		lineageTag: 8a7ea314-f097-40a7-8851-19d666c93246
+		summarizeBy: sum
+		sourceColumn: heures_moyennes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column part_du_temps_pct
+		dataType: double
+		lineageTag: 99d28151-a496-44cc-902b-83205b9f2084
+		summarizeBy: sum
+		sourceColumn: part_du_temps_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'jumeau carte' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    jumeau_carte = Source{[Schema="jumeau",Item="carte"]}[Data]
+				in
+				    jumeau_carte
+
+	annotation PBI_ResultType = Table
+

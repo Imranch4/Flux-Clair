@@ -1,0 +1,58 @@
+table Étapes
+	lineageTag: 80dd06ed-59d1-4439-8d4b-cd171e03186d
+
+	column etat_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 849848d9-ca94-403a-b4e8-44c8342bd1dc
+		summarizeBy: none
+		sourceColumn: etat_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column code
+		dataType: string
+		lineageTag: 03b4e1f4-dd8e-48bf-abb1-51f15ab9f0d5
+		summarizeBy: none
+		sourceColumn: code
+
+		annotation SummarizationSetBy = Automatic
+
+	column libelle
+		dataType: string
+		lineageTag: 43379f5a-46e4-4c91-963d-45e51caae501
+		summarizeBy: none
+		sourceColumn: libelle
+		sortByColumn: etat_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column famille
+		dataType: string
+		lineageTag: 2192db80-17fe-43ee-9386-46298f893164
+		summarizeBy: none
+		sourceColumn: famille
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_attente
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 89a2d0a3-a5af-4dab-9955-c42d0cd9aabe
+		summarizeBy: none
+		sourceColumn: est_attente
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'etoile dim_etat' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    etoile_dim_etat = Source{[Schema="etoile",Item="dim_etat"]}[Data]
+				in
+				    etoile_dim_etat
+
+	annotation PBI_ResultType = Table
+

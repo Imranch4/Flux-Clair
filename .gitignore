@@ -39,3 +39,6 @@ desktop.ini
 
 # ---------- Verrou du script de création des tâches ----------
 outils/.creation_en_cours
+
+# Sauvegardes locales du modèle Power BI (avant chaque modification par le serveur MCP)
+powerbi/sauvegardes/

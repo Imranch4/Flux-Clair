@@ -1,0 +1,42 @@
+table Équipes
+	lineageTag: e3512282-f7c3-4a91-bb38-c2998290df24
+
+	column equipe_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bd5bdac9-0142-4df8-be3b-8e5461885aa5
+		summarizeBy: none
+		sourceColumn: equipe_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rang_temps
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 97817ef3-5255-4ea0-b004-fed72c5dd9e6
+		summarizeBy: none
+		sourceColumn: rang_temps
+
+		annotation SummarizationSetBy = Automatic
+
+	column ligne
+		dataType: string
+		isHidden
+		lineageTag: 7d2aeb79-4c50-4a47-9194-ada887825e47
+		summarizeBy: none
+		sourceColumn: ligne
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'makigami ligne_equipe' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    makigami_ligne_equipe = Source{[Schema="makigami",Item="ligne_equipe"]}[Data]
+				in
+				    makigami_ligne_equipe
+
+	annotation PBI_ResultType = Table
+

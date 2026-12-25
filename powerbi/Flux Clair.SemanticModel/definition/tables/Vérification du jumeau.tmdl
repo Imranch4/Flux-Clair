@@ -1,0 +1,97 @@
+table 'Vérification du jumeau'
+	lineageTag: b95155f9-2f76-495d-bfff-eedb003cc89c
+
+	column reglage
+		dataType: string
+		lineageTag: f15387b7-8a39-49a3-b463-c8c5b2fd6573
+		summarizeBy: none
+		sourceColumn: reglage
+
+		annotation SummarizationSetBy = Automatic
+
+	column hypothese
+		dataType: string
+		lineageTag: b69387be-e5d1-446c-b6ee-1f5412771538
+		summarizeBy: none
+		sourceColumn: hypothese
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicateur
+		dataType: string
+		lineageTag: 805eb273-74d2-4e80-a73c-1e66ebc16e9f
+		summarizeBy: none
+		sourceColumn: indicateur
+
+		annotation SummarizationSetBy = Automatic
+
+	column reel
+		dataType: double
+		lineageTag: cd720a1e-22d6-426a-ba43-4a5f79cc181e
+		summarizeBy: sum
+		sourceColumn: reel
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p5
+		dataType: double
+		lineageTag: 40aa22ba-f2a8-40d8-a25a-96a837541376
+		summarizeBy: sum
+		sourceColumn: p5
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p50
+		dataType: double
+		lineageTag: 371817e0-337c-4d40-942b-f45f7839b3cf
+		summarizeBy: sum
+		sourceColumn: p50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p95
+		dataType: double
+		lineageTag: b7a20015-1e3f-48c2-9ca8-723d1bd26515
+		summarizeBy: sum
+		sourceColumn: p95
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ecart_relatif_pct
+		dataType: double
+		lineageTag: b20b3435-79dc-43a5-b14f-b53da3f63d40
+		summarizeBy: sum
+		sourceColumn: ecart_relatif_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dans_fourchette
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b23b04fd-f25e-4da6-a2e3-c17ffa86422d
+		summarizeBy: none
+		sourceColumn: dans_fourchette
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'jumeau validation' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    jumeau_validation = Source{[Schema="jumeau",Item="validation"]}[Data]
+				in
+				    jumeau_validation
+
+	annotation PBI_ResultType = Table
+

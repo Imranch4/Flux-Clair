@@ -1,0 +1,48 @@
+table 'Indicateurs SQL'
+	lineageTag: 4cd304a3-4d8c-41b9-a1b8-fde31eeb0da5
+
+	column code
+		dataType: string
+		lineageTag: 99c7e143-a02c-44f3-b270-90fb61d60054
+		summarizeBy: none
+		sourceColumn: code
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicateur
+		dataType: string
+		lineageTag: 8a059856-8db1-401d-839a-8cfe114f57d5
+		summarizeBy: none
+		sourceColumn: indicateur
+
+		annotation SummarizationSetBy = Automatic
+
+	column unite
+		dataType: string
+		lineageTag: c72b17bc-f363-4b47-a0ba-30c70eb074cc
+		summarizeBy: none
+		sourceColumn: unite
+
+		annotation SummarizationSetBy = Automatic
+
+	column valeur
+		dataType: double
+		lineageTag: 5f5c67ad-8bb6-4fcd-9daf-a8497a4e7aa7
+		summarizeBy: sum
+		sourceColumn: valeur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'makigami indicateur' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    makigami_indicateur = Source{[Schema="makigami",Item="indicateur"]}[Data]
+				in
+				    makigami_indicateur
+
+	annotation PBI_ResultType = Table
+

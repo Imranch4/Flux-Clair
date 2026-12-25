@@ -1,0 +1,149 @@
+table Alertes
+	lineageTag: 3469d04f-c34f-4834-9b73-906bad14bb5f
+
+	/// Tickets de mai encore ouverts 1 h après l'ouverture.
+	measure 'Tickets notés' = COUNTROWS ( Alertes )
+		formatString: #,0
+		displayFolder: 3. Alerte
+		lineageTag: 4bfcf656-2df3-41dc-b40b-7f79f4ba31f6
+
+	/// Les 20 % de tickets jugés les plus risqués.
+	measure 'Tickets signalés' = CALCULATE ( COUNTROWS ( Alertes ), Alertes[dans_les_20_pct] = TRUE () )
+		formatString: #,0
+		displayFolder: 3. Alerte
+		lineageTag: 7adaba54-77d9-4166-a667-61eb3e8b0d4a
+
+	/// Part des tickets signalés qui ont vraiment dépassé le SLA (connue après coup).
+	measure 'Précision des alertes' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( Alertes ), Alertes[dans_les_20_pct] = TRUE (), Alertes[depasse_reellement] = TRUE () ),
+			    [Tickets signalés]
+			)
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: 3. Alerte
+		lineageTag: 8b68120c-802a-4660-9c1a-9ceff624026f
+
+	/// Rappel à 20 % : part des vrais dépassements présents dans la liste.
+	measure 'Dépassements trouvés' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( Alertes ), Alertes[dans_les_20_pct] = TRUE (), Alertes[depasse_reellement] = TRUE () ),
+			    CALCULATE ( COUNTROWS ( Alertes ), Alertes[depasse_reellement] = TRUE () )
+			)
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: 3. Alerte
+		lineageTag: ca05558e-d4c2-4e97-96a2-bf23f7c4f813
+
+	/// Ce que donnerait un choix au hasard.
+	measure 'Part des tickets à risque qui dépassent' = DIVIDE ( CALCULATE ( COUNTROWS ( Alertes ), Alertes[depasse_reellement] = TRUE () ), [Tickets notés] )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		displayFolder: 3. Alerte
+		lineageTag: f219cd84-96b1-451e-a88c-f99a94d0f5ad
+
+	column incident
+		dataType: string
+		lineageTag: c0923aa1-946d-4d2f-b63d-f88f785f29f1
+		summarizeBy: none
+		sourceColumn: incident
+
+		annotation SummarizationSetBy = Automatic
+
+	column ouvert_le
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bf92780e-015b-408e-a53d-d4e608a523d1
+		summarizeBy: none
+		sourceColumn: ouvert_le
+
+		annotation SummarizationSetBy = Automatic
+
+	column instant_t
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5f21be14-7cb6-4a67-9c5c-34d936dbf04b
+		summarizeBy: none
+		sourceColumn: instant_t
+
+		annotation SummarizationSetBy = Automatic
+
+	column risque
+		dataType: double
+		formatString: 0 %
+		lineageTag: 35686e2e-1408-404a-b17a-286daf3959c3
+		summarizeBy: none
+		sourceColumn: risque
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rang_risque
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d52d4e3-78ff-43d3-b636-f1c984c7f834
+		summarizeBy: none
+		sourceColumn: rang_risque
+
+		annotation SummarizationSetBy = Automatic
+
+	column dans_les_20_pct
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 148f7694-d0cc-424c-b04f-890670efd2d0
+		summarizeBy: none
+		sourceColumn: dans_les_20_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_regle
+		dataType: int64
+		formatString: 0
+		lineageTag: 55fea9ee-a0e9-413f-a022-d986119539bb
+		summarizeBy: none
+		sourceColumn: score_regle
+
+		annotation SummarizationSetBy = Automatic
+
+	column raison_1
+		dataType: string
+		lineageTag: ac668ada-bf16-4d23-9a9c-fdd714be9367
+		summarizeBy: none
+		sourceColumn: raison_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column raison_2
+		dataType: string
+		lineageTag: a40481c1-6001-45df-b5c5-e837102330bf
+		summarizeBy: none
+		sourceColumn: raison_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column raison_3
+		dataType: string
+		lineageTag: f50f7a0a-aedd-48bc-96b9-b76573659d22
+		summarizeBy: none
+		sourceColumn: raison_3
+
+		annotation SummarizationSetBy = Automatic
+
+	column depasse_reellement
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e127c66c-0772-4275-a228-4d0b6eab350d
+		summarizeBy: none
+		sourceColumn: depasse_reellement
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'alerte score' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "flux_clair"),
+				    alerte_score = Source{[Schema="alerte",Item="score"]}[Data]
+				in
+				    alerte_score
+
+	annotation PBI_ResultType = Table
+

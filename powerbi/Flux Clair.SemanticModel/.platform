@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Flux Clair"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5e714ec6-7eab-4ece-a0f8-ab0255faaa17"
+  }
+}
