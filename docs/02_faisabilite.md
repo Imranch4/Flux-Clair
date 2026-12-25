@@ -42,7 +42,7 @@ le script les télécharge, et l'empreinte prouve que c'est le même fichier.
 | Ordre logique | 0 incident résolu avant son ouverture, 0 fermé avant sa résolution |
 | Résolution → fermeture | médiane **5,02 jours**, et au moins 5,0 jours pour 90 % des incidents. C'est sans doute une fermeture automatique 5 jours après la résolution (hypothèse) |
 | Jours de la semaine | 4,8 % des ouvertures le week-end, et un pic le lundi |
-| Précision | à la minute près. 14 118 événements ont la même minute qu'un autre événement du même incident : on les ordonne avec le compteur `sys_mod_count` |
+| Précision | à la minute près. 14 118 événements ont la même minute qu'un autre événement du même incident : on les départage avec le compteur `sys_mod_count` (règle complète à l'[étape 6](06_donnees.md)) |
 
 **Conséquence :** on travaillera sur la période du **29/02 au 31/05/2016**. Le
 délai utile est **ouverture → résolution** (`resolved_at`), et non ouverture →
@@ -68,7 +68,7 @@ inconnue ». On les traite donc bien comme des valeurs manquantes.
 
 - **0** ligne entièrement identique à une autre.
 - **5** lignes répètent le même incident avec le même compteur de mise à jour.
-  Elles seront examinées et retirées à l'étape 6.
+  Examinées à l'étape 6 : ce ne sont **pas** des copies mais des mises à jour différentes (autre heure, autre équipe). Elles sont gardées.
 - **5** lignes ont un état inconnu, `-100`, sur 2 incidents. On les signale et
   on les écarte.
 

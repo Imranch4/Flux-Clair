@@ -1,0 +1,52 @@
+# À chaque envoi sur GitHub : retélécharger les données, reconstruire une base vide,
+# puis lancer tous les tests. Cela prouve que le projet se reconstruit depuis zéro.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: flux_clair
+          POSTGRES_USER: flux_clair
+          # Base jetable, détruite à la fin du test : ce mot de passe ne protège rien.
+          POSTGRES_PASSWORD: ci_jetable
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U flux_clair -d flux_clair"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: flux_clair
+      POSTGRES_USER: flux_clair
+      POSTGRES_PASSWORD: ci_jetable
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Installer les bibliothèques
+        run: pip install -r requirements.txt
+
+      - name: Télécharger les données (UCI, empreinte vérifiée)
+        run: python src/telecharger_donnees.py
+
+      - name: Construire la base (brut, propre, etoile)
+        run: python src/construire_base.py
+
+      - name: Lancer les tests
+        run: python -m pytest -v

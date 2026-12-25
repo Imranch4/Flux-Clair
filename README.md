@@ -17,6 +17,7 @@ Trois briques prévues :
 3. [Le cahier des charges](docs/03_cahier_des_charges.md) : ce que fait la version 1 et ce qu'elle ne fait pas, les 3 actions Lean testées, la règle de jugement de l'alerte et les 10 fiches d'indicateurs
 4. [L'architecture](docs/04_architecture.md) : le schéma, les couches de la base, le rôle de chaque outil et les choix à défendre
 5. [L'organisation](docs/05_organisation.md) : les 43 tâches dans GitHub Projects et les habitudes de travail
+6. [Les données](docs/06_donnees.md) : PostgreSQL dans Docker, nettoyage, schéma en étoile et 19 tests de qualité
 
 ## Données
 
@@ -24,18 +25,25 @@ Journal d'incidents réel, issu de ServiceNow et rendu anonyme : 24 918 incident
 
 > Amaral, C., Fantinato, M., & Peres, S. (2018). *Incident management process enriched event log* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C57S4H
 
-Licence : [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Les données ne sont pas copiées dans ce dépôt. Le script les télécharge depuis l'UCI et vérifie leur empreinte SHA-256 :
+Licence : [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Les données ne sont pas copiées dans ce dépôt. Le script les télécharge depuis l'UCI et vérifie leur empreinte SHA-256.
+
+## Lancer le projet
+
+Prérequis : Python 3.13 et Docker Desktop. Copie `.env.example` en `.env` et mets-y un mot de passe.
 
 ```
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
+docker compose up -d
 python src/telecharger_donnees.py
-python src/faisabilite.py
-python src/cadrage.py
+python src/construire_base.py
+python -m pytest
 ```
 
-### Le sens de `made_sla` : la preuve
+Analyses des étapes 2 et 3 : `python src/faisabilite.py` et `python src/cadrage.py`.
+
+## Le sens de `made_sla` : la preuve
 
 La page officielle décrit `made_sla` comme indiquant si l'incident a **dépassé** le SLA. Les données montrent l'inverse : **`true` = SLA respecté, `false` = SLA dépassé**.
 

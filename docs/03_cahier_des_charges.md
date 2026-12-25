@@ -109,7 +109,7 @@ Règles communes :
 - on utilise la **médiane** et le **90ᵉ centile** plutôt que la moyenne, parce
   que quelques tickets durent des milliers d'heures et tireraient la moyenne
   vers le haut ;
-- les événements d'un incident sont ordonnés par `sys_mod_count` ;
+- les événements d'un incident sont ordonnés par heure de mise à jour, puis par `sys_mod_count`, puis par ligne du fichier (voir l'[étape 6](06_donnees.md)) ;
 - une ligne sans équipe garde l'équipe précédente.
 
 Les valeurs entre parenthèses sont des **premiers calculs en Python**. Le calcul
@@ -152,7 +152,7 @@ officiel sera fait en SQL à l'étape 7.
 | Définition | Nombre de passages d'une équipe à une autre pour un incident |
 | Formule | nombre de changements de `assignment_group` entre deux lignes successives ; on publie la moyenne et la part des incidents avec 2 passages ou plus |
 | Unité | passages par incident ; % |
-| Source | `assignment_group`, ordonné par `sys_mod_count` |
+| Source | `assignment_group`, dans l'ordre des événements |
 | Piège | ce sont des passages **observés** : 37,1 % des incidents ont des mises à jour absentes. Ne pas confondre avec `reassignment_count`, qui compte aussi les changements de **personne** |
 
 ### I5. Taux de retour en arrière

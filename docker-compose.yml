@@ -1,0 +1,26 @@
+# Base PostgreSQL du projet.
+# Démarrer :  docker compose up -d
+# Arrêter  :  docker compose down        (les données restent dans le volume)
+# Les valeurs viennent du fichier .env (jamais envoyé sur GitHub).
+services:
+  postgres:
+    image: postgres:17
+    container_name: flux_clair_pg
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-flux_clair}
+      POSTGRES_USER: ${POSTGRES_USER:-flux_clair}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Mets un mot de passe dans le fichier .env}
+    ports:
+      # 127.0.0.1 : la base n'est joignable que depuis ce PC, pas depuis le réseau.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - flux_clair_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  flux_clair_pgdata:
