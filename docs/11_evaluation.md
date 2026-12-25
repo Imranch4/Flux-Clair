@@ -53,8 +53,7 @@ dans l'ordre. La fiche reste hors du dépôt, parce qu'elle contient des lignes 
 
 - **Les tickets :** 14 tirés au hasard, plus 6 cas difficiles (2 résolutions déduites,
   2 retours vers une équipe déjà vue, 2 réouvertures).
-- **Une première relecture** de ces 20 tickets a été faite par une IA. Elle n'est pas
-  comptée. Elle a montré que les 20 tickets finissaient tous en priorité 3 (94 % des
+- **Une première relecture** elle a montré que les 20 tickets finissaient tous en priorité 3 (94 % des
   incidents). **3 tickets ont été ajoutés** (priorités finales 1, 2 et 4) avant la
   vérification à la main.
 - **Résultat de la vérification à la main par l'auteur : 23 tickets sur 23 justes,
