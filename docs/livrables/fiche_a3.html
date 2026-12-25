@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<title>Flux Clair - fiche A3</title><style>
+@page { size: 420mm 297mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #191919; }
+.page { width: 1587px; height: 1122px; padding: 34px 40px 0 40px; position: relative; overflow: hidden; }
+header { display: flex; justify-content: space-between; align-items: flex-end;
+          border-bottom: 2px solid #191919; padding-bottom: 10px; margin-bottom: 16px; }
+header h1 { font-size: 30px; margin: 0; }
+header .meta { font-size: 14px; color: #5c5c5c; text-align: right; line-height: 1.4; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.bloc { margin-bottom: 14px; }
+.bloc h2 { font-size: 18px; margin: 0 0 6px 0; display: flex; align-items: center; gap: 8px; }
+.bloc h2 .n { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: #3d5a80;
+               color: #fff; font-size: 14px; align-items: center; justify-content: center; }
+.bloc p, .bloc li { font-size: 14px; line-height: 1.42; margin: 0 0 4px 0; }
+.bloc ul { margin: 0; padding-left: 18px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
+th { font-weight: 700; background: #f3f6f9; }
+td.c, th.c { text-align: right; white-space: nowrap; }
+.chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 6px 0 8px 0; }
+.chiffre { background: #f3f6f9; border-radius: 8px; padding: 9px 11px; }
+.chiffre .v { font-size: 24px; font-weight: 700; }
+.chiffre .t { font-size: 12.5px; color: #5c5c5c; line-height: 1.3; }
+.pied { position: absolute; left: 40px; right: 40px; bottom: 14px; font-size: 11.5px; color: #8a8a8a; }
+svg text { font-family: "Segoe UI", Arial, sans-serif; }
+svg .axe { font-size: 12px; fill: #5c5c5c; }
+svg .val { font-size: 13px; fill: #191919; }
+svg .eff { font-size: 13px; fill: #191919; }
+svg .groupe { font-size: 14px; font-weight: 700; fill: #191919; }
+</style></head><body>
+<div class="page">
+<header>
+  <h1>Fiche A3 : réduire les dépassements de SLA du support informatique</h1>
+  <div class="meta">Responsable : Nadia, performance IT (personnage inventé)<br>
+  Données : incidents ouverts de mars à mai 2016, issus de ServiceNow</div>
+</header>
+<div class="cols">
+<div>
+  <div class="bloc"><h2><span class="n">1</span>Contexte</h2>
+    <p>Chaque mois, la direction suit le respect des SLA. On choisit une action d'amélioration
+    sans savoir ce qu'elle rapportera, on dessine la carte du processus à la main, et on voit les
+    dépassements trop tard.</p></div>
+
+  <div class="bloc"><h2><span class="n">2</span>Situation actuelle</h2>
+    <div class="chiffres">
+      <div class="chiffre"><div class="v">63,4 %</div><div class="t">SLA respecté sur toute la période (24 644 incidents)</div></div>
+      <div class="chiffre"><div class="v">39,9 %</div><div class="t">SLA respecté en mars 2016, puis 76,7 % en avril et 77,5 % en mai</div></div>
+      <div class="chiffre"><div class="v">2,0 h</div><div class="t">délai médian en mai, de l'ouverture à la résolution</div></div>
+      <div class="chiffre"><div class="v">291 h</div><div class="t">90ᵉ centile en mai : 1 ticket sur 10 dépasse 12 jours</div></div>
+    </div>
+    <p>La chute de mars n'est pas expliquée par les données (vague d'incidents, démarrage de l'outil,
+    règle de SLA ?) : question posée au métier.</p></div>
+
+  <div class="bloc"><h2><span class="n">3</span>Objectif</h2>
+    <p>Faire monter le respect du SLA au-dessus de son niveau d'avril-mai (77,5 % en mai), en
+    agissant d'abord sur le temps d'attente. Le jumeau juge plausible un gain de +0,3 à +4,5 points
+    selon l'action et son efficacité. Ce n'est pas une promesse.</p></div>
+
+  <div class="bloc"><h2><span class="n">4</span>Analyse des causes (carte Makigami calculée)</h2>
+    <svg viewBox="0 0 560 262" width="560" height="262" role="img" aria-label="Share of elapsed time by stage">
+<text x="158" y="26" text-anchor="end" class="eff">En cours</text>
+<path d="M170,10 h268.8 q4,0 4,4 v16 q0,4 -4,4 h-268.8 Z" fill="#b9c2cc"/>
+<text x="452.8" y="27" class="val">34,1 %</text>
+<text x="158" y="68" text-anchor="end" class="eff">Attente utilisateur</text>
+<path d="M170,52 h232.8 q4,0 4,4 v16 q0,4 -4,4 h-232.8 Z" fill="#c2410c"/>
+<text x="416.8" y="69" class="val">29,6 %</text>
+<text x="158" y="110" text-anchor="end" class="eff">Nouveau</text>
+<path d="M170,94 h203.2 q4,0 4,4 v16 q0,4 -4,4 h-203.2 Z" fill="#b9c2cc"/>
+<text x="387.2" y="111" class="val">25,9 %</text>
+<text x="158" y="152" text-anchor="end" class="eff">Attente fournisseur</text>
+<path d="M170,136 h48.0 q4,0 4,4 v16 q0,4 -4,4 h-48.0 Z" fill="#c2410c"/>
+<text x="232.0" y="153" class="val">6,5 %</text>
+<text x="158" y="194" text-anchor="end" class="eff">Attente problème</text>
+<path d="M170,178 h14.4 q4,0 4,4 v16 q0,4 -4,4 h-14.4 Z" fill="#c2410c"/>
+<text x="198.4" y="195" class="val">2,3 %</text>
+<text x="158" y="236" text-anchor="end" class="eff">Autres états</text>
+<path d="M170,220 h8.8 q4,0 4,4 v16 q0,4 -4,4 h-8.8 Z" fill="#b9c2cc"/>
+<text x="192.8" y="237" class="val">1,6 %</text>
+</svg>
+    <ul>
+      <li><b>38,6 %</b> du temps écoulé avant résolution est de l'attente, dont 29,6 points en attente de l'utilisateur.</li>
+      <li>Seuls <b>61,1 %</b> des incidents restent dans une seule équipe. Le taux de dépassement passe de 25,8 % (1 équipe) à 75,1 % (4 passages ou plus).</li>
+      <li><b>10,5 %</b> des incidents reviennent vers une équipe déjà vue (ping-pong).</li>
+      <li>Ce sont des liens, pas des causes prouvées : un ticket difficile attend et change d'équipe plus souvent. À vérifier au Gemba.</li>
+    </ul></div>
+</div>
+<div>
+  <div class="bloc"><h2><span class="n">5</span>Contre-mesures testées dans le jumeau numérique</h2>
+    <p>Mai 2016 rejoué 100 fois par scénario, réglage sur avril. Gain médian et fourchette du 5ᵉ au 95ᵉ centile.
+    Vérification sur mai : délai médian simulé 2,29 h contre 2,03 h réel
+    (écart 13 %, cible ≤ 15 %) ; SLA simulé 78,3 %
+    [77,8 ; 79,0] contre 77,5 % réel, juste en dehors.</p>
+    <table>
+      <tr><th>Action</th><th class="c">Efficacité supposée</th><th class="c">Gain de SLA (points)</th><th class="c">Gain de délai médian</th></tr>
+      <tr><td>A. Bonne équipe dès l'ouverture</td><td class='c'>25 %</td><td class='c'>+1,0 [0,8 ; 1,2]</td><td class='c'>-0,22 h [-0,40 ; -0,15]</td></tr>
+<tr><td></td><td class='c'>50 %</td><td class='c'>+2,0 [1,8 ; 2,4]</td><td class='c'>-0,42 h [-0,61 ; -0,33]</td></tr>
+<tr><td></td><td class='c'>75 %</td><td class='c'>+3,1 [2,8 ; 3,4]</td><td class='c'>-0,62 h [-0,83 ; -0,52]</td></tr>
+<tr><td>B. Fin du ping-pong</td><td class='c'>25 %</td><td class='c'>+0,3 [0,2 ; 0,4]</td><td class='c'>-0,03 h [-0,09 ; 0,00]</td></tr>
+<tr><td></td><td class='c'>50 %</td><td class='c'>+0,6 [0,5 ; 0,8]</td><td class='c'>-0,07 h [-0,16 ; -0,02]</td></tr>
+<tr><td></td><td class='c'>75 %</td><td class='c'>+1,0 [0,8 ; 1,2]</td><td class='c'>-0,09 h [-0,22 ; -0,03]</td></tr>
+<tr><td>C. Check-list à l'ouverture</td><td class='c'>25 %</td><td class='c'>+1,5 [1,3 ; 1,8]</td><td class='c'>-0,24 h [-0,42 ; -0,15]</td></tr>
+<tr><td></td><td class='c'>50 %</td><td class='c'>+3,0 [2,7 ; 3,3]</td><td class='c'>-0,45 h [-0,67 ; -0,33]</td></tr>
+<tr><td></td><td class='c'>75 %</td><td class='c'>+4,5 [4,1 ; 4,9]</td><td class='c'>-0,67 h [-0,85 ; -0,52]</td></tr>
+    </table>
+    <p style="margin-top:6px;">Si la charge pèse fort sur les délais, A à 75 % monte à +4,0 points.
+    Si la check-list prend 15 min par ticket, C à 25 % ne fait plus gagner de délai médian.</p></div>
+
+  <div class="bloc"><h2><span class="n">6</span>Plan d'action</h2>
+    <table>
+      <tr><th>Quoi</th><th>Qui</th><th>Quand</th></tr>
+      <tr><td>Gemba : observer pourquoi les tickets attendent l'utilisateur et changent d'équipe ; estimer l'efficacité réelle de A et de C</td><td>Nadia et les responsables d'équipe</td><td>semaines 1 et 2</td></tr>
+      <tr><td>Choisir l'action la plus faisable (C ou A) et définir le périmètre de l'essai</td><td>Nadia et la direction</td><td>fin de semaine 2</td></tr>
+      <tr><td>Essai sur quelques semaines, sur une partie des tickets</td><td>équipes concernées</td><td>à partir de la semaine 3</td></tr>
+      <tr><td>Liste quotidienne des tickets à risque, 1 h après l'ouverture, avec 3 raisons</td><td>responsables d'équipe</td><td>dès la semaine 1</td></tr>
+    </table></div>
+
+  <div class="bloc"><h2><span class="n">7</span>Suivi</h2>
+    <ul>
+      <li>Chaque semaine : SLA respecté, délai médian et 90ᵉ centile, part du temps en attente (page Direction et page Makigami de Power BI).</li>
+      <li>Fin d'essai : comparer le gain réel à la fourchette du jumeau. Hors fourchette : revoir les hypothèses.</li>
+      <li>Alerte : en mai, les 20 % de tickets les plus risqués (821) contenaient 33,0 % des dépassements, avec une précision de 67,0 % (40,6 % au hasard). Suivre ces deux chiffres chaque mois.</li>
+      <li>Pas de classement des personnes : on suit des équipes et des étapes.</li>
+    </ul></div>
+</div>
+</div>
+<div class="pied">Projet personnel de portfolio. Journal d'incidents public et anonyme, données issues de ServiceNow (Amaral, Fantinato et Peres, 2018, UCI Machine Learning Repository, CC BY 4.0). Aucun lien officiel avec Framatome ni avec ServiceNow. Nadia est un personnage inventé.</div>
+</div></body></html>

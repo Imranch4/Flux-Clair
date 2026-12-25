@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Flux Clair - decision committee</title><style>
+@page { size: 13.333in 7.5in; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #191919; background: #fff; }
+.diapo { width: 1280px; height: 720px; position: relative; overflow: hidden;
+          page-break-after: always; break-after: page; padding: 52px 64px 0 64px; }
+.diapo:last-child { page-break-after: auto; break-after: auto; }
+body.une .diapo { display: none; }
+body.une .diapo.vue { display: block; }
+h1 { font-size: 38px; line-height: 1.15; margin: 0 0 8px 0; font-weight: 700; max-width: 1120px; }
+.sous { font-size: 20px; color: #5c5c5c; margin: 0 0 26px 0; max-width: 1100px; }
+.pied { position: absolute; left: 64px; right: 64px; bottom: 18px; font-size: 12px;
+         color: #8a8a8a; display: flex; justify-content: space-between; gap: 24px; }
+.sombre { background: #13233a; color: #fff; }
+.sombre .pied { color: #9fb0c4; }
+.sombre .sous { color: #c9d6e6; }
+.grille2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.chiffres { display: grid; gap: 22px; align-content: start; }
+.chiffre .n { font-size: 44px; font-weight: 700; line-height: 1; }
+.chiffre .t { font-size: 17px; color: #5c5c5c; margin-top: 6px; line-height: 1.35; }
+.note { font-size: 15px; color: #5c5c5c; line-height: 1.4; }
+.carte { background: #f3f6f9; border-radius: 10px; padding: 20px 22px; }
+.carte h3 { margin: 0 0 8px 0; font-size: 21px; }
+.carte p, .carte li { font-size: 16.5px; line-height: 1.42; margin: 0; }
+.carte ul { margin: 0; padding-left: 20px; }
+.num { display: inline-flex; width: 34px; height: 34px; border-radius: 50%;
+        background: #3d5a80; color: #fff; font-weight: 700; font-size: 18px;
+        align-items: center; justify-content: center; margin-bottom: 10px; }
+svg text { font-family: "Segoe UI", Arial, sans-serif; }
+svg .axe { font-size: 13px; fill: #5c5c5c; }
+svg .axe.fort { font-size: 15px; fill: #191919; font-weight: 600; }
+svg .val { font-size: 14px; fill: #191919; }
+svg .val.gras { font-size: 18px; font-weight: 700; }
+svg .eff { font-size: 14px; fill: #191919; }
+svg .groupe { font-size: 15px; font-weight: 700; fill: #191919; }
+</style></head><body>
+<section class="diapo sombre" style="padding-top: 120px;">
+  <p class="sous" style="font-size:18px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:18px;">
+    Flux Clair &middot; decision committee</p>
+  <h1 style="font-size:46px; max-width:1050px;">Test a Lean action on a digital twin before changing the real IT service</h1>
+  <p class="sous" style="font-size:22px; margin-top:22px; max-width:1000px;">
+    From 24,644 real incidents: where time is lost, what each of 3 actions could gain,
+    and which open tickets to watch first.</p>
+  <div style="margin-top:56px; display:grid; grid-template-columns: repeat(3, 1fr); gap:28px; max-width:1120px;">
+    <div><div style="font-size:44px; font-weight:700;">38.6 %</div>
+      <div style="font-size:17px; color:#c9d6e6;">of elapsed time before resolution is spent waiting</div></div>
+    <div><div style="font-size:44px; font-weight:700;">+1.5 to +4.5 pts</div>
+      <div style="font-size:17px; color:#c9d6e6;">simulated SLA gain of an opening check-list, from 25 % to 75 % efficacy</div></div>
+    <div><div style="font-size:44px; font-weight:700;">67.0 %</div>
+      <div style="font-size:17px; color:#c9d6e6;">of tickets flagged 1 h after opening really breach the SLA (40.6 % by chance)</div></div>
+  </div>
+  <div class="pied"><span>Personal portfolio project. Public, anonymised incident log, data from ServiceNow (Amaral, Fantinato &amp; Peres, 2018, UCI Machine Learning Repository, CC BY 4.0). Not affiliated with Framatome or ServiceNow.</span><span>1 / 5</span></div>
+</section>
+<section class="diapo">
+  <h1>SLA compliance recovered after March 2016, but long tickets still weigh heavily</h1>
+  <p class="sous">Share of incidents resolved within the SLA, by month of opening</p>
+  <div class="grille2" style="grid-template-columns: 560px 1fr;">
+    <div><svg viewBox="0 0 520 330" width="520" height="330" role="img" aria-label="SLA met by month">
+<line x1="50" y1="268.0" x2="520" y2="268.0" stroke="#e3e3e3"/>
+<text x="40" y="273.0" text-anchor="end" class="axe">0 %</text>
+<line x1="50" y1="207.0" x2="520" y2="207.0" stroke="#e3e3e3"/>
+<text x="40" y="212.0" text-anchor="end" class="axe">25 %</text>
+<line x1="50" y1="146.0" x2="520" y2="146.0" stroke="#e3e3e3"/>
+<text x="40" y="151.0" text-anchor="end" class="axe">50 %</text>
+<line x1="50" y1="85.0" x2="520" y2="85.0" stroke="#e3e3e3"/>
+<text x="40" y="90.0" text-anchor="end" class="axe">75 %</text>
+<line x1="50" y1="24.0" x2="520" y2="24.0" stroke="#e3e3e3"/>
+<text x="40" y="29.0" text-anchor="end" class="axe">100 %</text>
+<path d="M94,268.0 V174.644 q0,-4 4,-4 h88 q4,0 4,4 V268.0 Z" fill="#9aa7b4"/>
+<text x="142.0" y="160.6" text-anchor="middle" class="val gras">39.9 %</text>
+<text x="142.0" y="292.0" text-anchor="middle" class="axe fort">Mar 2016</text>
+<text x="142.0" y="312.0" text-anchor="middle" class="axe">8,995 incidents</text>
+<path d="M248,268.0 V84.852 q0,-4 4,-4 h88 q4,0 4,4 V268.0 Z" fill="#3d5a80"/>
+<text x="296.0" y="70.9" text-anchor="middle" class="val gras">76.7 %</text>
+<text x="296.0" y="292.0" text-anchor="middle" class="axe fort">Apr 2016</text>
+<text x="296.0" y="312.0" text-anchor="middle" class="axe">7,934 incidents</text>
+<path d="M402,268.0 V82.89999999999999 q0,-4 4,-4 h88 q4,0 4,4 V268.0 Z" fill="#3d5a80"/>
+<text x="450.0" y="68.9" text-anchor="middle" class="val gras">77.5 %</text>
+<text x="450.0" y="292.0" text-anchor="middle" class="axe fort">May 2016</text>
+<text x="450.0" y="312.0" text-anchor="middle" class="axe">7,508 incidents</text>
+</svg>
+      <p class="note" style="margin-top:6px;">February 2016 left out (207 incidents only).
+      Why March is so low is not in the data: a question for the business.</p></div>
+    <div class="chiffres" style="padding-top:8px;">
+      <div class="chiffre"><div class="n">63.4 %</div>
+        <div class="t">SLA met over the whole period. This total mixes a very bad March with two stable months: watch the trend, not the total.</div></div>
+      <div class="chiffre"><div class="n">2.0 h</div>
+        <div class="t">median elapsed time from opening to resolution, May 2016</div></div>
+      <div class="chiffre"><div class="n">291 h</div>
+        <div class="t">90th percentile in May: 1 ticket in 10 takes more than about 12 days</div></div>
+    </div>
+  </div>
+  <div class="pied"><span>Personal portfolio project. Public, anonymised incident log, data from ServiceNow (Amaral, Fantinato &amp; Peres, 2018, UCI Machine Learning Repository, CC BY 4.0). Not affiliated with Framatome or ServiceNow.</span><span>2 / 5</span></div>
+</section>
+<section class="diapo">
+  <h1>Over a third of the elapsed time is waiting, mostly for the user</h1>
+  <p class="sous">Makigami map computed from the ticket history: share of elapsed time before resolution, by stage</p>
+  <div class="grille2" style="grid-template-columns: 600px 1fr;">
+    <div><svg viewBox="0 0 560 262" width="560" height="262" role="img" aria-label="Share of elapsed time by stage">
+<text x="158" y="26" text-anchor="end" class="eff">Active</text>
+<path d="M170,10 h268.8 q4,0 4,4 v16 q0,4 -4,4 h-268.8 Z" fill="#b9c2cc"/>
+<text x="452.8" y="27" class="val">34.1 %</text>
+<text x="158" y="68" text-anchor="end" class="eff">Awaiting user</text>
+<path d="M170,52 h232.8 q4,0 4,4 v16 q0,4 -4,4 h-232.8 Z" fill="#c2410c"/>
+<text x="416.8" y="69" class="val">29.6 %</text>
+<text x="158" y="110" text-anchor="end" class="eff">New</text>
+<path d="M170,94 h203.2 q4,0 4,4 v16 q0,4 -4,4 h-203.2 Z" fill="#b9c2cc"/>
+<text x="387.2" y="111" class="val">25.9 %</text>
+<text x="158" y="152" text-anchor="end" class="eff">Awaiting vendor</text>
+<path d="M170,136 h48.0 q4,0 4,4 v16 q0,4 -4,4 h-48.0 Z" fill="#c2410c"/>
+<text x="232.0" y="153" class="val">6.5 %</text>
+<text x="158" y="194" text-anchor="end" class="eff">Awaiting problem</text>
+<path d="M170,178 h14.4 q4,0 4,4 v16 q0,4 -4,4 h-14.4 Z" fill="#c2410c"/>
+<text x="198.4" y="195" class="val">2.3 %</text>
+<text x="158" y="236" text-anchor="end" class="eff">Other states</text>
+<path d="M170,220 h8.8 q4,0 4,4 v16 q0,4 -4,4 h-8.8 Z" fill="#b9c2cc"/>
+<text x="192.8" y="237" class="val">1.6 %</text>
+</svg>
+      <p class="note" style="margin-top:4px;"><span style="color:#c2410c; font-weight:700;">&#9632;</span>
+      waiting stages: 38.6 % in total. Elapsed time between updates, not worked time.</p></div>
+    <div class="chiffres">
+      <div class="chiffre"><div class="n">61.1 %</div>
+        <div class="t">of incidents stay with a single team</div></div>
+      <div class="chiffre"><div class="n">25.8 % &rarr; 75.1 %</div>
+        <div class="t">SLA breach rate with 1 team vs. 4 or more hand-offs between teams</div></div>
+      <div class="chiffre"><div class="n">70.9 %</div>
+        <div class="t">breach rate of incidents that wait for the user (22.0 % of incidents), vs. 27.0 % for the others</div></div>
+      <p class="note">These are links, not proven causes: hard tickets may wait and move more.
+      A Gemba with the teams is needed before acting.</p>
+    </div>
+  </div>
+  <div class="pied"><span>Personal portfolio project. Public, anonymised incident log, data from ServiceNow (Amaral, Fantinato &amp; Peres, 2018, UCI Machine Learning Repository, CC BY 4.0). Not affiliated with Framatome or ServiceNow.</span><span>3 / 5</span></div>
+</section>
+<section class="diapo">
+  <h1>In the twin, the check-list and better routing gain the most; ending ping-pong gains little</h1>
+  <p class="sous">May 2016 replayed 100 times per scenario. Dot = median, bar = 5th to 95th percentile of the runs.</p>
+  <div class="grille2" style="grid-template-columns: 700px 1fr; gap: 36px;">
+    <div><svg viewBox="0 0 700 420" width="700" height="420" role="img" aria-label="SLA gain ranges">
+<line x1="230.0" y1="14" x2="230.0" y2="376" stroke="#e3e3e3" stroke-width="1"/>
+<text x="230.0" y="396" text-anchor="middle" class="axe">0</text>
+<line x1="289.0" y1="14" x2="289.0" y2="376" stroke="#e3e3e3" stroke-width="1"/>
+<text x="289.0" y="396" text-anchor="middle" class="axe">+1</text>
+<line x1="348.0" y1="14" x2="348.0" y2="376" stroke="#e3e3e3" stroke-width="1"/>
+<text x="348.0" y="396" text-anchor="middle" class="axe">+2</text>
+<line x1="407.0" y1="14" x2="407.0" y2="376" stroke="#e3e3e3" stroke-width="1"/>
+<text x="407.0" y="396" text-anchor="middle" class="axe">+3</text>
+<line x1="466.0" y1="14" x2="466.0" y2="376" stroke="#e3e3e3" stroke-width="1"/>
+<text x="466.0" y="396" text-anchor="middle" class="axe">+4</text>
+<line x1="525.0" y1="14" x2="525.0" y2="376" stroke="#e3e3e3" stroke-width="1"/>
+<text x="525.0" y="396" text-anchor="middle" class="axe">+5</text>
+<text x="377.5" y="416" text-anchor="middle" class="axe">SLA gain vs. no action (percentage points)</text>
+<text x="0" y="34" class="groupe"><tspan fill="#257de0">&#9679;</tspan> A. First-time-right routing</text>
+<text x="216" y="51" text-anchor="end" class="eff">25 % efficacy</text>
+<line x1="277.1" y1="46" x2="302.3" y2="46" stroke="#257de0" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+<circle cx="289.7" cy="46" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="314.3" y="51" class="val">+1.0 [+0.8 to +1.2]</text>
+<text x="216" y="81" text-anchor="end" class="eff">50 % efficacy</text>
+<line x1="338.4" y1="76" x2="372.2" y2="76" stroke="#257de0" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+<circle cx="349.4" cy="76" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="384.2" y="81" class="val">+2.0 [+1.8 to +2.4]</text>
+<text x="216" y="111" text-anchor="end" class="eff">75 % efficacy</text>
+<line x1="395.8" y1="106" x2="429.6" y2="106" stroke="#257de0" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+<circle cx="412.3" cy="106" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="441.6" y="111" class="val">+3.1 [+2.8 to +3.4]</text>
+<text x="0" y="154" class="groupe"><tspan fill="#f47230">&#9679;</tspan> B. No ping-pong</text>
+<text x="216" y="171" text-anchor="end" class="eff">25 % efficacy</text>
+<line x1="243.4" y1="166" x2="254.4" y2="166" stroke="#f47230" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+<circle cx="248.1" cy="166" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="266.4" y="171" class="val">+0.3 [+0.2 to +0.4]</text>
+<text x="216" y="201" text-anchor="end" class="eff">50 % efficacy</text>
+<line x1="259.8" y1="196" x2="278.0" y2="196" stroke="#f47230" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+<circle cx="266.9" cy="196" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="290.0" y="201" class="val">+0.6 [+0.5 to +0.8]</text>
+<text x="216" y="231" text-anchor="end" class="eff">75 % efficacy</text>
+<line x1="276.4" y1="226" x2="298.4" y2="226" stroke="#f47230" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+<circle cx="286.6" cy="226" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="310.4" y="231" class="val">+1.0 [+0.8 to +1.2]</text>
+<text x="0" y="274" class="groupe"><tspan fill="#00b894">&#9679;</tspan> C. Opening check-list</text>
+<text x="216" y="291" text-anchor="end" class="eff">25 % efficacy</text>
+<line x1="305.4" y1="286" x2="335.3" y2="286" stroke="#00b894" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+<circle cx="317.2" cy="286" r="6" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="347.3" y="291" class="val">+1.5 [+1.3 to +1.8]</text>
+<text x="216" y="321" text-anchor="end" class="eff">50 % efficacy</text>
+<line x1="387.1" y1="316" x2="426.5" y2="316" stroke="#00b894" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+<circle cx="408.4" cy="316" r="6" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="438.5" y="321" class="val">+3.0 [+2.7 to +3.3]</text>
+<text x="216" y="351" text-anchor="end" class="eff">75 % efficacy</text>
+<line x1="473.6" y1="346" x2="518.4" y2="346" stroke="#00b894" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+<circle cx="498.0" cy="346" r="6" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="530.4" y="351" class="val">+4.5 [+4.1 to +4.9]</text>
+</svg></div>
+    <div class="chiffres" style="gap:18px;">
+      <div class="carte"><h3>Is the twin credible?</h3>
+        <p>Tuned on April, checked on May (never seen):</p>
+        <ul>
+          <li>median delay: 2.29 h simulated vs. 2.03 h real,
+          a 13 % gap (target &le; 15 %)</li>
+          <li>SLA: 78.3 % simulated [77.8 to 79.0] vs.
+          77.5 % real, just outside the range</li>
+        </ul></div>
+      <div class="carte"><h3>Read with care</h3>
+        <ul>
+          <li>Efficacy (25, 50, 75 %) is an assumption: the data cannot tell it.</li>
+          <li>Ranges show the randomness of the runs only, not the error of the assumptions.</li>
+          <li>Team hours and sizes are unknown. With a strong workload effect, A at 75 % reaches +4.0 pts.</li>
+        </ul></div>
+    </div>
+  </div>
+  <div class="pied"><span>Personal portfolio project. Public, anonymised incident log, data from ServiceNow (Amaral, Fantinato &amp; Peres, 2018, UCI Machine Learning Repository, CC BY 4.0). Not affiliated with Framatome or ServiceNow.</span><span>4 / 5</span></div>
+</section>
+<section class="diapo sombre">
+  <h1 style="margin-top:10px;">Decision requested: go and see, then pilot one action</h1>
+  <p class="sous">The ranking of A and C depends on their real efficacy, so the next step is fieldwork, not more computing.</p>
+  <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:26px; margin-top:12px;">
+    <div class="carte" style="background:#1f3553; color:#fff;"><div class="num" style="background:#fff; color:#13233a;">1</div>
+      <h3>Gemba</h3>
+      <p>Watch, with the teams, why tickets wait for the user and why they change team.
+      Estimate the share each action could really remove.</p></div>
+    <div class="carte" style="background:#1f3553; color:#fff;"><div class="num" style="background:#fff; color:#13233a;">2</div>
+      <h3>Pilot for a few weeks</h3>
+      <p>Pilot the action the Gemba finds most feasible: opening check-list (C) or
+      first-time-right routing (A). Not ping-pong removal (B): +0.3 to +1.0 pts (+1.4 with a strong workload effect).
+      Compare the result with the twin's range.</p></div>
+    <div class="carte" style="background:#1f3553; color:#fff;"><div class="num" style="background:#fff; color:#13233a;">3</div>
+      <h3>Daily risk list</h3>
+      <p>1 h after opening, rank the open tickets by risk, with 3 reasons each. In May, the
+      riskiest 20 % (821 tickets) held 33.0 % of all breaches, with a precision of 67.0 %.</p></div>
+  </div>
+  <p class="sous" style="font-size:16px; margin-top:30px; max-width:1150px;">
+    Limits: one test month (May 2016); March 2016 unexplained; the alert's AUC is 0.695,
+    modest (1 flagged ticket in 3 will not breach); no ranking of people, teams are coded.</p>
+  <div class="pied"><span>Personal portfolio project. Public, anonymised incident log, data from ServiceNow (Amaral, Fantinato &amp; Peres, 2018, UCI Machine Learning Repository, CC BY 4.0). Not affiliated with Framatome or ServiceNow.</span><span>5 / 5</span></div>
+</section>
+<script>
+const s = new URLSearchParams(location.search).get('s');
+if (s) { document.body.classList.add('une');
+  document.querySelectorAll('.diapo')[Number(s) - 1].classList.add('vue'); }
+</script>
+</body></html>

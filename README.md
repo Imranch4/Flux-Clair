@@ -21,6 +21,7 @@ Trois briques prévues :
 7. [La carte Makigami](docs/07_makigami.md) : équipes × étapes en SQL, temps écoulé, retours en arrière, ping-pong, et contrôle à 100 % avec PM4Py
 8. [L'alerte précoce](docs/08_alerte.md) : risque de dépasser le SLA 1 h après l'ouverture, sans fuite d'information, comparé à une règle simple
 9. [Le jumeau numérique](docs/09_jumeau.md) : simulation SimPy réglée sur les données réelles, vérifiée sur mai 2016, hypothèses et effet de 3 actions Lean, en fourchette
+10. [Le rapport Power BI](docs/10_power_bi.md) : modèle, 45 mesures DAX vérifiées contre le SQL, 4 pages (Direction, Makigami, Tickets à risque, Simulateur), la [fiche A3](docs/livrables/fiche_a3.pdf) et [5 diapositives en anglais](docs/livrables/slides_en.pdf)
 
 ## Données
 
@@ -45,6 +46,8 @@ python src/alerte.py
 python src/jumeau.py
 python -m pytest
 ```
+
+Rapport : ouvrir `powerbi/Flux Clair.pbip` dans Power BI Desktop, puis **Actualiser**. Fiche A3 et diapositives : `python outils/creer_livrables.py`.
 
 Analyses des étapes 2 et 3 : `python src/faisabilite.py` et `python src/cadrage.py`. Carte Makigami : `python src/exporter_makigami.py` et contrôle `python src/controle_pm4py.py`.
 
