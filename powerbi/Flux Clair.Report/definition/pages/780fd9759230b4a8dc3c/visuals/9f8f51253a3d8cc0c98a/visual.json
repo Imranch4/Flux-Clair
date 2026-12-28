@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Délais = temps écoulé (heures de calendrier), pas temps travaillé. Mars 2016 : rupture inexpliquée (60 % hors SLA, contre 23 % en avril et en mai). La dernière semaine de mai est incomplète. Données issues de ServiceNow (UCI, CC BY 4.0). Projet personnel, sans lien avec Framatome.",
+                    "value": "Délais = temps écoulé (heures de calendrier), pas temps travaillé. Mars 2016 : rupture inexpliquée (60 % hors SLA, contre 23 % en avril et en mai). La dernière semaine de mai est incomplète. Données issues de ServiceNow (UCI, CC BY 4.0). Projet personnel, sans lien officiel avec ServiceNow.",
                     "textStyle": {
                       "fontSize": "20pt"
                     }

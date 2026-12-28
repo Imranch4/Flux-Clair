@@ -147,7 +147,7 @@ def filtre_egal(table, nom, valeur_dax, id_filtre):
 
 # ---------------------------------------------------------------- Les 3 pages
 
-NOTE_DONNEES = "Données issues de ServiceNow (UCI, CC BY 4.0). Projet personnel, sans lien avec Framatome."
+NOTE_DONNEES = "Données issues de ServiceNow (UCI, CC BY 4.0). Projet personnel, sans lien officiel avec ServiceNow."
 
 
 def page_makigami():

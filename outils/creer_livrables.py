@@ -33,14 +33,14 @@ GRILLE = "#e3e3e3"
 FOND_SOMBRE = "#13233a"
 
 AVERTISSEMENT_EN = (
-    "Personal portfolio project. Public, anonymised incident log, data from ServiceNow "
+    "Personal project. Public, anonymised incident log, data from ServiceNow "
     "(Amaral, Fantinato &amp; Peres, 2018, UCI Machine Learning Repository, CC BY 4.0). "
-    "Not affiliated with Framatome or ServiceNow."
+    "Not affiliated with ServiceNow."
 )
 AVERTISSEMENT_FR = (
-    "Projet personnel de portfolio. Journal d'incidents public et anonyme, données issues de "
+    "Projet personnel. Journal d'incidents public et anonyme, données issues de "
     "ServiceNow (Amaral, Fantinato et Peres, 2018, UCI Machine Learning Repository, CC BY 4.0). "
-    "Aucun lien officiel avec Framatome ni avec ServiceNow. Nadia est un personnage inventé."
+    "Aucun lien officiel avec ServiceNow. Nadia est un personnage inventé."
 )
 
 

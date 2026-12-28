@@ -39,7 +39,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Raisons = effet estimé de chaque information sur le risque (en points). Une aide pour choisir quoi regarder en premier, pas une décision automatique. Données issues de ServiceNow (UCI, CC BY 4.0). Projet personnel, sans lien avec Framatome.",
+                    "value": "Raisons = effet estimé de chaque information sur le risque (en points). Une aide pour choisir quoi regarder en premier, pas une décision automatique. Données issues de ServiceNow (UCI, CC BY 4.0). Projet personnel, sans lien officiel avec ServiceNow.",
                     "textStyle": {
                       "fontSize": "12pt"
                     }

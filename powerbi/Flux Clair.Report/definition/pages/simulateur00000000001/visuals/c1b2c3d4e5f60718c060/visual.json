@@ -29,7 +29,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Hypothèses : base = celles de docs/09_jumeau.md ; charge_observee / charge_forte = le temps dépend de la charge de l'équipe ; cout_checklist = la check-list prend 15 min par ticket (action C seulement). Réglage sur avril 2016. Données issues de ServiceNow (UCI, CC BY 4.0). Projet personnel, sans lien avec Framatome.",
+                    "value": "Hypothèses : base = celles de docs/09_jumeau.md ; charge_observee / charge_forte = le temps dépend de la charge de l'équipe ; cout_checklist = la check-list prend 15 min par ticket (action C seulement). Réglage sur avril 2016. Données issues de ServiceNow (UCI, CC BY 4.0). Projet personnel, sans lien officiel avec ServiceNow.",
                     "textStyle": {
                       "fontSize": "11pt"
                     }
