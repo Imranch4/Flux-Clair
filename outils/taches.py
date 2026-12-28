@@ -120,7 +120,7 @@ TACHES = [
     (11, "Vérifier ce que permet le compte étudiant Power BI",
      "La publication sur le web demande une licence Pro ou PPU selon Microsoft. Sinon : vidéo et captures.", False),
     (11, "Écrire le README final en français et en anglais",
-     "Résultats, captures, limites, citation des auteurs, avertissement d'absence de lien avec Framatome.", False),
+     "Résultats, captures, limites, citation des auteurs, avertissement d'absence de lien avec ServiceNow.", False),
     (11, "Enregistrer la vidéo de démo de 90 secondes",
      "Choisir une action dans Power BI et montrer la carte, le SLA et le délai qui changent.", False),
     (11, "Vérifier tout l'historique Git puis rendre le dépôt public",

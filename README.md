@@ -4,8 +4,7 @@
 
 *[English version below](#english-version)*
 
-> **Projet personnel d'apprentissage**, réalisé pour un portfolio. Il n'a **aucun lien
-> officiel** avec Framatome ni avec ServiceNow. Les données sont un journal public et anonyme,
+> **Projet personnel.** Il n'a **aucun lien officiel** avec ServiceNow. Les données sont un journal public et anonyme,
 > **issu de ServiceNow**.
 
 **Le but :** tester une amélioration du traitement des incidents **sur ordinateur, avant de
@@ -182,8 +181,7 @@ garde sa propre licence (AGPL v3).
 
 **Flux Clair: a digital twin of an IT incident service.**
 
-> **Personal learning project** for a portfolio. It has **no official link** with Framatome
-> or ServiceNow. The data is a public, anonymised incident log, **data from ServiceNow**.
+> **Personal project.** It has **no official link** with ServiceNow. The data is a public, anonymised incident log, **data from ServiceNow**.
 
 **The goal:** test an improvement of incident handling **on a computer before doing it for
 real**, and find which one saves the most time.
