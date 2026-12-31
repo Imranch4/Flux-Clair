@@ -57,7 +57,7 @@ ouvert dans Power BI Desktop.
 - **Avant tout changement**, le modèle a été sauvegardé (copie du `.pbix` et du dossier
   TMDL), hors du dépôt.
 - Le serveur **ne crée pas les pages**. Les 4 pages ont donc été faites autrement : la
-  page Direction à la main, les 3 autres par un script qui écrit les fichiers PBIR
+  page Direction dans Power BI Desktop, les 3 autres par un script qui écrit les fichiers PBIR
   (`outils/creer_pages_powerbi.py`).
 
 ## 4. Les 45 mesures DAX, rangées en 4 dossiers
@@ -104,7 +104,7 @@ précision 0,6699, rappel 0,3299, 821 tickets signalés, SLA simulé de référe
 SLA réel de mai 77,5173 %, délai médian réel de mai 2,025 h.
 
 La vérification complète (15 chiffres du rapport contre le SQL, et 20 tickets vérifiés
-à la main) est faite à l'étape 11.
+un par un) est faite à l'étape 11.
 
 ## 6. Les 4 pages
 

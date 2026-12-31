@@ -33,7 +33,7 @@ les indicateurs **I1 à I10**. Ainsi, on sait quand une tâche est vraiment fini
 | 8. Alerte précoce | #18 à #22 | informations connues à + 1 h, règle simple, modèle, comparaison, raisons |
 | 9. Jumeau numérique | #23 à #27 | hypothèses, jumeau SimPy, vérification sur mai, effet des hypothèses, 3 actions Lean |
 | 10. Power BI et décision | #28 à #35 | connexion, relations et mesures DAX, 4 pages, fiche A3, 5 diapositives |
-| 11. Évaluation et mise en ligne | #36 à #42 | 15 chiffres contrôlés, 20 tickets vérifiés à la main, bilan du jumeau, licence Power BI, README, vidéo, passage en public |
+| 11. Évaluation et mise en ligne | #36 à #42 | 15 chiffres contrôlés, 20 tickets vérifiés un par un, bilan du jumeau, licence Power BI, README, vidéo, passage en public |
 | Plus tard | #43 | version 2 avec les changements (BPI Challenge 2014) |
 
 L'étape 12 (candidature) n'a volontairement **aucune tâche dans GitHub**.

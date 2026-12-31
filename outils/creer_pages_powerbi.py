@@ -5,7 +5,7 @@ un fichier JSON : ce script les écrit, à partir des noms exacts des tables et 
 
 Usage (Power BI Desktop FERMÉ, sinon il écrasera ces fichiers en enregistrant) :
     python outils/creer_pages_powerbi.py
-Relancer le script remplace les 3 pages (mêmes identifiants). Sur la page Direction, faite à la main,
+Relancer le script remplace les 3 pages (mêmes identifiants). Sur la page Direction, faite dans Power BI Desktop,
 il ne change que des noms affichés.
 """
 
@@ -252,7 +252,7 @@ def ecrire_page(nom_page, titre_page, visuels):
 
 
 def retoucher_direction():
-    """Page Direction (faite à la main) : seulement des noms lisibles."""
+    """Page Direction (faite dans Power BI Desktop) : seulement des noms lisibles."""
     dossier = RAPPORT / "pages" / "780fd9759230b4a8dc3c" / "visuals"
     noms = {"libelle_mois": "Mois d'ouverture", "debut_semaine": "Semaine", "libelle": "Priorité finale"}
     for f in dossier.glob("*/visual.json"):

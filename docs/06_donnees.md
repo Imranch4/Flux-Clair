@@ -1,6 +1,6 @@
 # Étape 6 : les données
 
-## 1. Lancer la base sur ton PC
+## 1. Lancer la base
 
 1. Copie `.env.example`, renomme la copie en `.env`, et mets un mot de passe
    après `POSTGRES_PASSWORD=`.
@@ -13,7 +13,7 @@ python src/construire_base.py
 python -m pytest
 ```
 
-La base n'est joignable que depuis ton PC (`127.0.0.1`), pas depuis le réseau.
+La base n'est joignable que depuis le PC (`127.0.0.1`), pas depuis le réseau.
 Les données restent dans un volume Docker (`flux_clair_pgdata`) quand on arrête
 la base avec `docker compose down`.
 

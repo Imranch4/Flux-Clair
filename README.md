@@ -67,7 +67,7 @@ voir sur le terrain, puis essayer une seule action.
 **La fiabilité :**
 - **15 chiffres sur 15** du rapport Power BI sont identiques au SQL. Ce contrôle a d'abord
   laissé passer un défaut, trouvé ensuite sur une capture, puis corrigé.
-- **23 tickets sur 23** ont été vérifiés à la main dans le journal brut.
+- **23 tickets sur 23** ont été vérifiés un par un dans le journal brut.
 - Des tests automatiques tournent à chaque envoi sur GitHub.
 
 **Les objectifs fixés avant les résultats :** 5 sont atteints sur 6. Le jumeau n'est juste
@@ -83,7 +83,7 @@ détail est dans [l'évaluation](docs/11_evaluation.md).
 | **Tickets à risque** | **Simulateur** |
 | ![Page Tickets à risque](docs/captures/3_tickets_a_risque.png) | ![Page Simulateur](docs/captures/4_simulateur.png) |
 
-La licence Power BI de l'auteur est gratuite. Or la publication sur le web demande une
+La licence Power BI utilisée ici est gratuite. Or la publication sur le web demande une
 licence Pro : le rapport est donc montré par ces captures et la vidéo. On peut aussi l'ouvrir
 dans Power BI Desktop (voir plus bas).
 
@@ -113,7 +113,7 @@ Pour une décision : la [fiche A3](docs/livrables/fiche_a3.pdf) (en français) e
 8. [L'alerte précoce](docs/08_alerte.md) : risque à +1 h, sans fuite d'information, comparé à une règle simple
 9. [Le jumeau numérique](docs/09_jumeau.md) : hypothèses, vérification sur mai, effet des 3 actions
 10. [Le rapport Power BI](docs/10_power_bi.md) : modèle, mesures, pages, fiche A3 et diapositives
-11. [L'évaluation](docs/11_evaluation.md) : 15 chiffres contre le SQL, 23 tickets vérifiés à la main, écart entre le jumeau et la réalité, limites
+11. [L'évaluation](docs/11_evaluation.md) : 15 chiffres contre le SQL, 23 tickets vérifiés un par un, écart entre le jumeau et la réalité, limites
 
 ## Lancer le projet
 
@@ -221,7 +221,7 @@ and the map, the SLA and the delay change.
 - **Reliability:**
   - 15 out of 15 Power BI figures match SQL. This check first missed a defect, which was
     then found on a screenshot and fixed.
-  - 23 out of 23 tickets were checked by hand in the raw log.
+  - 23 out of 23 tickets were checked one by one in the raw log.
   - Automated tests run in CI.
 - **Targets set before the results:** 5 out of 6 are met. The twin is only **partly**
   accurate. The original protocol (tuning on March-April) failed: the April tuning is a
@@ -230,7 +230,7 @@ and the map, the SLA and the delay change.
 ### Power BI report
 
 The 4 pages are Direction, Makigami, Tickets at risk and Simulator (screenshots above, in
-French). Web publishing needs a Pro licence, and the author's licence is free, so the report
+French). Web publishing needs a Pro licence, and the licence used here is free, so the report
 is shown through screenshots and the video. You can also open `powerbi/Flux Clair.pbip` in
 Power BI Desktop.
 

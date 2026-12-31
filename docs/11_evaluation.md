@@ -43,7 +43,7 @@ de la page filtre le scénario par son **libellé**, et la mesure perdait alors 
 et C14 et C15 filtrent maintenant comme la page. **Leçon : un contrôle doit utiliser le même
 filtre que l'utilisateur, et il ne remplace pas une relecture des pages.**
 
-## 2. Les 23 tickets vérifiés à la main
+## 2. Les 23 tickets vérifiés un par un
 
 [`outils/preparer_20_tickets.py`](../outils/preparer_20_tickets.py) choisit les tickets
 (graine fixe) et écrit une fiche. Pour chaque ticket, la fiche montre les lignes **brutes**
@@ -53,10 +53,10 @@ dans l'ordre. La fiche reste hors du dépôt, parce qu'elle contient des lignes 
 
 - **Les tickets :** 14 tirés au hasard, plus 6 cas difficiles (2 résolutions déduites,
   2 retours vers une équipe déjà vue, 2 réouvertures).
-- **Une première relecture** elle a montré que les 20 tickets finissaient tous en priorité 3 (94 % des
+- **Une première relecture** a montré que les 20 tickets finissaient tous en priorité 3 (94 % des
   incidents). **3 tickets ont été ajoutés** (priorités finales 1, 2 et 4) avant la
-  vérification à la main.
-- **Résultat de la vérification à la main par l'auteur : 23 tickets sur 23 justes,
+  vérification finale.
+- **Résultat de la vérification, ticket par ticket : 23 tickets sur 23 justes,
   sur les 5 points.** Détail : [`resultats/11_tickets_verifies.json`](resultats/11_tickets_verifies.json).
 
 Limite : 23 tickets montrent que les règles marchent sur des cas variés. Ils ne prouvent
@@ -90,7 +90,7 @@ pas comme des valeurs exactes. Les gains sur les tickets longs sont les moins s�
 
 ## 4. La publication sur le web
 
-Le compte étudiant de l'auteur a une licence Power BI **gratuite** (« Free »). Selon
+Le compte étudiant utilisé a une licence Power BI **gratuite** (« Free »). Selon
 Microsoft, la publication sur le web demande une licence Pro ou PPU. **Le rapport n'est
 donc pas publié en ligne.** À la place :
 - 4 captures des pages, tirées d'un export PDF de Power BI Desktop
@@ -109,7 +109,7 @@ donc pas publié en ligne.** À la place :
 | Alerte précoce | mieux qu'une règle simple, sur une période jamais vue | précision moyenne 0,633 contre 0,426 ; écart [+0,188 ; +0,229] à 95 % | ✅ |
 | Jumeau numérique | réel dans la fourchette, écart ≤ 15 % sur le délai médian | délai médian oui (13,2 %) ; SLA et 90ᵉ centile non ; protocole d'origine échoué | ⚠️ en partie |
 | Aide à la décision | gain en fourchette pour chacune des 3 actions, puis un classement | 9 scénarios en fourchette ; B en dernier ; A et C selon leur efficacité réelle | ✅ (classement partiel) |
-| Fiabilité du rapport | 15/15 chiffres Power BI = SQL, 20 tickets vérifiés à la main | 15/15 (après une correction), 23/23 tickets | ✅ |
+| Fiabilité du rapport | 15/15 chiffres Power BI = SQL, 20 tickets vérifiés un par un | 15/15 (après une correction), 23/23 tickets | ✅ |
 | Démo | changer d'action et voir carte, SLA et délai changer, en 90 s | vidéo de 90 s | ✅ |
 
 ## 6. Toutes les limites, au même endroit
@@ -125,7 +125,7 @@ donc pas publié en ligne.** À la place :
   hypothèses ; réglé sur un seul mois.
 - **Rapport :** pas de publication web (licence gratuite) ; les grands nombres des cartes
   s'affichent en milliers (« 25K ») ; le format PBIR est en préversion dans Power BI Desktop.
-- **Vérifications :** 23 tickets à la main, pas tous ; les 15 chiffres ne couvrent pas
+- **Vérifications :** 23 tickets, pas tous ; les 15 chiffres ne couvrent pas
   toutes les mesures.
 
 ## 7. La licence du dépôt
