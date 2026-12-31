@@ -1,4 +1,4 @@
-"""Étape 11 : prépare la fiche des 20 tickets à vérifier à la main.
+"""Étape 11 : prépare la fiche des 20 tickets à vérifier.
 
 Pour chaque ticket, la fiche montre :
   - les lignes BRUTES du fichier d'origine (data/raw/uci_498/incident_event_log.csv),
@@ -175,7 +175,7 @@ def fiche(raisons, brut, calc):
 </div>""")
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <title>Flux Clair - vérification de 20 tickets</title><style>{CSS}</style></head><body>
-<h1>Vérification à la main de 23 tickets</h1>
+<h1>Vérification de 23 tickets</h1>
 <div class="aide">
 <b>Ce que tu fais, pour chaque ticket :</b> regarde le tableau du haut (le fichier d'origine) et
 vérifie les 5 points du tableau du bas (ce que le programme a calculé). Puis coche

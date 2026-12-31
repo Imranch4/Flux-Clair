@@ -75,9 +75,9 @@ que Power BI préfère : les filtres sont simples et les calculs sont rapides.
 | **SimPy** | Le jumeau : des tickets virtuels arrivent, attendent, passent d'équipe en équipe, se résolvent | Bibliothèque Python de **simulation à événements discrets**, adaptée aux files d'attente |
 | **Power BI Desktop** | 4 pages : direction, Makigami, tickets à risque, simulateur. Les mesures DAX calculent les totaux, les taux et les médianes | Demandé par l'offre. Gratuit sur Windows |
 | **Power Query** | Seulement choisir les tables et les types de colonnes | Les transformations restent en SQL, où elles sont testées. Sinon, on aurait deux vérités |
-| **MCP Power BI Authoring** (Microsoft) | Me permet de créer les relations et les mesures DAX dans ton modèle, depuis le terminal | Serveur officiel, local, licence MIT. On sauvegarde le modèle avant chaque usage. Il ne crée pas les pages : tu les feras avec mes instructions |
+| **MCP Power BI Authoring** (Microsoft) | Crée les relations et les mesures DAX dans le modèle, depuis le terminal | Serveur officiel, local, licence MIT. On sauvegarde le modèle avant chaque usage. Il ne crée pas les pages |
 | **Docker** | Lance PostgreSQL dans une « boîte » qui marche pareil sur tous les PC | Une commande pour démarrer, et rien à installer à la main |
-| **GitHub Actions** | À chaque `git push`, télécharge les données (zip de 2,4 Mo), recharge une base vide et lance tous les tests | Prouve que le projet se reconstruit depuis zéro, pas seulement sur ton PC |
+| **GitHub Actions** | À chaque `git push`, télécharge les données (zip de 2,4 Mo), recharge une base vide et lance tous les tests | Prouve que le projet se reconstruit depuis zéro, pas seulement sur un PC |
 | **GitHub Projects** | La liste des tâches (étape 5) | Gratuit, et visible par un recruteur |
 
 ## 4. Les choix à savoir défendre
@@ -106,10 +106,10 @@ l'étape 10.
 
 ## 5. Les secrets
 
-- Le mot de passe de la base est dans `.env`, sur ton PC. Python le lit avec
+- Le mot de passe de la base est dans `.env`, sur le PC. Python le lit avec
   `python-dotenv`, et Docker le lit aussi.
-- Dans Power BI, tu tapes le mot de passe dans la fenêtre de connexion. Power BI
-  le garde sur ton PC, **pas** dans les fichiers `.pbip` envoyés sur GitHub.
+- Dans Power BI, on tape le mot de passe dans la fenêtre de connexion. Power BI
+  le garde sur le PC, **pas** dans les fichiers `.pbip` envoyés sur GitHub.
 - GitHub Actions utilise une base jetable, avec un mot de passe de test qui ne
   protège rien.
 
@@ -118,7 +118,7 @@ l'étape 10.
 | Risque | Ce qu'on fera |
 |---|---|
 | Le connecteur PostgreSQL de Power BI demande un composant en plus (pilote Npgsql), selon la version | tester à l'étape 10 ; sinon, exporter les tables en fichiers Parquet, que Power BI lit sans pilote |
-| Le serveur MCP demande d'accepter ses conditions (EULA), et ce qu'il lit est envoyé au modèle d'IA | tu acceptes toi-même les conditions ; les données sont publiques et anonymes, donc rien de sensible ne part |
+| Le serveur MCP demande d'accepter ses conditions (EULA), et ce qu'il lit est envoyé au modèle d'IA | lire et accepter les conditions ; les données sont publiques et anonymes, donc rien de sensible ne part |
 | La simulation est trop lente avec 10 scénarios × 100 simulations | mesurer le temps à l'étape 9, et réduire si besoin, en le disant |
 | Docker Desktop n'est pas lancé (c'était le cas le 2026-12-25) | le démarrer avant l'étape 6 |
 

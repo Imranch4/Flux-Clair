@@ -1,7 +1,7 @@
 {
   "date": "2026-12-25",
-  "methode": "Vérification à la main par l'auteur du projet, ticket par ticket : les 5 points calculés (ouverture, résolution, priorité finale, SLA, équipes dans l'ordre) comparés aux lignes brutes du fichier d'origine (data/raw/uci_498/incident_event_log.csv), sur la fiche produite par outils/preparer_20_tickets.py.",
-  "historique": "Une première relecture des 20 tickets prévus, faite par une IA (recalcul depuis le CSV), n'est pas comptée ici. Elle a montré que les 20 tickets finissaient tous en priorité 3 : 3 tickets (priorités finales 1, 2 et 4) ont été ajoutés avant la vérification à la main.",
+  "methode": "Vérification ticket par ticket : les 5 points calculés (ouverture, résolution, priorité finale, SLA, équipes dans l'ordre) comparés aux lignes brutes du fichier d'origine (data/raw/uci_498/incident_event_log.csv), sur la fiche produite par outils/preparer_20_tickets.py.",
+  "historique": "Une première relecture des 20 tickets prévus (recalcul depuis le CSV) n'est pas comptée ici. Elle a montré que les 20 tickets finissaient tous en priorité 3 : 3 tickets (priorités finales 1, 2 et 4) ont été ajoutés avant la vérification finale.",
   "nb_tickets": 23,
   "nb_justes": 23,
   "nb_erreurs": 0,

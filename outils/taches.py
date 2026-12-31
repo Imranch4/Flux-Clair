@@ -113,8 +113,8 @@ TACHES = [
     # --- 11. Évaluation et mise en ligne ---
     (11, "Comparer 15 chiffres de Power BI au SQL",
      "Cible : 15 sur 15 identiques. (objectif de l'étape 1)", False),
-    (11, "Vérifier 20 tickets à la main",
-     "Vérification faite par moi, ticket par ticket, dans le journal brut.", False),
+    (11, "Vérifier 20 tickets",
+     "Vérification ticket par ticket, dans le journal brut.", False),
     (11, "Faire le bilan de l'écart entre la simulation et la réalité",
      "Résultat de I10, sans arrondir dans le sens qui arrange.", False),
     (11, "Vérifier ce que permet le compte étudiant Power BI",

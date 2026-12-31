@@ -67,7 +67,7 @@ cible est manquée, on l'écrira dans le README.
 | Alerte précoce | Faire **mieux qu'une règle simple** (par exemple « ticket déjà réaffecté 2 fois ») sur une période de test jamais vue par le modèle | mesure fixée à l'étape 3, résultat à l'étape 8 |
 | Jumeau numérique | Sur la période de test, le délai médian réel et le taux réel de SLA tombent **dans la fourchette simulée**, avec un écart **≤ 15 %** sur le délai médian | étape 9 |
 | Aide à la décision | Pour chacune des 3 actions, un gain estimé **en fourchette** sur le délai et sur le SLA, puis un classement des actions | étape 9, page « simulateur » de Power BI |
-| Fiabilité du rapport | **15 sur 15** chiffres de Power BI identiques au SQL, et **20 tickets** vérifiés à la main | étape 11 |
+| Fiabilité du rapport | **15 sur 15** chiffres de Power BI identiques au SQL, et **20 tickets** vérifiés un par un | étape 11 |
 | Démo | Changer d'action dans Power BI et voir la carte, le SLA et le délai changer, **en 90 secondes** | vidéo (étape 11) |
 
 Pourquoi 15 % pour le jumeau : c'est un seuil que nous choisissons. Il est
