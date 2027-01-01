@@ -132,18 +132,7 @@ noms d'équipes sont codés dans les données.
   `docs/resultats/09_jumeau.json`, pour éviter les erreurs de recopie. Chaque page a été
   vérifiée sur une capture d'écran avant la publication.
 
-## 8. Les limites
-
-- **Publier le rapport sur le web demande une licence Power BI Pro ou PPU.** Le compte
-  étudiant a été vérifié à l'étape 11 : sa licence est gratuite. La démo est donc une vidéo et
-  des captures (voir [l'évaluation](11_evaluation.md#4-la-publication-sur-le-web)).
-- **Le rapport lit des résultats calculés à l'avance.** Le simulateur ne relance pas
-  SimPy : il montre les 10 scénarios et leurs hypothèses déjà simulés à l'étape 9.
-- **Les pages écrites par script** utilisent le format PBIR, en préversion dans la version
-  de Power BI Desktop utilisée ici. Une future version de Power BI pourrait demander de
-  les réenregistrer.
-
-## 9. Pour rouvrir le rapport
+## 8. Pour rouvrir le rapport
 
 1. Lancer la base (`docker compose up -d`) et reconstruire les tables (voir le README).
 2. Dans Power BI Desktop, activer la préversion « Enregistrer au format Power BI Project

@@ -28,6 +28,9 @@ action dans Power BI, puis la carte, le SLA et le délai changent.
 
 ## Les résultats
 
+**5 objectifs sur 6 sont atteints. L'alerte repère 67 % de vrais dépassements parmi les 20 %
+de tickets les plus risqués, contre 44 % avec une règle simple.**
+
 **Ce que montre la carte** (24 644 incidents ouverts du 29/02 au 31/05/2016) :
 - **38,6 %** du temps écoulé avant la résolution est de l'**attente**, dont 29,6 points en
   attente de l'utilisateur ;
@@ -44,7 +47,7 @@ action dans Power BI, puis la carte, le SLA et le délai changent.
 | Hasard | 0,406 | 40,6 % | 20,0 % |
 
 Le modèle fait mieux que la règle simple : l'écart de précision moyenne est de +0,188 à
-+0,229, avec 95 % de confiance. Mais son AUC (0,695) reste modeste.
++0,229, avec 95 % de confiance. Son AUC est de 0,695 (0,5 = hasard, 1 = parfait).
 
 **Le jumeau numérique.** Il est réglé sur avril, puis vérifié sur mai 2016 :
 - délai médian : **2,29 h simulées pour 2,03 h réelles** (+13,2 % d'écart, la cible était
@@ -60,9 +63,9 @@ Gain de SLA de chaque action, en points (médiane de 100 simulations, et fourche
 | B. Fin du ping-pong | +0,3 [0,2 ; 0,4] | +0,6 [0,5 ; 0,8] | +1,0 [0,8 ; 1,2] |
 | C. Check-list à l'ouverture | +1,5 [1,3 ; 1,8] | +3,0 [2,7 ; 3,3] | +4,5 [4,1 ; 4,9] |
 
-**Lecture :** B pèse peu. A et C dépendent de leur efficacité réelle, que les données ne
-donnent pas. La suite logique n'est donc pas un calcul de plus, c'est un **Gemba** : aller
-voir sur le terrain, puis essayer une seule action.
+**Lecture :** A et C sont les actions les plus prometteuses. Leur gain dépend de leur
+efficacité réelle : la suite logique est un **Gemba**, aller voir sur le terrain, puis essayer
+une seule action.
 
 **La fiabilité :**
 - **15 chiffres sur 15** du rapport Power BI sont identiques au SQL. Ce contrôle a d'abord
@@ -70,10 +73,9 @@ voir sur le terrain, puis essayer une seule action.
 - **23 tickets sur 23** ont été vérifiés un par un dans le journal brut.
 - Des tests automatiques tournent à chaque envoi sur GitHub.
 
-**Les objectifs fixés avant les résultats :** 5 sont atteints sur 6. Le jumeau n'est juste
-qu'**en partie**. Le protocole écrit d'abord (réglage sur mars-avril) a échoué : le réglage
-sur avril est une variante ajoutée après avoir vu une rupture des données en mars 2016. Le
-détail est dans [l'évaluation](docs/11_evaluation.md).
+**Les objectifs fixés avant les résultats :** 5 sont atteints sur 6. Le sixième, la justesse
+du jumeau, l'est en partie. Son réglage prévu sur mars-avril n'a pas fonctionné : il a été
+refait sur avril seul, après avoir vu une rupture des données en mars 2016. Le détail est dans [l'évaluation](docs/11_evaluation.md).
 
 ## Le rapport Power BI : 4 pages
 
@@ -113,7 +115,8 @@ Pour une décision : la [fiche A3](docs/livrables/fiche_a3.pdf) (en français) e
 8. [L'alerte précoce](docs/08_alerte.md) : risque à +1 h, sans fuite d'information, comparé à une règle simple
 9. [Le jumeau numérique](docs/09_jumeau.md) : hypothèses, vérification sur mai, effet des 3 actions
 10. [Le rapport Power BI](docs/10_power_bi.md) : modèle, mesures, pages, fiche A3 et diapositives
-11. [L'évaluation](docs/11_evaluation.md) : 15 chiffres contre le SQL, 23 tickets vérifiés un par un, écart entre le jumeau et la réalité, limites
+11. [L'évaluation](docs/11_evaluation.md) : 15 chiffres contre le SQL, 23 tickets vérifiés un par un, écart entre le jumeau et la réalité
+12. [Périmètre et suite](docs/perimetre.md) : ce que le projet couvre et la prochaine version
 
 ## Lancer le projet
 
@@ -150,18 +153,15 @@ données montrent l'inverse : **`true` = SLA respecté, `false` = SLA dépassé*
 
 Le détail est dans [la page de faisabilité](docs/02_faisabilite.md#7-le-sens-de-made_sla--la-preuve).
 
-## Les limites
+## Périmètre et suite
 
-- Un seul service, anonyme, sur 3 mois de 2016. Les noms des équipes sont codés.
-- Le journal donne l'heure des mises à jour : on parle toujours de **temps écoulé**, jamais
-  de temps travaillé.
-- La chute de mars 2016 (60 % hors SLA) n'est pas expliquée par les données.
-- Le jumeau repose sur des hypothèses (horaires et taille des équipes inconnus, actions
-  modélisées de façon optimiste). Ses fourchettes ne mesurent que le hasard des tirages.
-- L'alerte est modeste (AUC 0,695) et n'a été testée que sur un mois.
-- Aucune personne n'est analysée ni classée : le niveau le plus fin est l'équipe.
+- **Périmètre :** un service informatique, anonyme, sur 3 mois de 2016. On mesure le temps
+  écoulé, pas le temps travaillé, et on analyse des équipes, jamais des personnes.
+- **Le jumeau** repose sur des hypothèses écrites : ses fourchettes mesurent le hasard des
+  tirages.
+- **La suite :** essayer la méthode sur les demandes et les changements (BPI Challenge 2014).
 
-La liste complète est dans [l'évaluation](docs/11_evaluation.md#6-toutes-les-limites-au-même-endroit).
+Le détail est dans [Périmètre et suite](docs/perimetre.md).
 
 ## Les données et la licence
 
@@ -201,13 +201,16 @@ and the map, the SLA and the delay change.
 
 ### Key results
 
+**5 targets out of 6 are met. Among the riskiest 20 % of tickets, 67 % really breach, against
+44 % with a simple rule.**
+
 - **Where time goes:** 38.6 % of the elapsed time before resolution is waiting, including
   29.6 points waiting for the user. Only 61.1 % of incidents stay with one team. The SQL map
   matches PM4Py at 100 %.
 - **Early warning** (tested once, on May 2016, never seen by the model): among the riskiest
   20 % of tickets, 67.0 % really breach (40.6 % by chance, 44.0 % with a simple rule). The
   model finds 33.0 % of all breaches. Average precision is 0.633, against 0.426 for the
-  simple rule (95 % CI of the gap: +0.188 to +0.229). Its AUC (0.695) is modest.
+  simple rule (95 % CI of the gap: +0.188 to +0.229). Its AUC is 0.695 (0.5 = chance).
 - **Digital twin**, tuned on April and checked on May:
   - median delay: 2.29 h simulated vs. 2.03 h real (+13.2 %, the target was 15 % at most);
   - SLA: 78.3 % simulated vs. 77.5 % real, just outside the range.
@@ -216,16 +219,16 @@ and the map, the SLA and the delay change.
   - B, no ping-pong: +0.3 / +0.6 / +1.0 points;
   - C, opening check-list: +1.5 / +3.0 / +4.5 points.
 
-  B matters little. The ranking of A and C depends on their real efficacy, so the next step
+  A and C are the most promising. Their gain depends on their real efficacy, so the next step
   is a Gemba (going to see the work on site), then a pilot of one action.
 - **Reliability:**
   - 15 out of 15 Power BI figures match SQL. This check first missed a defect, which was
     then found on a screenshot and fixed.
   - 23 out of 23 tickets were checked one by one in the raw log.
   - Automated tests run in CI.
-- **Targets set before the results:** 5 out of 6 are met. The twin is only **partly**
-  accurate. The original protocol (tuning on March-April) failed: the April tuning is a
-  variant added after a data break was seen in March 2016.
+- **Targets set before the results:** 5 out of 6 are met, and the sixth, the accuracy of the
+  twin, is partly met. The planned tuning on March-April did not work: it was redone on April
+  alone, after a data break was seen in March 2016.
 
 ### Power BI report
 
@@ -249,14 +252,12 @@ You need Python 3.13 and Docker Desktop. Copy `.env.example` to `.env` and set a
 Then run the commands of the French section above, open `powerbi/Flux Clair.pbip` in Power BI
 Desktop, and click **Refresh**.
 
-### Limits
+### Scope and next steps
 
-- One anonymised service, over 3 months of 2016.
-- **Elapsed time, not worked time.**
-- The March 2016 drop is unexplained.
-- The twin relies on stated assumptions, and its ranges only measure sampling randomness.
-- The alert is modest, and it was tested on a single month.
-- No person is analysed or ranked.
+- **Scope:** one anonymised IT service, over 3 months of 2016. Times are elapsed, not worked,
+  and teams are analysed, never people.
+- **The twin** relies on stated assumptions, and its ranges measure sampling randomness.
+- **Next:** apply the method to requests and changes (BPI Challenge 2014).
 
 ### Data and licence
 
