@@ -112,23 +112,7 @@ donc pas publié en ligne.** À la place :
 | Fiabilité du rapport | 15/15 chiffres Power BI = SQL, 20 tickets vérifiés un par un | 15/15 (après une correction), 23/23 tickets | ✅ |
 | Démo | changer d'action et voir carte, SLA et délai changer, en 90 s | vidéo de 90 s | ✅ |
 
-## 6. Toutes les limites, au même endroit
-
-- **Données :** un seul service, anonyme, de février à mai 2016. 37 % des incidents ont des
-  mises à jour absentes. Les noms d'équipes sont codés.
-- **Temps écoulé, pas temps travaillé :** le journal donne l'heure des mises à jour.
-- **Mars 2016 reste inexpliqué** (60 % hors SLA, contre 23 % en avril et en mai).
-- **Alerte :** AUC 0,695, c'est modeste ; un ticket signalé sur 3 ne dépassera pas ; un seul
-  mois de test ; le modèle ne connaît pas le délai promis par priorité.
-- **Jumeau :** horaires et taille des équipes inconnus (hypothèses) ; actions modélisées de
-  façon optimiste ; un lien n'est pas une cause ; la fourchette ne mesure pas l'erreur des
-  hypothèses ; réglé sur un seul mois.
-- **Rapport :** pas de publication web (licence gratuite) ; les grands nombres des cartes
-  s'affichent en milliers (« 25K ») ; le format PBIR est en préversion dans Power BI Desktop.
-- **Vérifications :** 23 tickets, pas tous ; les 15 chiffres ne couvrent pas
-  toutes les mesures.
-
-## 7. La licence du dépôt
+## 6. La licence du dépôt
 
 Le code de ce dépôt est sous **licence MIT** ([`LICENSE`](../LICENSE)). PM4Py, utilisé
 seulement par le script de contrôle [`src/controle_pm4py.py`](../src/controle_pm4py.py), garde

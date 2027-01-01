@@ -177,22 +177,9 @@ rapport à la référence, médiane des simulations et fourchette du 5ᵉ au 95�
   pourquoi les tickets attendent l'utilisateur ou changent d'équipe, puis un essai
   sur quelques semaines.
 
-## 5. Les limites
+La fourchette publiée mesure le hasard des tirages, pas l'erreur des hypothèses ([périmètre](perimetre.md)).
 
-- **La fourchette publiée ne mesure que le hasard des tirages.** Elle ne mesure pas
-  l'erreur des hypothèses. La vraie incertitude est plus large : c'est pour cela
-  qu'il y a 3 niveaux d'efficacité et des variantes d'hypothèses.
-- **Les actions sont modélisées de façon optimiste** (H6). Par exemple, A suppose
-  que l'équipe qui résout n'aurait pas eu besoin du travail des autres équipes.
-- **Un lien n'est pas une cause.** Un ticket qui attend l'utilisateur est peut-être
-  déjà un ticket difficile. Le jumeau suppose que, sans cette attente, le reste de
-  son parcours ne change pas.
-- **Une seule période de vérification** (mai), et un réglage sur un seul mois
-  (avril).
-- **Mars 2016 reste inexpliqué.** Le jumeau ne sait pas reproduire un changement de
-  régime qu'il n'a jamais vu.
-
-## 6. Ce que lit Power BI
+## 5. Ce que lit Power BI
 
 | Table | Contenu |
 |---|---|
@@ -202,7 +189,7 @@ rapport à la référence, médiane des simulations et fourchette du 5ᵉ au 95�
 | `jumeau.validation` | la comparaison avec la réalité de mai (I10) |
 | `jumeau.simulation` | les résultats de chaque simulation |
 
-## 7. Les tests automatiques (20 pour cette étape)
+## 6. Les tests automatiques (20 pour cette étape)
 
 - **La logique :** chaque action fait ce qui est écrit, aucune action n'ajoute de
   temps, le seuil SLA retrouve une règle connue, et SimPy rend exactement la somme
